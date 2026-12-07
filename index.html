@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunastar Electrolytes – Nabi sa</title>
+<meta name="description" content="Dunastar – elektrolytový prášok od študentskej firmy. Hydratácia a energia v jednom sáčku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyan:#47c5d6;
+  --cyan-d:#26a3b5;
+  --cyan-l:#c9f1f6;
+  --black:#0b0b0c;
+  --ink:#151517;
+  --white:#fff;
+  --pop:#ffe84d;
+  --display:'Anton','Impact','Arial Narrow',sans-serif;
+  --wide:'Archivo Black','Arial Black',sans-serif;
+  --body:'Archivo','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg.b{fill:currentColor}
+
+/* ---------- LOGO ---------- */
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1}
+.logo .w{font-family:var(--wide);font-size:clamp(34px,4.4vw,62px);letter-spacing:.02em;display:inline-flex;align-items:center}
+.logo .w svg{width:.62em;height:1.25em;margin:0 -.04em;color:var(--cyan);transform:translateY(-.04em)}
+.logo small{font-family:var(--wide);font-size:clamp(12px,1.5vw,21px);letter-spacing:.14em;color:var(--cyan);margin-top:6px;align-self:center}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:max(100vh,700px);background:var(--cyan);color:var(--black);overflow:hidden;isolation:isolate}
+.hero::before{ /* halftone dots */
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(circle at 1px 1px,rgba(0,0,0,.16) 1.4px,transparent 1.8px) 0 0/16px 16px;
+  mask-image:radial-gradient(ellipse at 50% 55%,transparent 25%,#000 85%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 55%,transparent 25%,#000 85%);
+}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px);position:relative;z-index:10}
+nav .logo .w{color:var(--black)}
+nav .logo small{color:var(--black)}
+nav .logo .w svg{color:var(--black)}
+.pills{display:flex;gap:12px;align-items:center}
+.pill{font-family:var(--wide);font-size:14px;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:var(--black);color:var(--cyan);transition:transform .2s}
+.pill:hover{transform:translateY(-2px) rotate(-2deg)}
+.pill.alt{background:var(--white);color:var(--black)}
+.burst{
+  font-family:var(--wide);font-size:13px;letter-spacing:.06em;display:grid;place-items:center;
+  width:84px;height:84px;background:var(--pop);color:var(--black);
+  clip-path:polygon(50% 0,60% 14%,76% 6%,79% 23%,96% 24%,89% 40%,100% 50%,89% 60%,96% 76%,79% 77%,76% 94%,60% 86%,50% 100%,40% 86%,24% 94%,21% 77%,4% 76%,11% 60%,0 50%,11% 40%,4% 24%,21% 23%,24% 6%,40% 14%);
+}
+
+.hero{display:flex;flex-direction:column;min-height:100vh}
+.headline{
+  position:relative;z-index:1;display:block;text-align:center;
+  font-family:var(--display);font-weight:400;line-height:.92;text-transform:uppercase;color:var(--black);
+  font-size:30vw;white-space:nowrap;pointer-events:none;margin:1vw 0 0;
+}
+.headline .ln{display:block;width:fit-content;margin:0 auto}
+.headline .bolt-y{display:inline-block;height:.74em;width:.53em;margin-left:.02em;vertical-align:baseline;fill:var(--black);
+  filter:drop-shadow(.03em .03em 0 var(--pop));animation:zapY 3.2s infinite;transform-origin:50% 60%}
+@keyframes zapY{
+  0%,86%,100%{filter:drop-shadow(.03em .03em 0 var(--pop));transform:scale(1)}
+  88%{filter:drop-shadow(.03em .03em 0 var(--pop)) drop-shadow(0 0 .1em #fff);transform:scale(1.05) rotate(-2deg)}
+  90%{transform:scale(.98)}
+  92%{filter:drop-shadow(.03em .03em 0 var(--pop)) drop-shadow(0 0 .16em #fff);transform:scale(1.07) rotate(2deg)}
+  95%{transform:scale(1)}
+}
+@keyframes zap{
+  0%,86%,100%{filter:brightness(1);transform:scale(1)}
+  88%{filter:brightness(1.3);transform:scale(1.07) rotate(-2deg)}
+  90%{transform:scale(.97)}
+  92%{filter:drop-shadow(0 0 .06em var(--white)) brightness(1.4);transform:scale(1.1) rotate(2deg)}
+  95%{transform:scale(1)}
+}
+.stage{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:clamp(12px,3vw,40px);padding:0 clamp(18px,4vw,56px)}
+.side{display:flex;flex-direction:column;gap:20px;padding-bottom:clamp(28px,5vw,70px);align-self:end}
+.side.r{align-items:flex-end;text-align:right}
+.pouch-wrap{position:relative;width:min(30vw,44vh,400px);min-width:200px;margin-top:-5vw;margin-bottom:-9%;perspective:900px}
+.pouch{width:100%;display:block;transform:rotate(-7deg);filter:drop-shadow(0 26px 24px rgba(0,0,0,.45));animation:bob 5s ease-in-out infinite;transition:transform .15s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.pouch-wrap .ring{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 62%);z-index:-1;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55;scale:.92}50%{opacity:1;scale:1.05}}
+
+.stickers{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sticker{font-weight:800;font-size:14px;padding:9px 15px;border-radius:4px;letter-spacing:.02em;box-shadow:3px 3px 0 var(--black);animation:wob 4s ease-in-out infinite;white-space:nowrap}
+.side.r .stickers{justify-content:flex-end}
+@keyframes wob{0%,100%{rotate:var(--r)}50%{rotate:calc(var(--r) + 4deg)}}
+.s1{--r:-5deg;background:var(--white);color:var(--black)}
+.s2{--r:4deg;background:var(--black);color:var(--cyan)}
+.s3{--r:-3deg;background:var(--pop);color:var(--black)}
+.s4{--r:5deg;background:var(--white);color:var(--black)}
+
+.star{width:clamp(110px,13vw,170px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
+  background:var(--black);color:var(--cyan);font-family:var(--display);font-size:clamp(17px,2vw,28px);line-height:1.02;text-transform:uppercase;
+  clip-path:polygon(50% 0,58% 16%,73% 4%,76% 22%,94% 18%,88% 36%,100% 46%,88% 58%,96% 76%,78% 76%,74% 96%,60% 82%,50% 100%,40% 82%,26% 96%,22% 76%,4% 76%,12% 58%,0 46%,12% 36%,6% 18%,24% 22%,27% 4%,42% 16%);
+  animation:spin 14s linear infinite}
+.star span{animation:spin 14s linear infinite reverse;display:block}
+@keyframes spin{to{rotate:360deg}}
+
+.tagline{max-width:300px;font-weight:600;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+.tagline b{background:var(--black);color:var(--cyan);padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cta-hero{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;
+  background:var(--black);color:var(--cyan);font-family:var(--wide);font-size:15px;letter-spacing:.05em;padding:16px 26px;border-radius:999px;transition:.2s}
+.cta-hero:hover{background:var(--white);color:var(--black);transform:rotate(-2deg) scale(1.04)}
+.cta-hero svg{width:14px;height:18px}
+
+.float-bolt{position:absolute;z-index:0;pointer-events:none;animation:fl ease-in-out infinite,flick 3.4s infinite}
+.float-bolt svg{width:100%;height:100%;display:block}
+.float-bolt.w{color:#fff}
+.float-bolt.w svg{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 34px #e6fdff) drop-shadow(0 0 80px #7defff)}
+.float-bolt.y{color:#ffe84d}
+.float-bolt.y svg{filter:drop-shadow(0 0 10px #ffd400) drop-shadow(0 0 36px #ffb000) drop-shadow(0 0 90px #ff8a00)}
+.float-bolt.k{color:#0b0b0c}
+.float-bolt.k svg{filter:drop-shadow(0 0 30px rgba(255,255,255,.55))}
+@keyframes fl{0%,100%{translate:0 0;rotate:var(--r0)}50%{translate:0 -26px;rotate:calc(var(--r0) + 8deg)}}
+@keyframes flick{0%,70%,100%{opacity:1}73%{opacity:.55}75%{opacity:1}78%{opacity:.7}81%{opacity:1}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--black);color:var(--cyan);overflow:hidden;border-block:4px solid var(--cyan);position:relative;z-index:6}
+.marquee .track{display:flex;width:max-content;animation:mq 24s linear infinite}
+.marquee.rev .track{animation-direction:reverse}
+.marquee span{font-family:var(--display);font-size:clamp(26px,3.6vw,44px);text-transform:uppercase;padding:12px 0;display:inline-flex;align-items:center;gap:26px;margin-right:26px;white-space:nowrap}
+.marquee svg{width:22px;height:30px;color:var(--white)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.eyebrow{font-family:var(--wide);font-size:13px;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow svg{width:12px;height:17px}
+h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,104px);line-height:1.14;letter-spacing:.005em}
+h2 em{font-style:normal;color:var(--cyan)}
+p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#d3dadc}
+
+.what{padding:clamp(70px,10vw,140px) 0;background:var(--black)}
+.what-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:end}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:70px}
+.card{background:var(--ink);border:2px solid #26292c;border-radius:22px;padding:28px 24px 30px;position:relative;overflow:hidden;transition:.3s}
+.card:hover{border-color:var(--cyan);transform:translateY(-8px) rotate(-.6deg)}
+.card .ic{width:58px;height:58px;border-radius:16px;background:var(--cyan);color:var(--black);display:grid;place-items:center;margin-bottom:22px}
+.card .ic svg{width:24px;height:32px}
+.card h3{font-family:var(--display);font-weight:400;font-size:34px;text-transform:uppercase;letter-spacing:.01em;margin-bottom:10px}
+.card p{color:#aab3b6;line-height:1.55;font-size:16px}
+.card .n{position:absolute;right:18px;top:12px;font-family:var(--display);font-size:64px;color:#202326;line-height:1;z-index:0}
+.card>*:not(.n){position:relative;z-index:1}
+
+.how{background:var(--cyan);color:var(--black);padding:clamp(70px,10vw,140px) 0;overflow:hidden}
+.how h2 em{color:var(--white);-webkit-text-stroke:0}
+.how .eyebrow{color:var(--black)}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.steps{display:flex;flex-direction:column;gap:16px;margin-top:40px}
+.step{display:flex;gap:20px;align-items:center;background:var(--black);color:var(--white);border-radius:20px;padding:20px 24px;transition:.25s}
+.step:hover{transform:translateX(10px) rotate(-.5deg)}
+.step b{font-family:var(--display);font-weight:400;font-size:52px;color:var(--cyan);line-height:1;min-width:44px;flex:none}
+.step h4{font-family:var(--wide);font-size:17px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.step p{color:#aab3b6;font-size:15px;line-height:1.45}
+.how-visual{position:relative;display:grid;place-items:center;min-height:560px;padding:50px 0}
+.how-visual .disc{position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:var(--white)}
+.how-visual .disc::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed var(--black);animation:spin 40s linear infinite}
+.how-visual .pouch{position:relative;width:min(56%,290px);transform:rotate(6deg);animation:bob 5s ease-in-out infinite}
+.how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
+.chip.c1{left:-2%;top:2%;rotate:-5deg}.chip.c2{right:-2%;top:2%;rotate:4deg;display:none}.chip.c3{left:50%;bottom:0;translate:-50% 0;rotate:0deg}
+
+.bigtext{background:var(--black);padding:clamp(60px,9vw,120px) 0;overflow:hidden}
+.bigtext .line{font-family:var(--display);text-transform:uppercase;font-size:clamp(56px,13vw,200px);line-height:1.12;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:.12em}
+.bigtext .line.o{color:transparent;-webkit-text-stroke:2px var(--cyan)}
+.bigtext .line svg{width:.5em;height:.8em;color:var(--cyan);flex:none}
+
+.shop{background:var(--white);color:var(--black);padding:clamp(70px,10vw,140px) 0}
+.shop .eyebrow{color:var(--cyan-d)}
+.shop h2 em{color:var(--cyan-d)}
+.shop-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.shop-visual{background:var(--black);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.shop-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 36px,rgba(71,197,214,.09) 36px 38px)}
+.shop-visual .pouch{width:56%;transform:rotate(-5deg);position:relative;animation:bob 5s ease-in-out infinite}
+.shop-visual .tag{position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
+.shop-visual .ph{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#7f8a8e;letter-spacing:.04em}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px 0 26px}
+.opt{border:3px solid var(--black);border-radius:20px;padding:20px;cursor:pointer;transition:.2s;background:var(--white);text-align:left;font-family:var(--body);color:var(--black)}
+.opt:hover{transform:translateY(-3px)}
+.opt.on{background:var(--cyan);box-shadow:5px 5px 0 var(--black)}
+.opt strong{display:block;font-family:var(--wide);font-size:16px;text-transform:uppercase;margin-bottom:4px}
+.opt span{font-size:14px;opacity:.75}
+.opt .price{display:block;margin-top:12px;font-family:var(--display);font-size:38px;opacity:1}
+.signup{display:flex;gap:10px;flex-wrap:wrap}
+.signup input{flex:1;min-width:220px;border:3px solid var(--black);border-radius:999px;padding:16px 22px;font:600 16px var(--body);outline:none;background:var(--white)}
+.signup input:focus{box-shadow:0 0 0 4px var(--cyan)}
+.btn{border:0;cursor:pointer;background:var(--black);color:var(--cyan);font-family:var(--wide);font-size:15px;letter-spacing:.05em;padding:17px 30px;border-radius:999px;transition:.2s;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{background:var(--cyan-d);color:var(--white);transform:rotate(-2deg) scale(1.04)}
+.btn svg{width:13px;height:18px}
+.note{margin-top:14px;font-size:13px;color:#5a666a;min-height:20px}
+.note.ok{color:var(--cyan-d);font-weight:800}
+
+.about{background:var(--black);padding:clamp(70px,10vw,140px) 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{border:2px solid var(--cyan);border-radius:22px;padding:26px 22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.stat.f{background:var(--cyan);color:var(--black)}
+.stat b{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.8vw,40px);line-height:1.12;text-transform:uppercase;margin-bottom:14px;overflow-wrap:normal;hyphens:none}
+.stat span{font-size:14px;line-height:1.4;opacity:.85}
+.about p.lead{margin-top:24px}
+
+.faq{background:var(--cyan);color:var(--black);padding:clamp(70px,9vw,120px) 0}
+.faq .eyebrow{color:var(--black)}
+.faq h2 em{color:var(--white)}
+.faq-list{margin-top:44px;display:flex;flex-direction:column;gap:12px;max-width:860px}
+details{background:var(--black);color:var(--white);border-radius:20px;padding:0 26px;transition:.2s}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--wide);font-size:clamp(15px,1.6vw,18px);text-transform:uppercase;letter-spacing:.02em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--cyan);color:var(--black);display:grid;place-items:center;font-style:normal;font-family:var(--wide);transition:.3s}
+details[open] summary i{rotate:45deg;background:var(--white)}
+details p{padding:0 0 24px;color:#b9c2c5;line-height:1.6;max-width:680px}
+
+footer{background:var(--black);padding:80px 0 30px;overflow:hidden;position:relative}
+footer .giant{font-family:var(--display);text-transform:uppercase;font-size:20vw;line-height:1.05;text-align:center;color:var(--cyan);display:flex;justify-content:center;align-items:center;gap:.01em;margin-bottom:30px;white-space:nowrap}
+footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s infinite}
+.foot{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center;color:#8b969a;font-size:14px;border-top:1px solid #26292c;padding-top:24px}
+.foot a:hover{color:var(--cyan)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1150px){.tagline{display:none}.stage{grid-template-columns:1fr auto 1fr}}
+@media (max-width:900px){
+  .what-grid,.how-grid,.shop-grid,.about-grid{grid-template-columns:1fr;gap:36px}
+  .cards{grid-template-columns:1fr}
+  .how-visual{min-height:420px}
+  .pills .pill.alt,.pills .burst{display:none}
+  .stage{grid-template-columns:1fr;justify-items:center;gap:0}
+  .stage .side.r{display:none}
+  .pouch-wrap{order:1;margin-top:-4vw;margin-bottom:0;width:min(62vw,300px)}
+  .stage .side{order:2;align-items:center;text-align:center;padding:26px 0 40px}
+  .tagline{display:none}
+  .cta-hero{align-self:center}
+}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- reusable bolt -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bolt" viewBox="0 0 100 140"><path d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z"/></symbol>
+</svg>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <nav>
+    <a href="#top" class="logo" aria-label="Dunastar Electrolytes">
+      <span class="w">DUNA<svg class="b"><use href="#bolt"/></svg>TAR</span>
+      <small>ELECTROLYTES</small>
+    </a>
+    <div class="pills">
+      <a class="burst" href="#co">MENU</a>
+      <a class="pill alt" href="#o-nas">O NÁS</a>
+      <a class="pill" href="#kupit">KÚPIŤ</a>
+    </div>
+  </nav>
+
+  <div id="floaters"></div>
+
+  <h1 class="headline" id="headline" aria-label="Electrolytes"><span class="ln" id="fit">ELECTRO</span><span class="ln">L<svg class="bolt-y" viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg>TES</span></h1>
+
+  <div class="stage">
+    <div class="side">
+      <p class="tagline">Dopĺňaj elektrolyty <b>jedným sáčkom.</b> Trénuj, uč sa, žij naplno – bez zbytočného zdržiavania.</p>
+      <a class="cta-hero" href="#kupit">NABIŤ SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></a>
+    </div>
+
+    <div class="pouch-wrap" id="pouchWrap">
+      <div class="ring"></div>
+      <!-- PLACEHOLDER SÁČOK – nahradí sa reálnou produktovou fotkou -->
+      <svg class="pouch" id="pouch" viewBox="0 0 260 320" role="img" aria-label="Sáčok Dunastar">
+        <use href="#sachet"/>
+      </svg>
+    </div>
+
+    <div class="side r">
+      <div class="star"><span>Elektro<br>lyty<br>v prášku</span></div>
+      <div class="stickers">
+        <span class="sticker s1">Elektrolyty</span>
+        <span class="sticker s2">Študentská firma</span>
+        <span class="sticker s3">Prášok</span>
+        <span class="sticker s4">Hydratácia</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- sachet symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sg" x1="0" x2="1">
+      <stop offset="0" stop-color="#242426"/><stop offset=".35" stop-color="#0d0d0e"/><stop offset=".7" stop-color="#050506"/><stop offset="1" stop-color="#1b1b1d"/>
+    </linearGradient>
+    <pattern id="crimp" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#111"/><rect width="3" height="9" fill="#2b2b2e"/></pattern>
+    <symbol id="sachet" viewBox="0 0 260 320">
+      <rect x="14" y="14" width="232" height="292" rx="6" fill="url(#sg)"/>
+      <rect x="14" y="14" width="232" height="30" rx="6" fill="url(#crimp)"/>
+      <rect x="14" y="276" width="232" height="30" rx="6" fill="url(#crimp)"/>
+      <path d="M14 44 H246" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M14 276 H246" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M36 52 L58 52 L30 270 L14 270 L14 60Z" fill="#fff" fill-opacity=".06"/>
+      <!-- tear notch -->
+      <path d="M246 70 l-9 4 l9 4" fill="none" stroke="#2b2b2e" stroke-width="2"/>
+      <!-- logo -->
+      <text x="38" y="152" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">DUNA</text>
+      <path transform="translate(131 122) scale(.2)" d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z" fill="#47c5d6"/>
+      <text x="156" y="152" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">TAR</text>
+      <text x="130" y="176" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="13.5" fill="#47c5d6" letter-spacing="3">ELECTROLYTES</text>
+      <rect x="62" y="200" width="136" height="26" rx="13" fill="none" stroke="#47c5d6" stroke-width="1.8"/>
+      <text x="130" y="218" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="12" fill="#fff" letter-spacing="3">PRÁŠOK</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="mq1"></div>
+</div>
+
+<!-- ================= WHAT ================= -->
+<section class="what" id="co">
+  <div class="wrap">
+    <div class="what-grid">
+      <div class="rv">
+        <div class="eyebrow"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Čo sú elektrolyty</div>
+        <h2>Iskra,<br>ktorú telo<br><em>potrebuje.</em></h2>
+      </div>
+      <p class="lead rv">Elektrolyty sú minerály, ktoré telu pomáhajú udržiavať hydratáciu a fungovanie svalov a nervov. Keď sa potíš, trénuješ alebo máš náročný deň, práve ich môžeš potrebovať doplniť. Dunastar ich dáva do praktického sáčku s práškom, ktorý vezmeš kamkoľvek.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card rv"><span class="n">01</span>
+        <div class="ic"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+        <h3>Energia</h3><p>Pre dni, keď musíš stíhať viac – škola, tréning aj brigáda v jednom.</p></article>
+      <article class="card rv" style="transition-delay:.1s"><span class="n">02</span>
+        <div class="ic"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+        <h3>Hydratácia</h3><p>Doplň minerály, ktoré telo stráca potením, a drž hydratáciu pod kontrolou.</p></article>
+      <article class="card rv" style="transition-delay:.2s"><span class="n">03</span>
+        <div class="ic"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+        <h3>Pohodlie</h3><p>Jeden sáčok, fľaša vody a ideš ďalej. Bez zložitého odmerávania.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="how" id="ako">
+  <div class="wrap how-grid">
+    <div>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Ako to funguje</div>
+      <h2 class="rv">Tri kroky<br>k <em>nabitiu.</em></h2>
+      <div class="steps">
+        <div class="step rv"><b>1</b><div><h4>Roztrhni sáčok</h4><p>Vreckový formát – do batoha, do vrecka, do tašky na tréning.</p></div></div>
+        <div class="step rv" style="transition-delay:.1s"><b>2</b><div><h4>Vysyp do vody</h4><p>Vymiešaj v pohári alebo fľaši. Presné dávkovanie doplníme podľa etikety.</p></div></div>
+        <div class="step rv" style="transition-delay:.2s"><b>3</b><div><h4>Choď naplno</h4><p>A nechaj telo robiť to, čo vie najlepšie.</p></div></div>
+      </div>
+    </div>
+    <div class="how-visual rv">
+      <div class="disc"></div>
+      <span class="chip c1">⚡ RÝCHLO</span><span class="chip c2">💧 HYDRATÁCIA</span><span class="chip c3">🎒 VŠADE S TEBOU</span>
+      <svg class="pouch" viewBox="0 0 260 320"><use href="#sachet"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BIG TEXT ================= -->
+<section class="bigtext" aria-hidden="true">
+  <div class="line rv">NABI SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+  <div class="line o rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg> NABI SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+  <div class="line rv">NABI SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="shop" id="kupit">
+  <div class="wrap shop-grid">
+    <div class="shop-visual rv">
+      <span class="tag">DUNASTAR · PRÁŠOK</span>
+      <svg class="pouch" viewBox="0 0 260 320"><use href="#sachet"/></svg>
+      <span class="ph">Placeholder – sem príde reálna fotka produktu</span>
+    </div>
+    <div>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Objednaj si</div>
+      <h2 class="rv">Daj si<br><em>svoj</em> boost.</h2>
+      <p class="lead rv" style="color:#3a4549;margin-top:22px">Zanechaj nám e-mail a dáme ti vedieť hneď, ako sa Dunastar dostane do predaja.</p>
+
+      <div class="opts rv" id="opts">
+        <button class="opt on" type="button"><strong>Štartovací balíček</strong><span>Vyskúšaj na pár dní</span><span class="price">— €</span></button>
+        <button class="opt" type="button"><strong>Mesačný balíček</strong><span>Na celý mesiac naplno</span><span class="price">— €</span></button>
+      </div>
+
+      <form class="signup rv" id="form">
+        <input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail">
+        <button class="btn" type="submit">DAJTE MI VEDIEŤ <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button>
+      </form>
+      <p class="note" id="note">Ceny a balenia doplníme. Formulár je zatiaľ len ukážka.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE 2 ================= -->
+<div class="marquee rev" aria-hidden="true"><div class="track" id="mq2"></div></div>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="o-nas">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>O nás</div>
+      <h2 class="rv">Mladí.<br>Hladní.<br><em>Nabití.</em></h2>
+      <p class="lead rv">Dunastar je študentská firma. Za značkou stoja študenti, ktorí chcú priniesť jednoduchý spôsob, ako dopĺňať elektrolyty – bez zbytočností a so štýlom.</p>
+    </div>
+    <div class="stats">
+      <div class="stat f rv"><b>Študentská<br>firma</b><span>Vyrastá v škole, myslí na trh.</span></div>
+      <div class="stat rv" style="transition-delay:.1s"><b style="color:var(--cyan)">Prášok</b><span>Rozmiešaš kdekoľvek, kde máš vodu.</span></div>
+      <div class="stat rv" style="transition-delay:.15s"><b style="color:var(--cyan)">Elektro-<br>lyty</b><span>Základ pre hydratáciu a výkon.</span></div>
+      <div class="stat f rv" style="transition-delay:.25s"><b>Dunastar</b><span>Názov, ktorý nabíja.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Časté otázky</div>
+    <h2 class="rv">Máš <em>otázky?</em></h2>
+    <div class="faq-list">
+      <details class="rv"><summary>Čo presne Dunastar obsahuje?<i>+</i></summary><p>Presné zloženie a dávkovanie doplníme podľa finálnej etikety produktu.</p></details>
+      <details class="rv"><summary>Kedy si ho budem môcť kúpiť?<i>+</i></summary><p>Zanechaj nám e-mail v sekcii vyššie a ozveme sa ti ako prvému, keď spustíme predaj.</p></details>
+      <details class="rv"><summary>Ako sa Dunastar užíva?<i>+</i></summary><p>Návod na užívanie a odporúčané dávkovanie doplníme podľa etikety. Pri zdravotných problémoch sa vždy poraď s lekárom.</p></details>
+      <details class="rv"><summary>Je to pre športovcov?<i>+</i></summary><p>Elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa. Detaily doplníme.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="giant" aria-hidden="true">DUNA<svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>TAR</div>
+  <div class="wrap foot">
+    <span>© 2026 Dunastar – študentská firma</span>
+    <span><a href="#top">Hore ↑</a></span>
+    <span>Doplnok stravy nenahrádza pestrú stravu.</span>
+  </div>
+</footer>
+
+<script>
+const bolt=(c='')=>`<svg class="b ${c}" viewBox="0 0 100 140"><use href="#bolt"/></svg>`;
+
+// marquees
+const words=['Nabi sa','Elektrolyty','Dunastar','Energize','Hydratácia','Naplno'];
+function fillMq(id){
+  const el=document.getElementById(id);
+  const row=words.map(w=>`<span>${w}${bolt()}</span>`).join('');
+  el.innerHTML=row+row+row+row;
+}
+fillMq('mq1');fillMq('mq2');
+
+// floating bolts in the hero
+const fl=document.getElementById('floaters');
+const spots=[ // left%, top%, height(vw), colour, rotation
+ [-1,6,16,'y',-16],[42,0,9,'y',-10],
+ [0,50,20,'w',-14],[86,47,22,'y',16],
+ [8,76,15,'y',-24],[90,80,16,'w',12],[26,60,10,'w',28],[66,57,11,'y',-14],[48,88,9,'w',8]
+];
+spots.forEach(([x,y,h,c,r],i)=>{
+  const d=document.createElement('div');
+  d.className='float-bolt '+c;
+  d.style.cssText=`left:${x}%;top:${y}%;height:${h}vw;width:${h*0.62}vw;--r0:${r}deg;animation-duration:${5+i*0.6}s,${3+i*0.37}s;animation-delay:${-i}s,${-i*0.8}s`;
+  d.innerHTML=bolt();
+  fl.appendChild(d);
+});
+
+// fit ENERGY to the screen width
+function fitHeadline(){
+  const h=document.getElementById('headline'),f=document.getElementById('fit');
+  h.style.fontSize='100px';
+  const w=f.getBoundingClientRect().width;
+  const fs=100*(document.documentElement.clientWidth*0.94)/w;
+  h.style.fontSize=fs+'px';
+  h.style.marginTop=(fs*0.05)+'px';
+  document.querySelector('.pouch-wrap').style.marginTop=(-fs*0.09)+'px';
+}
+document.fonts.ready.then(fitHeadline);addEventListener('resize',fitHeadline);fitHeadline();
+
+// pouch tilt
+const hero=document.querySelector('.hero'),pouch=document.getElementById('pouch');
+hero.addEventListener('mousemove',e=>{
+  const r=hero.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  pouch.style.transform=`rotate(${-7+x*10}deg) rotateY(${x*18}deg) rotateX(${-y*12}deg)`;
+});
+hero.addEventListener('mouseleave',()=>pouch.style.transform='');
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// options
+document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#opts .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+});
+
+// form (demo only)
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('note');
+  n.textContent='⚡ Super! Ozveme sa ti, keď to spustíme. (Ukážka – nič sa neodoslalo.)';
+  n.classList.add('ok');e.target.reset();
+});
+</script>
+</body>
+</html>
