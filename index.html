@@ -200,6 +200,22 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .flv-note{margin-top:28px;text-align:center;font-size:13px;color:#4a6a70}
 .flv .n{position:absolute;top:14px;left:16px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--black);color:var(--cyan);padding:6px 12px;border-radius:999px}
 @media (max-width:900px){.flv-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+.nutri{background:var(--black);padding:clamp(70px,10vw,140px) 0}
+.nutri-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.nutri-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.nutri-chips span{font-family:var(--wide);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:var(--cyan);color:var(--black)}
+.label{background:#f6f2e8;color:var(--black);border:4px solid var(--black);outline:3px solid #f6f2e8;outline-offset:0;padding:clamp(20px,3vw,34px);max-width:560px;margin-left:auto;width:100%;transform:rotate(1.2deg);box-shadow:10px 10px 0 var(--cyan)}
+.label h3{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:.005em;margin-bottom:18px}
+.label .per{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:15px;margin-bottom:12px}
+.label .bar{height:22px;background:var(--black);margin:6px 0 10px}
+.label dl{margin:0}
+.label .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:2px solid var(--black);font-size:clamp(14px,1.5vw,17px)}
+.label .row:first-child{border-top:3px solid var(--black)}
+.label .row b{font-weight:600;white-space:nowrap}
+.label .row small{display:block;font-size:.95em}
+.label .row .sub{display:flex;justify-content:space-between;gap:16px}
+.label .foot-note{margin-top:14px;font-size:12px;line-height:1.45;color:#333}
+@media (max-width:900px){.nutri-grid{grid-template-columns:1fr;gap:40px}.label{margin-inline:auto;transform:none}}
 .shop{background:var(--white);color:var(--black);padding:clamp(70px,10vw,140px) 0}
 .shop .eyebrow{color:var(--cyan-d)}
 .shop h2 em{color:var(--cyan-d)}
@@ -430,6 +446,33 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
   </div>
 </section>
 
+<!-- ================= NUTRITION ================= -->
+<section class="nutri" id="zlozenie">
+  <div class="wrap nutri-grid">
+    <div>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="nu_eye">Zloženie</span></div>
+      <h2 class="rv" data-i18n="nu_h2">Čo je<br>v <em>sáčku.</em></h2>
+      <p class="lead rv" style="margin-top:24px" data-i18n="nu_lead">Jeden sáčok má 10 g a rozpustíš ho v 500 ml vody. Elektrolyty podporujú hydratáciu a prispievajú k správnemu fungovaniu svalov a nervovej sústavy.</p>
+      <div class="nutri-chips rv"><span data-i18n="nu_c1">Magnézium</span><span data-i18n="nu_c2">Vitamín C</span><span data-i18n="nu_c3">Draslík</span><span data-i18n="nu_c4">Zinok</span><span data-i18n="nu_c5">B-vitamíny</span></div>
+    </div>
+    <div class="label rv">
+      <h3 data-i18n="nu_title">Výživové údaje</h3>
+      <div class="per"><span data-i18n="nu_per">na 100 g</span></div>
+      <div class="bar"></div>
+      <dl>
+        <div class="row"><span data-i18n="nu_en">Energia</span><b>635 kJ / 150 kcal</b></div>
+        <div class="row"><span><span data-i18n="nu_fat">Tuky</span><small data-i18n="nu_sat">z toho nasýtené mastné kyseliny</small></span><span style="text-align:right"><b>0 g</b><small><b>0 g</b></small></span></div>
+        <div class="row"><span><span data-i18n="nu_carb">Sacharidy</span><small data-i18n="nu_sug">z toho cukry</small></span><span style="text-align:right"><b>36,5 g</b><small><b>12,4 g</b></small></span></div>
+        <div class="row"><span data-i18n="nu_fib">Vláknina</span><b>0 g</b></div>
+        <div class="row"><span data-i18n="nu_pro">Bielkoviny</span><b>0,3 g</b></div>
+        <div class="row"><span data-i18n="nu_salt">Soľ</span><b>16 g</b></div>
+      </dl>
+      <div class="bar" style="margin-top:12px"></div>
+      <p class="foot-note" data-i18n="nu_note">*Toto vrecúško obsahuje 10 gramov produktu, ktorý je potrebné rozpustiť v 500 ml vody. Zmes dôkladne premiešajte, aby sa produkt úplne rozpustil. Po premiešaní je nápoj ihneď pripravený na konzumáciu.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= SHOP ================= -->
 <section class="shop" id="kupit">
   <div class="wrap shop-grid">
@@ -521,13 +564,19 @@ sk:{
   c3h:'Pohodlie',c3p:'Jeden sáčok, fľaša vody a ideš ďalej. Bez zložitého odmerávania.',
   h_eye:'Ako to funguje',h_h2:'Tri kroky<br>k <em>nabitiu.</em>',
   s1h:'Roztrhni sáčok',s1p:'Vreckový formát – do batoha, do vrecka, do tašky na tréning.',
-  s2h:'Vysyp do vody',s2p:'Vymiešaj v pohári alebo fľaši. Presné dávkovanie doplníme podľa etikety.',
+  s2h:'Vysyp do vody',s2p:'Sáčok (10 g) rozmiešaj v 500 ml vody a dôkladne premiešaj. Nápoj je hneď pripravený.',
   s3h:'Choď naplno',s3p:'A nechaj telo robiť to, čo vie najlepšie.',
   ch1:'⚡ RÝCHLO',ch2:'💧 HYDRATÁCIA',ch3:'🌍 VŠADE S TEBOU',
   fl_eye:'Príchute',fl_h2:'Vyber si<br><em>príchuť.</em>',fl1:'Čučoriedka',fl2:'Maracuja',fl3:'Broskyňa',
   fl_lead:'Tri príchute, jeden sáčok. Každá chutí ovocne a sviežo, takže hydratácia nie je povinnosť, ale radosť. Vyber si tú svoju, alebo vyskúšaj všetky.',
   fl1p:'Jemne sladká a sýta, s ovocnou chuťou čučoriedok.',fl2p:'Exotická a výrazná, s kyslastým nádychom.',fl3p:'Mäkká a šťavnatá, letná klasika do každého pohára.',
-  fl_note:'Chute a presné zloženie doladíme podľa finálnej etikety.',
+  fl_note:'Jedno balenie = 10 g prášku na 500 ml vody. Každú príchuť poznáš podľa vlastnej nálepky.',
+  nu_eye:'Zloženie',nu_h2:'Čo je<br>v <em>sáčku.</em>',
+  nu_lead:'Jeden sáčok má 10 g a rozpustíš ho v 500 ml vody. Elektrolyty podporujú hydratáciu a prispievajú k správnemu fungovaniu svalov a nervovej sústavy.',
+  nu_c1:'Magnézium',nu_c2:'Vitamín C',nu_c3:'Draslík',nu_c4:'Zinok',nu_c5:'B-vitamíny',
+  nu_title:'Výživové údaje',nu_per:'na 100 g',nu_en:'Energia',nu_fat:'Tuky',nu_sat:'z toho nasýtené mastné kyseliny',
+  nu_carb:'Sacharidy',nu_sug:'z toho cukry',nu_fib:'Vláknina',nu_pro:'Bielkoviny',nu_salt:'Soľ',
+  nu_note:'*Toto vrecúško obsahuje 10 gramov produktu, ktorý je potrebné rozpustiť v 500 ml vody. Zmes dôkladne premiešajte, aby sa produkt úplne rozpustil. Po premiešaní je nápoj ihneď pripravený na konzumáciu.',
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',ph:'Placeholder – sem príde reálna fotka produktu',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
@@ -545,10 +594,10 @@ sk:{
   t3h:'Elektro-<br>lyty',t3p:'Základ pre hydratáciu a výkon.',
   t4p:'Názov, ktorý nabíja.',
   f_eye:'Časté otázky',f_h2:'Máš <em>otázky?</em>',
-  q1:'Čo presne Dunastar obsahuje?',a1:'Presné zloženie a dávkovanie doplníme podľa finálnej etikety produktu.',
+  q1:'Čo presne Dunastar obsahuje?',a1:'Jeden sáčok (10 g) obsahuje magnézium, vitamín C, draslík, zinok a ďalšie B-vitamíny. Všetky výživové údaje nájdeš v tabuľke vyššie.',
   q2:'Kedy si ho budem môcť kúpiť?',a2:'Zanechaj nám e-mail v sekcii vyššie a ozveme sa ti ako prvému, keď spustíme predaj.',
-  q3:'Ako sa Dunastar užíva?',a3:'Návod na užívanie a odporúčané dávkovanie doplníme podľa etikety. Pri zdravotných problémoch sa vždy poraď s lekárom.',
-  q4:'Je to pre športovcov?',a4:'Elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa. Detaily doplníme.',
+  q3:'Ako sa Dunastar užíva?',a3:'Obsah jedného sáčku (10 g) rozpusti v 500 ml vody a dôkladne premiešaj, aby sa všetko úplne rozpustilo. Nápoj je hneď pripravený na pitie. Pri zdravotných problémoch sa vždy poraď s lekárom.',
+  q4:'Je to pre športovcov?',a4:'Nie len pre nich – elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa.',
   f1:'© 2026 Dunastar – študentská firma',f2:'Hore ↑',f3:'Doplnok stravy nenahrádza pestrú stravu.'
 },
 hu:{
@@ -566,13 +615,19 @@ hu:{
   c3h:'Egyszerű',c3p:'Tasak, víz, kész. Nincs mérőkanál, nincs bonyolítás.',
   h_eye:'Így megy',h_h2:'Három mozdulat,<br>és <em>mehet.</em>',
   s1h:'Szakítsd fel',s1p:'Pici tasak: elfér a zsebedben, a hátizsákodban, az edzőtáskádban.',
-  s2h:'Add hozzá a vizet',s2p:'Önts egy pohár vagy palack vízbe, és keverd el. A pontos adagolás a csomagoláson lesz.',
+  s2h:'Add hozzá a vizet',s2p:'A tasak (10 g) tartalmát keverd el 500 ml vízben, alaposan. Az ital azonnal kész.',
   s3h:'Indulhatsz',s3p:'A többit majd a tested elintézi.',
   ch1:'⚡ GYORS',ch2:'💧 SZOMJOLTÓ',ch3:'🌍 MINDENHOL',
   fl_eye:'Ízek',fl_h2:'Válassz<br><em>ízt.</em>',fl1:'Áfonya',fl2:'Maracuja',fl3:'Barack',
   fl_lead:'Három íz, egy tasak. Mindegyik gyümölcsös és üdítő, így a folyadékpótlás nem kötelező penzum, hanem élvezet. Válaszd ki a kedvencedet, vagy próbáld ki mindet.',
   fl1p:'Lágyan édes, telt, igazi áfonyás ízzel.',fl2p:'Egzotikus és karakteres, enyhén savanykás kicsengéssel.',fl3p:'Puha és lédús, nyári klasszikus minden pohárba.',
-  fl_note:'Az ízeket és a pontos összetételt a végleges címke alapján pontosítjuk.',
+  fl_note:'Egy kiszerelés = 10 g por 500 ml vízhez. Minden ízt a saját matricájáról ismersz fel.',
+  nu_eye:'Összetétel',nu_h2:'Mi van<br>a <em>tasakban.</em>',
+  nu_lead:'Egy tasak 10 g, és 500 ml vízben oldod fel. Az elektrolitok támogatják a hidratáltságot, és hozzájárulnak az izmok és az idegrendszer megfelelő működéséhez.',
+  nu_c1:'Magnézium',nu_c2:'C-vitamin',nu_c3:'Kálium',nu_c4:'Cink',nu_c5:'B-vitaminok',
+  nu_title:'Tápérték',nu_per:'100 g termékben',nu_en:'Energia',nu_fat:'Zsír',nu_sat:'ebből telített zsírsavak',
+  nu_carb:'Szénhidrát',nu_sug:'ebből cukrok',nu_fib:'Rost',nu_pro:'Fehérje',nu_salt:'Só',
+  nu_note:'*Ez a tasak 10 gramm terméket tartalmaz, amelyet 500 ml vízben kell feloldani. A keveréket alaposan keverd el, hogy a termék teljesen feloldódjon. Keverés után az ital azonnal fogyasztható.',
   big:'TÖLTŐDJ FEL',
   tag:'DUNASTAR · POR',ph:'Ide jön majd a valódi termékfotó',
   b_eye:'Rendelés',b_h2:'Kérd a<br><em>saját</em> adagod.',
@@ -590,10 +645,10 @@ hu:{
   t3h:'Elektro-<br>lit',t3p:'Ami edzés, hőség vagy hosszú nap után kell.',
   t4p:'Egy név, ami feltölt.',
   f_eye:'Kérdések',f_h2:'Van <em>kérdésed?</em>',
-  q1:'Mi van benne?',a1:'Az összetételt és az adagolást a végleges címke alapján írjuk ide.',
+  q1:'Mi van benne?',a1:'Egy tasak (10 g) magnéziumot, C-vitamint, káliumot, cinket és további B-vitaminokat tartalmaz. A teljes tápértéktáblázatot fent találod.',
   q2:'Mikor kapható?',a2:'Add meg fent az e-mail-címedet, és elsőként értesítünk, ha indul az árusítás.',
-  q3:'Hogyan használjam?',a3:'A használati útmutató és az adagolás a címkén lesz. Ha egészségügyi gondod van, előbb kérdezd meg az orvosodat.',
-  q4:'Csak sportolóknak való?',a4:'Nem csak nekik: edzés, kánikula vagy kemény nap után is jól jön. A részleteket hamarosan kiegészítjük.',
+  q3:'Hogyan használjam?',a3:'Egy tasak (10 g) tartalmát oldd fel 500 ml vízben, és alaposan keverd el, hogy teljesen feloldódjon. Az ital azonnal fogyasztható. Ha egészségügyi gondod van, előbb kérdezd meg az orvosodat.',
+  q4:'Csak sportolóknak való?',a4:'Nem csak nekik: edzés, kánikula vagy kemény nap után is jól jön.',
   f1:'© 2026 Dunastar – diákcég',f2:'Vissza fel ↑',f3:'Az étrend-kiegészítő nem helyettesíti a változatos étrendet.'
 }};
 
