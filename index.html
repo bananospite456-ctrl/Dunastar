@@ -193,18 +193,32 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .flavors .eyebrow{color:var(--black)}
 .flavors h2 em{color:var(--cyan-d)}
 .flv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.flv{position:relative;background:var(--white);border:3px solid var(--black);border-radius:26px;padding:34px 22px 24px;text-align:center;box-shadow:6px 6px 0 var(--black);transition:.25s}
-.flv:hover{transform:translateY(-8px) rotate(-1deg)}
-.flv img{width:100%;height:220px;object-fit:contain;display:block;margin-bottom:18px}
+.flv{position:relative;overflow:hidden;background:var(--t,#fff);border:3px solid var(--black);border-radius:26px;padding:34px 22px 28px;text-align:center;box-shadow:8px 8px 0 var(--black);transition:transform .25s,rotate .25s,opacity .8s}
+.flv:hover{transform:translateY(-8px);rotate:0deg}
+.flv.f1{--c:#7fa6ff;--t:#dfe9ff;rotate:-1.6deg}
+.flv.f2{--c:#ffd93d;--t:#fff2b3;rotate:1.2deg}
+.flv.f3{--c:#ff9d78;--t:#ffe3d3;rotate:-1deg}
+.flv::before{content:"";position:absolute;left:50%;top:44px;width:min(78%,240px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--c);border:3px solid var(--black)}
+.flv::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.14) 1.2px,transparent 1.6px) 0 0/14px 14px;opacity:.55;pointer-events:none;-webkit-mask:linear-gradient(transparent 55%,#000);mask:linear-gradient(transparent 55%,#000)}
+.flv img{position:relative;z-index:1;width:100%;height:230px;object-fit:contain;display:block;margin-bottom:22px;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.18))}
+.flv h3{position:relative;z-index:1}
 .flv h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,46px);text-transform:uppercase;letter-spacing:.01em}
 .flv p{margin-top:10px;font-size:15px;line-height:1.5;color:#4a5a5e}
 .flv-note{margin-top:28px;text-align:center;font-size:13px;color:#4a6a70}
-.flv .n{position:absolute;top:14px;left:16px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--black);color:var(--cyan);padding:6px 12px;border-radius:999px}
-@media (max-width:900px){.flv-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+.flv .n{position:absolute;z-index:2;top:14px;left:16px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--black);color:var(--cyan);padding:6px 12px;border-radius:999px}
+@media (max-width:900px){.flv-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto;gap:32px}}
 .nutri{background:var(--black);padding:clamp(70px,10vw,140px) 0}
 .nutri-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .nutri-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.nutri-chips span{font-family:var(--wide);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:var(--cyan);color:var(--black)}
+.nutri-chips button{font-family:var(--wide);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:var(--cyan);color:var(--black);border:2px solid var(--cyan);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .2s}
+.nutri-chips button::after{content:"+";font-size:16px;line-height:1;transition:rotate .2s}
+.nutri-chips button:hover{transform:translateY(-2px)}
+.nutri-chips button[aria-expanded="true"]{background:transparent;color:var(--cyan)}
+.nutri-chips button[aria-expanded="true"]::after{rotate:45deg}
+.nutri-chips button:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.nutri-info p{margin-top:18px;padding:16px 20px;border-left:4px solid var(--cyan);background:rgba(255,255,255,.07);font-size:16px;line-height:1.55;animation:fadeUp .3s ease}
+.nutri-info p[hidden]{display:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .label{background:#f6f2e8;color:var(--black);border:4px solid var(--black);outline:3px solid #f6f2e8;outline-offset:0;padding:clamp(20px,3vw,34px);max-width:560px;margin-left:auto;width:100%;transform:rotate(1.2deg);box-shadow:10px 10px 0 var(--cyan)}
 .label h3{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:.005em;margin-bottom:18px}
 .label .per{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:15px;margin-bottom:12px}
@@ -298,7 +312,7 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 
 /* decorative text can't be selected; real content (paragraphs, FAQ, table) still can */
 .logo,.headline,.marquee,.bigtext,.star,.sticker,.chip,.burst,.pill,.btn,.cta-hero,.opt,.eyebrow,
-.card .n,.flv .n,.step b,.tag,.ph,.nutri-chips span,footer .giant,summary i,.lang button{
+.card .n,.flv .n,.step b,.tag,.ph,.nutri-chips button,footer .giant,summary i,.lang button{
   -webkit-user-select:none;user-select:none}
 a,button,summary{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -452,9 +466,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       </div>
     </div>
     <div class="flv-grid">
-      <article class="flv rv"><span class="n">01</span><img src="img/blueberry.png" alt="" loading="lazy"><h3 data-i18n="fl1">Čučoriedka</h3></article>
-      <article class="flv rv" style="transition-delay:.1s"><span class="n">02</span><img src="img/passion.png" alt="" loading="lazy"><h3 data-i18n="fl2">Maracuja</h3></article>
-      <article class="flv rv" style="transition-delay:.2s"><span class="n">03</span><img src="img/peach.png" alt="" loading="lazy"><h3 data-i18n="fl3">Broskyňa</h3></article>
+      <article class="flv f1 rv"><span class="n">01</span><img src="img/blueberry.png" alt="" loading="lazy"><h3 data-i18n="fl1">Čučoriedka</h3></article>
+      <article class="flv f2 rv" style="transition-delay:.1s"><span class="n">02</span><img src="img/passion.png" alt="" loading="lazy"><h3 data-i18n="fl2">Maracuja</h3></article>
+      <article class="flv f3 rv" style="transition-delay:.2s"><span class="n">03</span><img src="img/peach.png" alt="" loading="lazy"><h3 data-i18n="fl3">Broskyňa</h3></article>
     </div>
   </div>
 </section>
@@ -466,7 +480,20 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="nu_eye">Zloženie</span></div>
       <h2 class="rv" data-i18n="nu_h2">Čo je<br>v <em>sáčku.</em></h2>
       <p class="lead rv" style="margin-top:24px" data-i18n="nu_lead">Jeden sáčok má 10 g a rozpustíš ho v 500 ml vody. Elektrolyty podporujú hydratáciu a prispievajú k správnemu fungovaniu svalov a nervovej sústavy.</p>
-      <div class="nutri-chips rv"><span data-i18n="nu_c1">Magnézium</span><span data-i18n="nu_c2">Vitamín C</span><span data-i18n="nu_c3">Draslík</span><span data-i18n="nu_c4">Zinok</span><span data-i18n="nu_c5">B-vitamíny</span></div>
+      <div class="nutri-chips rv" role="group">
+        <button type="button" aria-expanded="false" aria-controls="nd1" data-i18n="nu_c1">Magnézium</button>
+        <button type="button" aria-expanded="false" aria-controls="nd2" data-i18n="nu_c2">Vitamín C</button>
+        <button type="button" aria-expanded="false" aria-controls="nd3" data-i18n="nu_c3">Draslík</button>
+        <button type="button" aria-expanded="false" aria-controls="nd4" data-i18n="nu_c4">Zinok</button>
+        <button type="button" aria-expanded="false" aria-controls="nd5" data-i18n="nu_c5">B-vitamíny</button>
+      </div>
+      <div class="nutri-info" aria-live="polite">
+        <p id="nd1" hidden data-i18n="nu_d1"></p>
+        <p id="nd2" hidden data-i18n="nu_d2"></p>
+        <p id="nd3" hidden data-i18n="nu_d3"></p>
+        <p id="nd4" hidden data-i18n="nu_d4"></p>
+        <p id="nd5" hidden data-i18n="nu_d5"></p>
+      </div>
     </div>
     <div class="label rv">
       <h3 data-i18n="nu_title">Výživové údaje</h3>
@@ -578,6 +605,11 @@ sk:{
   nu_eye:'Zloženie',nu_h2:'Čo je<br>v <em>sáčku.</em>',
   nu_lead:'Jeden sáčok má 10 g a rozpustíš ho v 500 ml vody. Elektrolyty podporujú hydratáciu a prispievajú k správnemu fungovaniu svalov a nervovej sústavy.',
   nu_c1:'Magnézium',nu_c2:'Vitamín C',nu_c3:'Draslík',nu_c4:'Zinok',nu_c5:'B-vitamíny',
+  nu_d1:'Prispieva k zníženiu únavy a vyčerpania, k správnej funkcii svalov a nervovej sústavy a k normálnemu energetickému metabolizmu.',
+  nu_d2:'Prispieva k správnej funkcii imunitného systému, k zníženiu únavy a vyčerpania a chráni bunky pred oxidačným stresom.',
+  nu_d3:'Prispieva k správnej funkcii svalov a nervovej sústavy a k udržaniu normálneho krvného tlaku.',
+  nu_d4:'Prispieva k správnej funkcii imunitného systému a normálnym kognitívnym funkciám, k zdraviu pokožky, vlasov a nechtov a chráni bunky pred oxidačným stresom.',
+  nu_d5:'Prispievajú k normálnemu energetickému metabolizmu, k správnej funkcii nervovej sústavy a k zníženiu únavy a vyčerpania.',
   nu_title:'Výživové údaje',nu_per:'na 100 g',nu_en:'Energia',nu_fat:'Tuky',nu_sat:'z toho nasýtené mastné kyseliny',
   nu_carb:'Sacharidy',nu_sug:'z toho cukry',nu_fib:'Vláknina',nu_pro:'Bielkoviny',nu_salt:'Soľ',
   nu_note:'*Toto vrecúško obsahuje 10 gramov produktu, ktorý je potrebné rozpustiť v 500 ml vody. Zmes dôkladne premiešajte, aby sa produkt úplne rozpustil. Po premiešaní je nápoj ihneď pripravený na konzumáciu.',
@@ -622,6 +654,11 @@ hu:{
   nu_eye:'Összetétel',nu_h2:'Mi van<br>a <em>tasakban?</em>',
   nu_lead:'Egy tasak 10 g, és 500 ml vízben kell feloldani. Az elektrolitok támogatják a hidratációt, és hozzájárulnak az izmok és az idegrendszer megfelelő működéséhez.',
   nu_c1:'Magnézium',nu_c2:'C-vitamin',nu_c3:'Kálium',nu_c4:'Cink',nu_c5:'B-vitaminok',
+  nu_d1:'Hozzájárul a fáradtság és a kimerültség csökkentéséhez, az izmok és az idegrendszer normál működéséhez, valamint a normál energiaanyagcseréhez.',
+  nu_d2:'Hozzájárul az immunrendszer normál működéséhez és a fáradtság csökkentéséhez, és védi a sejteket az oxidatív stressztől.',
+  nu_d3:'Hozzájárul az izmok és az idegrendszer normál működéséhez, valamint a normál vérnyomás fenntartásához.',
+  nu_d4:'Hozzájárul az immunrendszer és a normál kognitív funkciók működéséhez, a bőr, a haj és a köröm egészségéhez, és védi a sejteket az oxidatív stressztől.',
+  nu_d5:'Hozzájárulnak a normál energiaanyagcseréhez, az idegrendszer megfelelő működéséhez és a fáradtság csökkentéséhez.',
   nu_title:'Tápérték adatok',nu_per:'100 g-ra',nu_en:'Energia',nu_fat:'Zsír',nu_sat:'ebből telített zsírsavak',
   nu_carb:'Szénhidrát',nu_sug:'ebből cukrok',nu_fib:'Rost',nu_pro:'Fehérje',nu_salt:'Só',
   nu_note:'*Egy tasak 10 gramm terméket tartalmaz, amelyet 500 ml vízben kell feloldani. Alaposan keverd el, hogy teljesen feloldódjon. Elkeverés után azonnal fogyasztható.',
@@ -713,6 +750,13 @@ hero.addEventListener('mouseleave',()=>pouch.style.transform='');
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// nutrient tabs
+document.querySelectorAll('.nutri-chips button').forEach(b=>b.addEventListener('click',()=>{
+  const open=b.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.nutri-chips button').forEach(x=>{x.setAttribute('aria-expanded','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
+  if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}
+}));
 
 // options
 document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
