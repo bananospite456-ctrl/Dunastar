@@ -196,6 +196,8 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .flv:hover{transform:translateY(-8px) rotate(-1deg)}
 .flv img{width:100%;height:220px;object-fit:contain;display:block;margin-bottom:18px}
 .flv h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,46px);text-transform:uppercase;letter-spacing:.01em}
+.flv p{margin-top:10px;font-size:15px;line-height:1.5;color:#4a5a5e}
+.flv-note{margin-top:28px;text-align:center;font-size:13px;color:#4a6a70}
 .flv .n{position:absolute;top:14px;left:16px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--black);color:var(--cyan);padding:6px 12px;border-radius:999px}
 @media (max-width:900px){.flv-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
 .shop{background:var(--white);color:var(--black);padding:clamp(70px,10vw,140px) 0}
@@ -412,13 +414,19 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 <!-- ================= FLAVORS ================= -->
 <section class="flavors" id="prichute">
   <div class="wrap">
-    <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="fl_eye">Príchute</span></div>
-    <h2 class="rv" data-i18n="fl_h2">Vyber si<br><em>príchuť.</em></h2>
-    <div class="flv-grid">
-      <article class="flv rv"><span class="n">01</span><img src="img/blueberry.png" alt="" loading="lazy"><h3 data-i18n="fl1">Čučoriedka</h3></article>
-      <article class="flv rv" style="transition-delay:.1s"><span class="n">02</span><img src="img/passion.png" alt="" loading="lazy"><h3 data-i18n="fl2">Maracuja</h3></article>
-      <article class="flv rv" style="transition-delay:.2s"><span class="n">03</span><img src="img/peach.png" alt="" loading="lazy"><h3 data-i18n="fl3">Broskyňa</h3></article>
+    <div class="what-grid">
+      <div class="rv">
+        <div class="eyebrow"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="fl_eye">Príchute</span></div>
+        <h2 data-i18n="fl_h2">Vyber si<br><em>príchuť.</em></h2>
+      </div>
+      <p class="lead rv" style="color:#2d474d" data-i18n="fl_lead">Tri príchute, jeden sáčok. Každá chutí ovocne a sviežo, takže hydratácia nie je povinnosť, ale radosť. Vyber si tú svoju, alebo vyskúšaj všetky.</p>
     </div>
+    <div class="flv-grid">
+      <article class="flv rv"><span class="n">01</span><img src="img/blueberry.png" alt="" loading="lazy"><h3 data-i18n="fl1">Čučoriedka</h3><p data-i18n="fl1p">Jemne sladká a sýta, s ovocnou chuťou čučoriedok.</p></article>
+      <article class="flv rv" style="transition-delay:.1s"><span class="n">02</span><img src="img/passion.png" alt="" loading="lazy"><h3 data-i18n="fl2">Maracuja</h3><p data-i18n="fl2p">Exotická a výrazná, s kyslastým nádychom.</p></article>
+      <article class="flv rv" style="transition-delay:.2s"><span class="n">03</span><img src="img/peach.png" alt="" loading="lazy"><h3 data-i18n="fl3">Broskyňa</h3><p data-i18n="fl3p">Mäkká a šťavnatá, letná klasika do každého pohára.</p></article>
+    </div>
+    <p class="flv-note rv" data-i18n="fl_note">Chute a presné zloženie doladíme podľa finálnej etikety.</p>
   </div>
 </section>
 
@@ -517,6 +525,9 @@ sk:{
   s3h:'Choď naplno',s3p:'A nechaj telo robiť to, čo vie najlepšie.',
   ch1:'⚡ RÝCHLO',ch2:'💧 HYDRATÁCIA',ch3:'🌍 VŠADE S TEBOU',
   fl_eye:'Príchute',fl_h2:'Vyber si<br><em>príchuť.</em>',fl1:'Čučoriedka',fl2:'Maracuja',fl3:'Broskyňa',
+  fl_lead:'Tri príchute, jeden sáčok. Každá chutí ovocne a sviežo, takže hydratácia nie je povinnosť, ale radosť. Vyber si tú svoju, alebo vyskúšaj všetky.',
+  fl1p:'Jemne sladká a sýta, s ovocnou chuťou čučoriedok.',fl2p:'Exotická a výrazná, s kyslastým nádychom.',fl3p:'Mäkká a šťavnatá, letná klasika do každého pohára.',
+  fl_note:'Chute a presné zloženie doladíme podľa finálnej etikety.',
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',ph:'Placeholder – sem príde reálna fotka produktu',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
@@ -559,6 +570,9 @@ hu:{
   s3h:'Indulhatsz',s3p:'A többit majd a tested elintézi.',
   ch1:'⚡ GYORS',ch2:'💧 SZOMJOLTÓ',ch3:'🌍 MINDENHOL',
   fl_eye:'Ízek',fl_h2:'Válassz<br><em>ízt.</em>',fl1:'Áfonya',fl2:'Maracuja',fl3:'Barack',
+  fl_lead:'Három íz, egy tasak. Mindegyik gyümölcsös és üdítő, így a folyadékpótlás nem kötelező penzum, hanem élvezet. Válaszd ki a kedvencedet, vagy próbáld ki mindet.',
+  fl1p:'Lágyan édes, telt, igazi áfonyás ízzel.',fl2p:'Egzotikus és karakteres, enyhén savanykás kicsengéssel.',fl3p:'Puha és lédús, nyári klasszikus minden pohárba.',
+  fl_note:'Az ízeket és a pontos összetételt a végleges címke alapján pontosítjuk.',
   big:'TÖLTŐDJ FEL',
   tag:'DUNASTAR · POR',ph:'Ide jön majd a valódi termékfotó',
   b_eye:'Rendelés',b_h2:'Kérd a<br><em>saját</em> adagod.',
