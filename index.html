@@ -60,7 +60,7 @@ nav .logo .w svg{color:var(--black)}
 .cart{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--cyan);transition:transform .2s}
 .cart:hover{transform:translateY(-2px) rotate(-6deg)}
 .cart svg{width:22px;height:22px}
-.unit{margin:-8px 0 24px;font-family:var(--wide);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.opts.single{grid-template-columns:minmax(0,260px)}
 .lang{display:inline-flex;background:var(--black);border-radius:999px;padding:4px;gap:2px}
 .lang button{border:0;cursor:pointer;font-family:var(--wide);font-size:13px;letter-spacing:.06em;padding:8px 13px;border-radius:999px;background:transparent;color:var(--cyan);transition:.2s}
 .lang button[aria-pressed="true"]{background:var(--cyan);color:var(--black)}
@@ -301,7 +301,7 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
   .tagline{display:none}
   .cta-hero{align-self:center}
 }
-@media (max-width:520px){.opts{grid-template-columns:1fr}}
+@media (max-width:520px){.opts,.opts.single{grid-template-columns:1fr}}
 /* phones: keep the top bar inside the screen */
 @media (max-width:640px){
   nav{padding:16px 16px;gap:10px}
@@ -316,7 +316,7 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 .logo,.headline,.marquee,.bigtext,.star,.sticker,.chip,.burst,.pill,.btn,.cta-hero,.opt,.eyebrow,
 .card .n,.flv .n,.step b,.tag,.ph,.nutri-chips button,footer .giant,summary i,.lang button{
   -webkit-user-select:none;user-select:none}
-.pouch,.pouch-wrap,.shop-visual,.how-visual,.pouch *,.cart,.unit{-webkit-user-select:none;user-select:none}
+.pouch,.pouch-wrap,.shop-visual,.how-visual,.pouch *,.cart{-webkit-user-select:none;user-select:none}
 a,button,summary{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -528,11 +528,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="b_eye">Objednaj si</span></div>
       <h2 class="rv" data-i18n="b_h2">Daj si<br><em>svoj</em> boost.</h2>
 
-      <div class="opts rv" id="opts">
-        <button class="opt on" type="button" data-pkg="weekly"><strong data-i18n="o1h">Týždenný balíček</strong><span data-i18n="o1p">7 sáčkov na celý týždeň</span><span class="price">10,50 €</span></button>
-        <button class="opt" type="button" data-pkg="monthly"><strong data-i18n="o2h">Mesačný balíček</strong><span data-i18n="o2p">30 sáčkov na celý mesiac</span><span class="price">45,00 €</span></button>
+      <div class="opts single rv" id="opts">
+        <button class="opt on" type="button" data-pkg="piece"><strong data-i18n="o1h">1 sáčok</strong><span data-i18n="o1p">10 g elektrolytového prášku</span><span class="price">1,50 €</span></button>
       </div>
-      <p class="unit rv" data-i18n="unit">1 sáčok = 1,50 €</p>
 
       <form class="signup rv" id="form">
         <input type="email" required placeholder="tvoj@email.sk" data-i18n-ph="email_ph" data-i18n-aria="email_aria" aria-label="E-mail">
@@ -621,7 +619,7 @@ sk:{
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
-  o1h:'Týždenný balíček',o1p:'7 sáčkov na celý týždeň',o2h:'Mesačný balíček',o2p:'30 sáčkov na celý mesiac',unit:'1 sáčok = 1,50 €',cart_aria:'Objednať',
+  o1h:'1 sáčok',o1p:'10 g elektrolytového prášku',cart_aria:'Objednať',
   email_ph:'tvoj@email.sk',email_aria:'E-mail',btn:'DAJTE MI VEDIEŤ',
   note_demo:'⚡ Super! Ozveme sa ti, keď to spustíme. (Ukážka – nič sa neodoslalo.)',
   note_ok:'⚡ Super! Ozveme sa ti, keď to spustíme.',
@@ -670,7 +668,7 @@ hu:{
   big:'TÖLTSD FEL',
   tag:'DUNASTAR · ITALPOR',
   b_eye:'Rendeld elő',b_h2:'Adj magadnak<br>egy <em>saját</em><br>löketet.',
-  o1h:'Heti csomag',o1p:'7 tasak egy hétre',o2h:'Havi csomag',o2p:'30 tasak egy hónapra',unit:'1 tasak = 1,50 €',cart_aria:'Előrendelés',
+  o1h:'1 tasak',o1p:'10 g elektrolitpor',cart_aria:'Előrendelés',
   email_ph:'te@email.hu',email_aria:'E-mail',btn:'SZÓLJATOK, HA INDUL',
   note_demo:'⚡ Köszi! Szólunk, amint indulunk. (Bemutató – még nem küldtünk el semmit.)',
   note_ok:'⚡ Köszi! Szólunk, amint indulunk.',
