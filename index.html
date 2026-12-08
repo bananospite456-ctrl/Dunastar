@@ -243,12 +243,7 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .note.ok{color:var(--cyan-d);font-weight:800}
 
 .about{background:var(--black);padding:clamp(70px,10vw,140px) 0}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.facts{margin:0}
-.facts>div{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.22)}
-.facts>div:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
-.facts dt{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1;color:var(--cyan);text-transform:uppercase}
-.facts dd{margin:0;font-size:16px;line-height:1.45}
+.about-grid>div{max-width:780px}
 .about p.lead{margin-top:24px}
 
 .faq{background:var(--cyan);color:var(--black);padding:clamp(70px,9vw,120px) 0}
@@ -290,7 +285,7 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
   .tagline{display:none}
   .cta-hero{align-self:center}
 }
-@media (max-width:520px){.opts{grid-template-columns:1fr}.facts>div{grid-template-columns:1fr;gap:6px}}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
 /* phones: keep the top bar inside the screen */
 @media (max-width:640px){
   nav{padding:16px 16px;gap:10px}
@@ -526,14 +521,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <div>
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="a_eye">O nás</span></div>
       <h2 class="rv" data-i18n="a_h2">Sme <em>študenti.</em></h2>
-      <p class="lead rv" data-i18n="a_lead">Dunastar je naša študentská firma. Robíme jednoduchý prášok s elektrolytmi, ktorý rozmiešaš vo vode a pošleš do seba kdekoľvek.</p>
-      <p class="lead rv" data-i18n="a_lead2">Sme ešte na začiatku a všetko sa len rozbieha – o to viac nás poteší, že si sa pozrel až sem.</p>
+      <p class="lead rv" data-i18n="a_lead">Dunastar je študentská firma MTAG – Základnej školy a gymnázia s vyučovacím jazykom maďarským.</p>
+      <p class="lead rv" data-i18n="a_lead2">Robíme jednoduchý prášok s elektrolytmi, ktorý rozmiešaš vo vode a môžeš ho piť kdekoľvek.</p>
     </div>
-    <dl class="facts">
-      <div class="rv"><dt data-i18n="t1h">3</dt><dd data-i18n="t1p">príchute: čučoriedka, maracuja a broskyňa</dd></div>
-      <div class="rv" style="transition-delay:.1s"><dt data-i18n="t2h">10 g</dt><dd data-i18n="t2p">prášku na 500 ml vody</dd></div>
-      <div class="rv" style="transition-delay:.2s"><dt data-i18n="t3h">1 sáčok</dt><dd data-i18n="t3p">a môžeš ísť. Žiadne miešanie v kuchyni.</dd></div>
-    </dl>
   </div>
 </section>
 
@@ -603,11 +593,8 @@ sk:{
   note_ok:'⚡ Super! Ozveme sa ti, keď to spustíme.',
   note_err:'Niečo sa pokazilo, skús to prosím znova.',
   a_eye:'O nás',a_h2:'Sme <em>študenti.</em>',
-  a_lead:'Dunastar je naša študentská firma. Robíme jednoduchý prášok s elektrolytmi, ktorý rozmiešaš vo vode a pošleš do seba kdekoľvek.',
-  a_lead2:'Sme ešte na začiatku a všetko sa len rozbieha – o to viac nás poteší, že si sa pozrel až sem.',
-  t1h:'3',t1p:'príchute: čučoriedka, maracuja a broskyňa',
-  t2h:'10 g',t2p:'prášku na 500 ml vody',
-  t3h:'1 sáčok',t3p:'a môžeš ísť. Žiadne miešanie v kuchyni.',
+  a_lead:'Dunastar je študentská firma MTAG – Základnej školy a gymnázia s vyučovacím jazykom maďarským.',
+  a_lead2:'Robíme jednoduchý prášok s elektrolytmi, ktorý rozmiešaš vo vode a môžeš ho piť kdekoľvek.',
   f_eye:'Časté otázky',f_h2:'Máš <em>otázky?</em>',
   q1:'Čo presne Dunastar obsahuje?',a1:'Jeden sáčok (10 g) obsahuje magnézium, vitamín C, draslík, zinok a ďalšie B-vitamíny. Všetky výživové údaje nájdeš v tabuľke vyššie.',
   q2:'Kedy si ho budem môcť kúpiť?',a2:'Zanechaj nám e-mail v sekcii vyššie a ozveme sa ti ako prvému, keď spustíme predaj.',
@@ -652,11 +639,8 @@ hu:{
   note_ok:'⚡ Köszi! Szólunk, amint indulunk.',
   note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
   a_eye:'Rólunk',a_h2:'Diákok <em>vagyunk.</em>',
-  a_lead:'A Dunastar a mi diákvállalkozásunk. Egyszerű elektrolitporral dolgozunk: vízbe kevered, és már mehetsz is tovább.',
-  a_lead2:'Még az elején tartunk, minden most indul be – annál jobban örülünk, hogy idáig elolvastad.',
-  t1h:'3',t1p:'íz: áfonya, maracuja és őszibarack',
-  t2h:'10 g',t2p:'por 500 ml vízhez',
-  t3h:'1 tasak',t3p:'és mehetsz. Nem kell hozzá konyha.',
+  a_lead:'A Dunastar az MTAG – a Magyar Tanítási Nyelvű Alapiskola és Gimnázium – diákvállalkozása.',
+  a_lead2:'Egyszerű elektrolitport készítünk, amit vízbe keverve bárhol megihatsz.',
   f_eye:'Gyakori kérdések',f_h2:'Van még <em>kérdésed?</em>',
   q1:'Mit tartalmaz pontosan a Dunastar?',a1:'Egy tasak (10 g) magnéziumot, C-vitamint, káliumot, cinket és további B-vitaminokat tartalmaz. A teljes tápértéktáblázatot fent találod.',
   q2:'Mikor tudom megvenni?',a2:'Add meg az e-mail-címedet a fenti résznél, és elsőként értesítünk, amikor elindul az értékesítés.',
