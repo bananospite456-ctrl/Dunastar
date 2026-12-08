@@ -68,7 +68,7 @@ nav .logo .w svg{color:var(--black)}
   clip-path:polygon(50% 0,60% 14%,76% 6%,79% 23%,96% 24%,89% 40%,100% 50%,89% 60%,96% 76%,79% 77%,76% 94%,60% 86%,50% 100%,40% 86%,24% 94%,21% 77%,4% 76%,11% 60%,0 50%,11% 40%,4% 24%,21% 23%,24% 6%,40% 14%);
 }
 
-.hero{display:flex;flex-direction:column;min-height:100vh}
+.hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 .headline{
   position:relative;z-index:1;display:block;text-align:center;
   font-family:var(--display);font-weight:400;line-height:.92;text-transform:uppercase;color:var(--black);
@@ -76,19 +76,20 @@ nav .logo .w svg{color:var(--black)}
 }
 .headline .ln{display:block;width:fit-content;margin:0 auto}
 .headline .bolt-y{display:inline-block;height:.74em;width:.53em;margin-left:.02em;vertical-align:baseline;fill:var(--black);
-  filter:drop-shadow(.03em .03em 0 var(--pop));animation:zapY 3.2s infinite;transform-origin:50% 60%}
+  margin-right:.03em;filter:drop-shadow(.03em .03em 0 var(--pop));animation:zapY 3.2s infinite;transform-origin:50% 60%;will-change:transform}
+/* transform-only animation: animating filters on a huge SVG makes phones stutter */
 @keyframes zapY{
-  0%,86%,100%{filter:drop-shadow(.03em .03em 0 var(--pop));transform:scale(1)}
-  88%{filter:drop-shadow(.03em .03em 0 var(--pop)) drop-shadow(0 0 .1em #fff);transform:scale(1.05) rotate(-2deg)}
+  0%,86%,100%{transform:scale(1)}
+  88%{transform:scale(1.05) rotate(-2deg)}
   90%{transform:scale(.98)}
-  92%{filter:drop-shadow(.03em .03em 0 var(--pop)) drop-shadow(0 0 .16em #fff);transform:scale(1.07) rotate(2deg)}
+  92%{transform:scale(1.07) rotate(2deg)}
   95%{transform:scale(1)}
 }
 @keyframes zap{
-  0%,86%,100%{filter:brightness(1);transform:scale(1)}
-  88%{filter:brightness(1.3);transform:scale(1.07) rotate(-2deg)}
+  0%,86%,100%{transform:scale(1)}
+  88%{transform:scale(1.07) rotate(-2deg)}
   90%{transform:scale(.97)}
-  92%{filter:drop-shadow(0 0 .06em var(--white)) brightness(1.4);transform:scale(1.1) rotate(2deg)}
+  92%{transform:scale(1.1) rotate(2deg)}
   95%{transform:scale(1)}
 }
 .stage{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:clamp(12px,3vw,40px);padding:0 clamp(18px,4vw,56px)}
@@ -257,7 +258,11 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 details{background:var(--black);color:var(--white);border-radius:20px;padding:0 26px;transition:.2s}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--wide);font-size:clamp(15px,1.6vw,18px);text-transform:uppercase;letter-spacing:.02em}
 summary::-webkit-details-marker{display:none}
-summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--cyan);color:var(--black);display:grid;place-items:center;font-style:normal;font-family:var(--wide);transition:.3s}
+summary i{flex:none;position:relative;width:32px;height:32px;border-radius:50%;background:var(--cyan);font-size:0;line-height:0;font-style:normal;transition:.3s}
+/* the plus is drawn with two bars so it is always dead-centre in the circle */
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--black);border-radius:2px}
+summary i::before{width:14px;height:3px}
+summary i::after{width:3px;height:14px}
 details[open] summary i{rotate:45deg;background:var(--white)}
 details p{padding:0 0 24px;color:#b9c2c5;line-height:1.6;max-width:680px}
 
@@ -286,6 +291,21 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
   .cta-hero{align-self:center}
 }
 @media (max-width:520px){.opts{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+/* phones: keep the top bar inside the screen */
+@media (max-width:640px){
+  nav{padding:16px 16px;gap:10px}
+  .logo .w{font-size:clamp(26px,8vw,34px)}
+  .logo small{font-size:10px;margin-top:4px}
+  .pills{gap:8px}
+  .pills .pill{display:none} /* the big NABIŤ SA button already leads to the shop */
+  .lang button{font-size:12px;padding:7px 11px}
+}
+
+/* decorative text can't be selected; real content (paragraphs, FAQ, table) still can */
+.logo,.headline,.marquee,.bigtext,.star,.sticker,.chip,.burst,.pill,.btn,.cta-hero,.opt,.eyebrow,
+.card .n,.flv .n,.step b,.tag,.ph,.nutri-chips span,footer .giant,summary i,.lang button{
+  -webkit-user-select:none;user-select:none}
+a,button,summary{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
