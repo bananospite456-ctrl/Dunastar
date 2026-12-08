@@ -193,17 +193,17 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .flavors .eyebrow{color:var(--black)}
 .flavors h2 em{color:var(--cyan-d)}
 .flv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.flv{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:var(--c);border:3px solid var(--black);border-radius:26px;padding:62px 18px 26px;text-align:center;box-shadow:8px 8px 0 var(--black);transition:transform .25s,rotate .25s,opacity .8s}
-.flv:hover{transform:translateY(-8px);rotate:0deg}
-.flv.f1{--c:#6e97ff;rotate:-1.6deg}
-.flv.f2{--c:#ffe14d;rotate:1.2deg}
-.flv.f3{--c:#ff9d78;rotate:-1deg}
-.flv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 16px,transparent 16px 32px);pointer-events:none}
-.flv h3{position:relative;z-index:1;order:-1;font-family:var(--display);font-weight:400;font-size:clamp(46px,5vw,66px);line-height:1;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:3px 3px 0 var(--black),-1px -1px 0 var(--black),1px -1px 0 var(--black),-1px 1px 0 var(--black)}
-.flv img{position:relative;z-index:2;width:100%;height:250px;object-fit:contain;display:block;margin-top:-4px;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.25))}
+.flv{position:relative;background:var(--white);border:2px solid var(--black);border-radius:22px;padding:56px 24px 28px;text-align:center;transition:transform .25s,opacity .8s}
+.flv:hover{transform:translateY(-6px)}
+.flv.f1{--c:#6e97ff}
+.flv.f2{--c:#ffd93d}
+.flv.f3{--c:#ff9d78}
+.flv img{width:100%;height:210px;object-fit:contain;display:block;margin-bottom:26px}
+.flv h3{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:20px;border-top:2px solid var(--black);font-family:var(--display);font-weight:400;font-size:clamp(28px,2.8vw,36px);line-height:1;text-transform:uppercase;letter-spacing:.04em}
+.flv h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--black)}
 .flv p{margin-top:10px;font-size:15px;line-height:1.5;color:#4a5a5e}
 .flv-note{margin-top:28px;text-align:center;font-size:13px;color:#4a6a70}
-.flv .n{position:absolute;z-index:2;top:14px;left:16px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--black);color:var(--cyan);padding:6px 12px;border-radius:999px}
+.flv .n{position:absolute;top:20px;left:24px;font-family:var(--wide);font-size:12px;letter-spacing:.14em;color:var(--black)}
 @media (max-width:900px){.flv-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto;gap:32px}}
 .nutri{background:var(--black);padding:clamp(70px,10vw,140px) 0}
 .nutri-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -477,7 +477,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <div>
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="nu_eye">Zloženie</span></div>
       <h2 class="rv" data-i18n="nu_h2">Čo je<br>v <em>sáčku.</em></h2>
-      <p class="lead rv" style="margin-top:24px" data-i18n="nu_lead">Jeden sáčok má 10 g a rozpustíš ho v 500 ml vody. Elektrolyty podporujú hydratáciu a prispievajú k správnemu fungovaniu svalov a nervovej sústavy.</p>
+      <p class="lead rv" style="margin-top:24px" data-i18n="nu_lead">Jeden sáčok má 10 g, rozmiešaj ho v 500 ml vody. Elektrolyty pomáhajú s hydratáciou a príde vhod svalom aj nervom.</p>
       <div class="nutri-chips rv" role="group">
         <button type="button" aria-expanded="false" aria-controls="nd1" data-i18n="nu_c1">Magnézium</button>
         <button type="button" aria-expanded="false" aria-controls="nd2" data-i18n="nu_c2">Vitamín C</button>
@@ -601,7 +601,7 @@ sk:{
   ch1:'⚡ RÝCHLO',ch2:'💧 HYDRATÁCIA',ch3:'🌍 VŠADE S TEBOU',
   fl_eye:'Príchute',fl_h2:'Vyber si<br><em>príchuť.</em>',fl1:'Čučoriedka',fl2:'Maracuja',fl3:'Broskyňa',
   nu_eye:'Zloženie',nu_h2:'Čo je<br>v <em>sáčku.</em>',
-  nu_lead:'Jeden sáčok má 10 g a rozpustíš ho v 500 ml vody. Elektrolyty podporujú hydratáciu a prispievajú k správnemu fungovaniu svalov a nervovej sústavy.',
+  nu_lead:'Jeden sáčok má 10 g, rozmiešaj ho v 500 ml vody. Elektrolyty pomáhajú s hydratáciou a príde vhod svalom aj nervom.',
   nu_c1:'Magnézium',nu_c2:'Vitamín C',nu_c3:'Draslík',nu_c4:'Zinok',nu_c5:'B-vitamíny',
   nu_d1:'Pomáha, aby si nebol taký unavený, a stará sa o to, aby svaly a nervy fungovali, ako majú.',
   nu_d2:'Podporuje tvoju imunitu, pomáha proti únave a chráni bunky.',
@@ -650,7 +650,7 @@ hu:{
   ch1:'⚡ GYORS',ch2:'💧 HIDRATÁCIÓ',ch3:'🌍 BÁRHOL VELED',
   fl_eye:'Ízek',fl_h2:'Válaszd ki<br>a <em>kedvenced.</em>',fl1:'Áfonya',fl2:'Maracuja',fl3:'Őszibarack',
   nu_eye:'Összetétel',nu_h2:'Mi van<br>a <em>tasakban?</em>',
-  nu_lead:'Egy tasak 10 g, és 500 ml vízben kell feloldani. Az elektrolitok támogatják a hidratációt, és hozzájárulnak az izmok és az idegrendszer megfelelő működéséhez.',
+  nu_lead:'Egy tasak 10 g, 500 ml vízbe keverd bele. Az elektrolitok segítenek a hidratálásban, az izmaidnak és az idegrendszerednek is jól jönnek.',
   nu_c1:'Magnézium',nu_c2:'C-vitamin',nu_c3:'Kálium',nu_c4:'Cink',nu_c5:'B-vitaminok',
   nu_d1:'Segít, hogy ne érezd magad olyan fáradtnak, és hogy az izmaid meg az idegrendszered rendesen működjenek.',
   nu_d2:'Támogatja az immunrendszeredet, segít a fáradtság ellen, és védi a sejtjeidet.',
