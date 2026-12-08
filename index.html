@@ -57,6 +57,10 @@ nav .logo .w svg{color:var(--black)}
 .pill{font-family:var(--wide);font-size:14px;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:var(--black);color:var(--cyan);transition:transform .2s}
 .pill:hover{transform:translateY(-2px) rotate(-2deg)}
 .pill.alt{background:var(--white);color:var(--black)}
+.cart{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--cyan);transition:transform .2s}
+.cart:hover{transform:translateY(-2px) rotate(-6deg)}
+.cart svg{width:22px;height:22px}
+.unit{margin:-8px 0 24px;font-family:var(--wide);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .lang{display:inline-flex;background:var(--black);border-radius:999px;padding:4px;gap:2px}
 .lang button{border:0;cursor:pointer;font-family:var(--wide);font-size:13px;letter-spacing:.06em;padding:8px 13px;border-radius:999px;background:transparent;color:var(--cyan);transition:.2s}
 .lang button[aria-pressed="true"]{background:var(--cyan);color:var(--black)}
@@ -312,7 +316,7 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 .logo,.headline,.marquee,.bigtext,.star,.sticker,.chip,.burst,.pill,.btn,.cta-hero,.opt,.eyebrow,
 .card .n,.flv .n,.step b,.tag,.ph,.nutri-chips button,footer .giant,summary i,.lang button{
   -webkit-user-select:none;user-select:none}
-.pouch,.pouch-wrap,.shop-visual,.how-visual,.pouch *{-webkit-user-select:none;user-select:none}
+.pouch,.pouch-wrap,.shop-visual,.how-visual,.pouch *,.cart,.unit{-webkit-user-select:none;user-select:none}
 a,button,summary{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -338,6 +342,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <a class="burst" href="#co" data-i18n="nav_menu">MENU</a>
       <a class="pill alt" href="#o-nas" data-i18n="nav_about">O NÁS</a>
       <a class="pill" href="#kupit" data-i18n="nav_buy">KÚPIŤ</a>
+      <a class="cart" href="#kupit" data-i18n-aria="cart_aria" aria-label="Objednať"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/><circle cx="9.8" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></a>
     </div>
   </nav>
 
@@ -524,9 +529,10 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <h2 class="rv" data-i18n="b_h2">Daj si<br><em>svoj</em> boost.</h2>
 
       <div class="opts rv" id="opts">
-        <button class="opt on" type="button" data-pkg="start"><strong data-i18n="o1h">Štartovací balíček</strong><span data-i18n="o1p">Vyskúšaj na pár dní</span><span class="price">— €</span></button>
-        <button class="opt" type="button" data-pkg="monthly"><strong data-i18n="o2h">Mesačný balíček</strong><span data-i18n="o2p">Na celý mesiac naplno</span><span class="price">— €</span></button>
+        <button class="opt on" type="button" data-pkg="weekly"><strong data-i18n="o1h">Týždenný balíček</strong><span data-i18n="o1p">7 sáčkov na celý týždeň</span><span class="price">10,50 €</span></button>
+        <button class="opt" type="button" data-pkg="monthly"><strong data-i18n="o2h">Mesačný balíček</strong><span data-i18n="o2p">30 sáčkov na celý mesiac</span><span class="price">45,00 €</span></button>
       </div>
+      <p class="unit rv" data-i18n="unit">1 sáčok = 1,50 €</p>
 
       <form class="signup rv" id="form">
         <input type="email" required placeholder="tvoj@email.sk" data-i18n-ph="email_ph" data-i18n-aria="email_aria" aria-label="E-mail">
@@ -615,7 +621,7 @@ sk:{
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
-  o1h:'Štartovací balíček',o1p:'Vyskúšaj na pár dní',o2h:'Mesačný balíček',o2p:'Na celý mesiac naplno',
+  o1h:'Týždenný balíček',o1p:'7 sáčkov na celý týždeň',o2h:'Mesačný balíček',o2p:'30 sáčkov na celý mesiac',unit:'1 sáčok = 1,50 €',cart_aria:'Objednať',
   email_ph:'tvoj@email.sk',email_aria:'E-mail',btn:'DAJTE MI VEDIEŤ',
   note_demo:'⚡ Super! Ozveme sa ti, keď to spustíme. (Ukážka – nič sa neodoslalo.)',
   note_ok:'⚡ Super! Ozveme sa ti, keď to spustíme.',
@@ -664,7 +670,7 @@ hu:{
   big:'TÖLTSD FEL',
   tag:'DUNASTAR · ITALPOR',
   b_eye:'Rendeld elő',b_h2:'Adj magadnak<br>egy <em>saját</em><br>löketet.',
-  o1h:'Kezdő csomag',o1p:'Pár napra, kipróbáláshoz',o2h:'Havi csomag',o2p:'Egy egész hónapra, teljes fordulaton',
+  o1h:'Heti csomag',o1p:'7 tasak egy hétre',o2h:'Havi csomag',o2p:'30 tasak egy hónapra',unit:'1 tasak = 1,50 €',cart_aria:'Előrendelés',
   email_ph:'te@email.hu',email_aria:'E-mail',btn:'SZÓLJATOK, HA INDUL',
   note_demo:'⚡ Köszi! Szólunk, amint indulunk. (Bemutató – még nem küldtünk el semmit.)',
   note_ok:'⚡ Köszi! Szólunk, amint indulunk.',
