@@ -209,7 +209,7 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .nutri-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .nutri-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .nutri-chips button{font-family:var(--wide);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:var(--cyan);color:var(--black);border:2px solid var(--cyan);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .2s}
-.nutri-chips button::after{content:"+";font-size:16px;line-height:1;transition:rotate .2s}
+.nutri-chips button::after{content:"";flex:none;width:11px;height:11px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:rotate .2s}
 .nutri-chips button:hover{transform:translateY(-2px)}
 .nutri-chips button[aria-expanded="true"]{background:transparent;color:var(--cyan)}
 .nutri-chips button[aria-expanded="true"]::after{rotate:45deg}
