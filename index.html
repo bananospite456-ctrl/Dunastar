@@ -186,6 +186,16 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .bigtext .line.o{color:transparent;-webkit-text-stroke:2px var(--cyan)}
 .bigtext .line svg{width:.5em;height:.8em;color:var(--cyan);flex:none}
 
+.flavors{background:var(--cyan-l);color:var(--black);padding:clamp(70px,10vw,140px) 0}
+.flavors .eyebrow{color:var(--black)}
+.flavors h2 em{color:var(--cyan-d)}
+.flv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.flv{position:relative;background:var(--white);border:3px solid var(--black);border-radius:26px;padding:34px 22px 24px;text-align:center;box-shadow:6px 6px 0 var(--black);transition:.25s}
+.flv:hover{transform:translateY(-8px) rotate(-1deg)}
+.flv img{width:100%;height:220px;object-fit:contain;display:block;margin-bottom:18px}
+.flv h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,46px);text-transform:uppercase;letter-spacing:.01em}
+.flv .n{position:absolute;top:14px;left:16px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--black);color:var(--cyan);padding:6px 12px;border-radius:999px}
+@media (max-width:900px){.flv-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
 .shop{background:var(--white);color:var(--black);padding:clamp(70px,10vw,140px) 0}
 .shop .eyebrow{color:var(--cyan-d)}
 .shop h2 em{color:var(--cyan-d)}
@@ -384,7 +394,7 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
     </div>
     <div class="how-visual rv">
       <div class="disc"></div>
-      <span class="chip c1" data-i18n="ch1">⚡ RÝCHLO</span><span class="chip c2" data-i18n="ch2">💧 HYDRATÁCIA</span><span class="chip c3" data-i18n="ch3">🎒 VŠADE S TEBOU</span>
+      <span class="chip c1" data-i18n="ch1">⚡ RÝCHLO</span><span class="chip c2" data-i18n="ch2">💧 HYDRATÁCIA</span><span class="chip c3" data-i18n="ch3">🌍 VŠADE S TEBOU</span>
       <svg class="pouch" viewBox="0 0 260 320"><use href="#sachet"/></svg>
     </div>
   </div>
@@ -395,6 +405,19 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
   <div class="line rv"><span data-i18n="big">NABI SA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
   <div class="line o rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg> <span data-i18n="big">NABI SA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
   <div class="line rv"><span data-i18n="big">NABI SA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+</section>
+
+<!-- ================= FLAVORS ================= -->
+<section class="flavors" id="prichute">
+  <div class="wrap">
+    <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="fl_eye">Príchute</span></div>
+    <h2 class="rv" data-i18n="fl_h2">Vyber si<br><em>príchuť.</em></h2>
+    <div class="flv-grid">
+      <article class="flv rv"><span class="n">01</span><img src="img/blueberry.png" alt="" loading="lazy"><h3 data-i18n="fl1">Čučoriedka</h3></article>
+      <article class="flv rv" style="transition-delay:.1s"><span class="n">02</span><img src="img/passion.png" alt="" loading="lazy"><h3 data-i18n="fl2">Maracuja</h3></article>
+      <article class="flv rv" style="transition-delay:.2s"><span class="n">03</span><img src="img/peach.png" alt="" loading="lazy"><h3 data-i18n="fl3">Broskyňa</h3></article>
+    </div>
+  </div>
 </section>
 
 <!-- ================= SHOP ================= -->
@@ -490,7 +513,8 @@ sk:{
   s1h:'Roztrhni sáčok',s1p:'Vreckový formát – do batoha, do vrecka, do tašky na tréning.',
   s2h:'Vysyp do vody',s2p:'Vymiešaj v pohári alebo fľaši. Presné dávkovanie doplníme podľa etikety.',
   s3h:'Choď naplno',s3p:'A nechaj telo robiť to, čo vie najlepšie.',
-  ch1:'⚡ RÝCHLO',ch2:'💧 HYDRATÁCIA',ch3:'🎒 VŠADE S TEBOU',
+  ch1:'⚡ RÝCHLO',ch2:'💧 HYDRATÁCIA',ch3:'🌍 VŠADE S TEBOU',
+  fl_eye:'Príchute',fl_h2:'Vyber si<br><em>príchuť.</em>',fl1:'Čučoriedka',fl2:'Maracuja',fl3:'Broskyňa',
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',ph:'Placeholder – sem príde reálna fotka produktu',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
@@ -515,45 +539,46 @@ sk:{
   f1:'© 2026 Dunastar – študentská firma',f2:'Hore ↑',f3:'Doplnok stravy nenahrádza pestrú stravu.'
 },
 hu:{
-  title:'Dunastar Electrolytes – Töltsd fel magad',
-  desc:'Dunastar – elektrolitpor egy diákvállalkozástól. Hidratálás és energia egyetlen tasakban.',
-  mq:['Töltsd fel','Elektrolitok','Dunastar','Energize','Hidratálás','Teljes gőzzel'],
-  nav_menu:'MENÜ',nav_about:'RÓLUNK',nav_buy:'VÁSÁRLÁS',
-  tagline:'Pótold az elektrolitokat <b>egyetlen tasakkal.</b> Edzel, tanulsz, élsz teljes gőzzel – felesleges időhúzás nélkül.',
-  cta:'TÖLTSD FEL',star:'Elektro<br>lit<br>por',
-  st1:'Elektrolitok',st2:'Diákvállalkozás',st3:'Por',st4:'Hidratálás',
-  w_eye:'Mik azok az elektrolitok',w_h2:'Szikra,<br>amit a tested<br><em>keres.</em>',
-  w_lead:'Az elektrolitok olyan ásványi anyagok, amelyek segítenek fenntartani a hidratáltságot, valamint az izmok és az idegek működését. Ha izzadsz, edzel vagy nehéz napod van, éppen ezeket kell pótolnod. A Dunastar egy praktikus tasakos porba csomagolja őket, amit bárhová magaddal vihetsz.',
-  c1h:'Energia',c1p:'Azokra a napokra, amikor többet kell bírnod – iskola, edzés és diákmunka egyben.',
-  c2h:'Hidratálás',c2p:'Pótold az izzadással elvesztett ásványi anyagokat, és tartsd kézben a hidratáltságodat.',
-  c3h:'Kényelem',c3p:'Egy tasak, egy palack víz, és mehetsz tovább. Bonyolult adagolás nélkül.',
-  h_eye:'Hogyan működik',h_h2:'Három lépés<br>a <em>feltöltődésig.</em>',
-  s1h:'Tépd fel a tasakot',s1p:'Zsebformátum – a hátizsákba, a zsebbe, az edzőtáskába.',
-  s2h:'Szórd vízbe',s2p:'Keverd el egy pohárban vagy palackban. A pontos adagolást a címke alapján egészítjük ki.',
-  s3h:'Indulj teljes gőzzel',s3p:'És hagyd, hogy a tested azt csinálja, amihez a legjobban ért.',
-  ch1:'⚡ GYORS',ch2:'💧 HIDRATÁLÁS',ch3:'🎒 MINDENHOL VELED',
-  big:'TÖLTSD FEL',
-  tag:'DUNASTAR · POR',ph:'Helyőrző – ide kerül a valódi termékfotó',
-  b_eye:'Rendeld meg',b_h2:'Kapd el<br>a <em>saját</em> boostodat.',
-  b_lead:'Hagyd meg az e-mail-címedet, és azonnal szólunk, amint a Dunastar megjelenik az értékesítésben.',
-  o1h:'Kezdőcsomag',o1p:'Próbáld ki pár napig',o2h:'Havi csomag',o2p:'Egy egész hónapra, teljes gőzzel',
-  email_ph:'te@email.hu',email_aria:'E-mail',btn:'SZÓLJATOK NEKEM',
-  note0:'Az árakat és a kiszereléseket még kiegészítjük. Az űrlap egyelőre csak bemutató.',
-  note_demo:'⚡ Szuper! Jelentkezünk, amint elindulunk. (Bemutató – nem lett elküldve semmi.)',
-  note_ok:'⚡ Szuper! Jelentkezünk, amint elindulunk.',
-  note_err:'Valami elromlott, kérlek, próbáld újra.',
-  a_eye:'Rólunk',a_h2:'Fiatalok.<br>Éhesek.<br><em>Feltöltve.</em>',
-  a_lead:'A Dunastar egy diákvállalkozás. A márka mögött diákok állnak, akik egyszerű módját szeretnék kínálni az elektrolitpótlásnak – felesleges dolgok nélkül, stílusosan.',
-  t1h:'Diák-<br>vállalkozás',t1p:'Az iskolában nő fel, a piacra gondol.',
+  title:'Dunastar Electrolytes – Töltődj fel egy tasakkal',
+  desc:'Dunastar – diákcég által készített elektrolitpor, három ízben. Egy tasak, egy kis víz, és mehetsz tovább.',
+  mq:['Töltődj','Elektrolit','Dunastar','Három íz','Hajrá','Szomjoltás'],
+  nav_menu:'MENÜ',nav_about:'RÓLUNK',nav_buy:'RENDELEK',
+  tagline:'Egy tasak, egy kis víz – <b>és a tested újra tele van energiával.</b> Edzés, tanulás, hosszú nap: bírd végig lassulás nélkül.',
+  cta:'TÖLTŐDJ FEL',star:'Elektro<br>lit<br>por',
+  st1:'Elektrolit',st2:'Diákcég',st3:'Három íz',st4:'Oldódó por',
+  w_eye:'Mi az az elektrolit?',w_h2:'Az a kis szikra,<br>ami néha<br><em>hiányzik.</em>',
+  w_lead:'Az elektrolitok ásványi sók, amelyek részt vesznek a folyadékháztartás, az izmok és az idegek működésében. Egy kemény edzés, egy forró nap vagy egy végtelen vizsgaidőszak után érdemes őket pótolni. A Dunastar ezt egyetlen tasakba csomagolja: felszakítod, vízbe szórod, kész.',
+  c1h:'Lendület',c1p:'Amikor suli, edzés és meló is belefér egy napba, jól jön egy kis plusz.',
+  c2h:'Folyadékpótlás',c2p:'Pótold, amit izzadással elvesztesz, és tartsd rendben a folyadékháztartásodat.',
+  c3h:'Egyszerű',c3p:'Tasak, víz, kész. Nincs mérőkanál, nincs bonyolítás.',
+  h_eye:'Így megy',h_h2:'Három mozdulat,<br>és <em>mehet.</em>',
+  s1h:'Szakítsd fel',s1p:'Pici tasak: elfér a zsebedben, a hátizsákodban, az edzőtáskádban.',
+  s2h:'Add hozzá a vizet',s2p:'Önts egy pohár vagy palack vízbe, és keverd el. A pontos adagolás a csomagoláson lesz.',
+  s3h:'Indulhatsz',s3p:'A többit majd a tested elintézi.',
+  ch1:'⚡ GYORS',ch2:'💧 SZOMJOLTÓ',ch3:'🌍 MINDENHOL',
+  fl_eye:'Ízek',fl_h2:'Válassz<br><em>ízt.</em>',fl1:'Áfonya',fl2:'Maracuja',fl3:'Barack',
+  big:'TÖLTŐDJ FEL',
+  tag:'DUNASTAR · POR',ph:'Ide jön majd a valódi termékfotó',
+  b_eye:'Rendelés',b_h2:'Kérd a<br><em>saját</em> adagod.',
+  b_lead:'Írd be az e-mail-címedet, és elsőként szólunk, amint a Dunastar kapható lesz.',
+  o1h:'Kóstoló csomag',o1p:'Pár napra elég, hogy kipróbáld',o2h:'Havi csomag',o2p:'Egy hónapra elegendő energia',
+  email_ph:'te@email.hu',email_aria:'E-mail',btn:'ÉRTESÍTSETEK',
+  note0:'Az árak és a kiszerelések még készülnek. Az űrlap egyelőre csak próba.',
+  note_demo:'⚡ Köszi! Szólunk, amint indulunk. (Próba – még nem küldtünk el semmit.)',
+  note_ok:'⚡ Köszi! Szólunk, amint indulunk.',
+  note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
+  a_eye:'Kik vagyunk',a_h2:'Fiatalok.<br>Szomjasak.<br><em>Lendületben.</em>',
+  a_lead:'Diákok vagyunk, és egy egyszerű, stílusos módot akarunk adni az elektrolitpótlásra – felesleges körítés nélkül.',
+  t1h:'Diák-<br>cég',t1p:'Az iskolapadból indult, de a piacra céloz.',
   t2h:'Por',t2p:'Bárhol elkeverheted, ahol van víz.',
-  t3h:'Elektro-<br>litok',t3p:'A hidratálás és a teljesítmény alapja.',
-  t4p:'A név, ami feltölt.',
-  f_eye:'Gyakori kérdések',f_h2:'Van <em>kérdésed?</em>',
-  q1:'Mit tartalmaz pontosan a Dunastar?',a1:'A pontos összetételt és adagolást a termék végleges címkéje alapján egészítjük ki.',
-  q2:'Mikor vásárolhatom meg?',a2:'Hagyd meg az e-mail-címedet a fenti részben, és elsőként értesítünk, amikor elindul az értékesítés.',
-  q3:'Hogyan kell használni a Dunastart?',a3:'A használati útmutatót és az ajánlott adagolást a címke alapján egészítjük ki. Egészségügyi problémák esetén mindig kérj orvosi tanácsot.',
-  q4:'Sportolóknak való?',a4:'Az elektrolitokat edzésnél, melegben és megterhelő napokon is értékelni fogod. A részleteket kiegészítjük.',
-  f1:'© 2026 Dunastar – diákvállalkozás',f2:'Fel ↑',f3:'Az étrend-kiegészítő nem helyettesíti a változatos étkezést.'
+  t3h:'Elektro-<br>lit',t3p:'Ami edzés, hőség vagy hosszú nap után kell.',
+  t4p:'Egy név, ami feltölt.',
+  f_eye:'Kérdések',f_h2:'Van <em>kérdésed?</em>',
+  q1:'Mi van benne?',a1:'Az összetételt és az adagolást a végleges címke alapján írjuk ide.',
+  q2:'Mikor kapható?',a2:'Add meg fent az e-mail-címedet, és elsőként értesítünk, ha indul az árusítás.',
+  q3:'Hogyan használjam?',a3:'A használati útmutató és az adagolás a címkén lesz. Ha egészségügyi gondod van, előbb kérdezd meg az orvosodat.',
+  q4:'Csak sportolóknak való?',a4:'Nem csak nekik: edzés, kánikula vagy kemény nap után is jól jön. A részleteket hamarosan kiegészítjük.',
+  f1:'© 2026 Dunastar – diákcég',f2:'Vissza fel ↑',f3:'Az étrend-kiegészítő nem helyettesíti a változatos étrendet.'
 }};
 
 let lang=(()=>{
