@@ -110,11 +110,13 @@ nav .logo .w svg{color:var(--black)}
 .s3{--r:-3deg;background:var(--pop);color:var(--black)}
 .s4{--r:5deg;background:var(--white);color:var(--black)}
 
-.star{width:clamp(110px,13vw,170px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
-  background:var(--black);color:var(--cyan);font-family:var(--display);font-size:clamp(17px,2vw,28px);line-height:1.02;text-transform:uppercase;
+.star{position:relative;width:clamp(120px,13vw,170px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
+  color:var(--cyan);font-family:var(--display);font-size:clamp(16px,1.7vw,24px);line-height:1.05;text-transform:uppercase}
+/* only the black shape rotates; the text stays still so nothing gets clipped */
+.star::before{content:"";position:absolute;inset:0;z-index:0;background:var(--black);
   clip-path:polygon(50% 0,58% 16%,73% 4%,76% 22%,94% 18%,88% 36%,100% 46%,88% 58%,96% 76%,78% 76%,74% 96%,60% 82%,50% 100%,40% 82%,26% 96%,22% 76%,4% 76%,12% 58%,0 46%,12% 36%,6% 18%,24% 22%,27% 4%,42% 16%);
   animation:spin 14s linear infinite}
-.star span{animation:spin 14s linear infinite reverse;display:block}
+.star span{position:relative;z-index:1;display:block;max-width:68%}
 @keyframes spin{to{rotate:360deg}}
 
 .tagline{max-width:300px;font-weight:600;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
