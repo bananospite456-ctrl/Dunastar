@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dunastar Electrolytes – Nabi sa</title>
 <meta name="description" content="Dunastar – elektrolytový prášok od študentskej firmy. Hydratácia a energia v jednom sáčku.">
+<meta name="theme-color" content="#47c5d6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dunastar Electrolytes – Nabi sa">
+<meta property="og:description" content="Elektrolytový prášok od študentskej firmy. Hydratácia a energia v jednom sáčku.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2347c5d6'/%3E%3Cpath d='M58 8 L22 55 H45 L36 92 L78 42 H55 Z' fill='%230b0b0c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -25,6 +30,9 @@
 html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.note.err{color:#c0392b;font-weight:800}
 svg.b{fill:currentColor}
 
 /* ---------- LOGO ---------- */
@@ -49,6 +57,11 @@ nav .logo .w svg{color:var(--black)}
 .pill{font-family:var(--wide);font-size:14px;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:var(--black);color:var(--cyan);transition:transform .2s}
 .pill:hover{transform:translateY(-2px) rotate(-2deg)}
 .pill.alt{background:var(--white);color:var(--black)}
+.lang{display:inline-flex;background:var(--black);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;cursor:pointer;font-family:var(--wide);font-size:13px;letter-spacing:.06em;padding:8px 13px;border-radius:999px;background:transparent;color:var(--cyan);transition:.2s}
+.lang button[aria-pressed="true"]{background:var(--cyan);color:var(--black)}
+.lang button:hover{color:var(--white)}
+.lang button[aria-pressed="true"]:hover{color:var(--black)}
 .burst{
   font-family:var(--wide);font-size:13px;letter-spacing:.06em;display:grid;place-items:center;
   width:84px;height:84px;background:var(--pop);color:var(--black);
@@ -247,7 +260,6 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 </style>
 </head>
 <body>
-
 <!-- reusable bolt -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bolt" viewBox="0 0 100 140"><path d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z"/></symbol>
@@ -261,20 +273,24 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
       <small>ELECTROLYTES</small>
     </a>
     <div class="pills">
-      <a class="burst" href="#co">MENU</a>
-      <a class="pill alt" href="#o-nas">O NÁS</a>
-      <a class="pill" href="#kupit">KÚPIŤ</a>
+      <div class="lang" role="group" aria-label="Jazyk / Nyelv">
+        <button type="button" data-lang="sk" aria-pressed="true">SK</button>
+        <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+      </div>
+      <a class="burst" href="#co" data-i18n="nav_menu">MENU</a>
+      <a class="pill alt" href="#o-nas" data-i18n="nav_about">O NÁS</a>
+      <a class="pill" href="#kupit" data-i18n="nav_buy">KÚPIŤ</a>
     </div>
   </nav>
 
   <div id="floaters"></div>
 
-  <h1 class="headline" id="headline" aria-label="Energy"><span class="ln" id="fit">ENERGY</span></h1>
+  <h1 class="headline" id="headline" aria-label="Dunastar"><span class="ln" id="fit">DUNA<svg class="b bolt-y" viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg>TAR</span></h1>
 
   <div class="stage">
     <div class="side">
-      <p class="tagline">Dopĺňaj elektrolyty <b>jedným sáčkom.</b> Trénuj, uč sa, žij naplno – bez zbytočného zdržiavania.</p>
-      <a class="cta-hero" href="#kupit">NABIŤ SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></a>
+      <p class="tagline" data-i18n="tagline">Dopĺňaj elektrolyty <b>jedným sáčkom.</b> Trénuj, uč sa, žij naplno – bez zbytočného zdržiavania.</p>
+      <a class="cta-hero" href="#kupit"><span data-i18n="cta">NABIŤ SA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></a>
     </div>
 
     <div class="pouch-wrap" id="pouchWrap">
@@ -286,12 +302,12 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
     </div>
 
     <div class="side r">
-      <div class="star"><span>Elektro<br>lyty<br>v prášku</span></div>
+      <div class="star"><span data-i18n="star">Elektro<br>lyty<br>v prášku</span></div>
       <div class="stickers">
-        <span class="sticker s1">Elektrolyty</span>
-        <span class="sticker s2">Študentská firma</span>
-        <span class="sticker s3">Prášok</span>
-        <span class="sticker s4">Hydratácia</span>
+        <span class="sticker s1" data-i18n="st1">Elektrolyty</span>
+        <span class="sticker s2" data-i18n="st2">Študentská firma</span>
+        <span class="sticker s3" data-i18n="st3">Prášok</span>
+        <span class="sticker s4" data-i18n="st4">Hydratácia</span>
       </div>
     </div>
   </div>
@@ -334,22 +350,22 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
   <div class="wrap">
     <div class="what-grid">
       <div class="rv">
-        <div class="eyebrow"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Čo sú elektrolyty</div>
-        <h2>Iskra,<br>ktorú telo<br><em>potrebuje.</em></h2>
+        <div class="eyebrow"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="w_eye">Čo sú elektrolyty</span></div>
+        <h2 data-i18n="w_h2">Iskra,<br>ktorú telo<br><em>potrebuje.</em></h2>
       </div>
-      <p class="lead rv">Elektrolyty sú minerály, ktoré telu pomáhajú udržiavať hydratáciu a fungovanie svalov a nervov. Keď sa potíš, trénuješ alebo máš náročný deň, práve ich môžeš potrebovať doplniť. Dunastar ich dáva do praktického sáčku s práškom, ktorý vezmeš kamkoľvek.</p>
+      <p class="lead rv" data-i18n="w_lead">Elektrolyty sú minerály, ktoré telu pomáhajú udržiavať hydratáciu a fungovanie svalov a nervov. Keď sa potíš, trénuješ alebo máš náročný deň, práve ich môžeš potrebovať doplniť. Dunastar ich dáva do praktického sáčku s práškom, ktorý vezmeš kamkoľvek.</p>
     </div>
 
     <div class="cards">
       <article class="card rv"><span class="n">01</span>
         <div class="ic"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
-        <h3>Energia</h3><p>Pre dni, keď musíš stíhať viac – škola, tréning aj brigáda v jednom.</p></article>
+        <h3 data-i18n="c1h">Energia</h3><p data-i18n="c1p">Pre dni, keď musíš stíhať viac – škola, tréning aj brigáda v jednom.</p></article>
       <article class="card rv" style="transition-delay:.1s"><span class="n">02</span>
         <div class="ic"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
-        <h3>Hydratácia</h3><p>Doplň minerály, ktoré telo stráca potením, a drž hydratáciu pod kontrolou.</p></article>
+        <h3 data-i18n="c2h">Hydratácia</h3><p data-i18n="c2p">Doplň minerály, ktoré telo stráca potením, a drž hydratáciu pod kontrolou.</p></article>
       <article class="card rv" style="transition-delay:.2s"><span class="n">03</span>
         <div class="ic"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
-        <h3>Pohodlie</h3><p>Jeden sáčok, fľaša vody a ideš ďalej. Bez zložitého odmerávania.</p></article>
+        <h3 data-i18n="c3h">Pohodlie</h3><p data-i18n="c3p">Jeden sáčok, fľaša vody a ideš ďalej. Bez zložitého odmerávania.</p></article>
     </div>
   </div>
 </section>
@@ -358,17 +374,17 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 <section class="how" id="ako">
   <div class="wrap how-grid">
     <div>
-      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Ako to funguje</div>
-      <h2 class="rv">Tri kroky<br>k <em>nabitiu.</em></h2>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="h_eye">Ako to funguje</span></div>
+      <h2 class="rv" data-i18n="h_h2">Tri kroky<br>k <em>nabitiu.</em></h2>
       <div class="steps">
-        <div class="step rv"><b>1</b><div><h4>Roztrhni sáčok</h4><p>Vreckový formát – do batoha, do vrecka, do tašky na tréning.</p></div></div>
-        <div class="step rv" style="transition-delay:.1s"><b>2</b><div><h4>Vysyp do vody</h4><p>Vymiešaj v pohári alebo fľaši. Presné dávkovanie doplníme podľa etikety.</p></div></div>
-        <div class="step rv" style="transition-delay:.2s"><b>3</b><div><h4>Choď naplno</h4><p>A nechaj telo robiť to, čo vie najlepšie.</p></div></div>
+        <div class="step rv"><b>1</b><div><h4 data-i18n="s1h">Roztrhni sáčok</h4><p data-i18n="s1p">Vreckový formát – do batoha, do vrecka, do tašky na tréning.</p></div></div>
+        <div class="step rv" style="transition-delay:.1s"><b>2</b><div><h4 data-i18n="s2h">Vysyp do vody</h4><p data-i18n="s2p">Vymiešaj v pohári alebo fľaši. Presné dávkovanie doplníme podľa etikety.</p></div></div>
+        <div class="step rv" style="transition-delay:.2s"><b>3</b><div><h4 data-i18n="s3h">Choď naplno</h4><p data-i18n="s3p">A nechaj telo robiť to, čo vie najlepšie.</p></div></div>
       </div>
     </div>
     <div class="how-visual rv">
       <div class="disc"></div>
-      <span class="chip c1">⚡ RÝCHLO</span><span class="chip c2">💧 HYDRATÁCIA</span><span class="chip c3">🎒 VŠADE S TEBOU</span>
+      <span class="chip c1" data-i18n="ch1">⚡ RÝCHLO</span><span class="chip c2" data-i18n="ch2">💧 HYDRATÁCIA</span><span class="chip c3" data-i18n="ch3">🎒 VŠADE S TEBOU</span>
       <svg class="pouch" viewBox="0 0 260 320"><use href="#sachet"/></svg>
     </div>
   </div>
@@ -376,34 +392,34 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 
 <!-- ================= BIG TEXT ================= -->
 <section class="bigtext" aria-hidden="true">
-  <div class="line rv">NABI SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
-  <div class="line o rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg> NABI SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
-  <div class="line rv">NABI SA <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+  <div class="line rv"><span data-i18n="big">NABI SA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+  <div class="line o rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg> <span data-i18n="big">NABI SA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
+  <div class="line rv"><span data-i18n="big">NABI SA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></div>
 </section>
 
 <!-- ================= SHOP ================= -->
 <section class="shop" id="kupit">
   <div class="wrap shop-grid">
     <div class="shop-visual rv">
-      <span class="tag">DUNASTAR · PRÁŠOK</span>
+      <span class="tag" data-i18n="tag">DUNASTAR · PRÁŠOK</span>
       <svg class="pouch" viewBox="0 0 260 320"><use href="#sachet"/></svg>
-      <span class="ph">Placeholder – sem príde reálna fotka produktu</span>
+      <span class="ph" data-i18n="ph">Placeholder – sem príde reálna fotka produktu</span>
     </div>
     <div>
-      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Objednaj si</div>
-      <h2 class="rv">Daj si<br><em>svoj</em> boost.</h2>
-      <p class="lead rv" style="color:#3a4549;margin-top:22px">Zanechaj nám e-mail a dáme ti vedieť hneď, ako sa Dunastar dostane do predaja.</p>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="b_eye">Objednaj si</span></div>
+      <h2 class="rv" data-i18n="b_h2">Daj si<br><em>svoj</em> boost.</h2>
+      <p class="lead rv" style="color:#3a4549;margin-top:22px" data-i18n="b_lead">Zanechaj nám e-mail a dáme ti vedieť hneď, ako sa Dunastar dostane do predaja.</p>
 
       <div class="opts rv" id="opts">
-        <button class="opt on" type="button"><strong>Štartovací balíček</strong><span>Vyskúšaj na pár dní</span><span class="price">— €</span></button>
-        <button class="opt" type="button"><strong>Mesačný balíček</strong><span>Na celý mesiac naplno</span><span class="price">— €</span></button>
+        <button class="opt on" type="button" data-pkg="start"><strong data-i18n="o1h">Štartovací balíček</strong><span data-i18n="o1p">Vyskúšaj na pár dní</span><span class="price">— €</span></button>
+        <button class="opt" type="button" data-pkg="monthly"><strong data-i18n="o2h">Mesačný balíček</strong><span data-i18n="o2p">Na celý mesiac naplno</span><span class="price">— €</span></button>
       </div>
 
       <form class="signup rv" id="form">
-        <input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail">
-        <button class="btn" type="submit">DAJTE MI VEDIEŤ <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button>
+        <input type="email" required placeholder="tvoj@email.sk" data-i18n-ph="email_ph" data-i18n-aria="email_aria" aria-label="E-mail">
+        <button class="btn" type="submit"><span data-i18n="btn">DAJTE MI VEDIEŤ</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button>
       </form>
-      <p class="note" id="note">Ceny a balenia doplníme. Formulár je zatiaľ len ukážka.</p>
+      <p class="note" id="note" data-i18n="note0">Ceny a balenia doplníme. Formulár je zatiaľ len ukážka.</p>
     </div>
   </div>
 </section>
@@ -415,15 +431,15 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 <section class="about" id="o-nas">
   <div class="wrap about-grid">
     <div>
-      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>O nás</div>
-      <h2 class="rv">Mladí.<br>Hladní.<br><em>Nabití.</em></h2>
-      <p class="lead rv">Dunastar je študentská firma. Za značkou stoja študenti, ktorí chcú priniesť jednoduchý spôsob, ako dopĺňať elektrolyty – bez zbytočností a so štýlom.</p>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="a_eye">O nás</span></div>
+      <h2 class="rv" data-i18n="a_h2">Mladí.<br>Hladní.<br><em>Nabití.</em></h2>
+      <p class="lead rv" data-i18n="a_lead">Dunastar je študentská firma. Za značkou stoja študenti, ktorí chcú priniesť jednoduchý spôsob, ako dopĺňať elektrolyty – bez zbytočností a so štýlom.</p>
     </div>
     <div class="stats">
-      <div class="stat f rv"><b>Študentská<br>firma</b><span>Vyrastá v škole, myslí na trh.</span></div>
-      <div class="stat rv" style="transition-delay:.1s"><b style="color:var(--cyan)">Prášok</b><span>Rozmiešaš kdekoľvek, kde máš vodu.</span></div>
-      <div class="stat rv" style="transition-delay:.15s"><b style="color:var(--cyan)">Elektro-<br>lyty</b><span>Základ pre hydratáciu a výkon.</span></div>
-      <div class="stat f rv" style="transition-delay:.25s"><b>Dunastar</b><span>Názov, ktorý nabíja.</span></div>
+      <div class="stat f rv"><b data-i18n="t1h">Študentská<br>firma</b><span data-i18n="t1p">Vyrastá v škole, myslí na trh.</span></div>
+      <div class="stat rv" style="transition-delay:.1s"><b style="color:var(--cyan)" data-i18n="t2h">Prášok</b><span data-i18n="t2p">Rozmiešaš kdekoľvek, kde máš vodu.</span></div>
+      <div class="stat rv" style="transition-delay:.15s"><b style="color:var(--cyan)" data-i18n="t3h">Elektro-<br>lyty</b><span data-i18n="t3p">Základ pre hydratáciu a výkon.</span></div>
+      <div class="stat f rv" style="transition-delay:.25s"><b>Dunastar</b><span data-i18n="t4p">Názov, ktorý nabíja.</span></div>
     </div>
   </div>
 </section>
@@ -431,13 +447,13 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq">
   <div class="wrap">
-    <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>Časté otázky</div>
-    <h2 class="rv">Máš <em>otázky?</em></h2>
+    <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="f_eye">Časté otázky</span></div>
+    <h2 class="rv" data-i18n="f_h2">Máš <em>otázky?</em></h2>
     <div class="faq-list">
-      <details class="rv"><summary>Čo presne Dunastar obsahuje?<i>+</i></summary><p>Presné zloženie a dávkovanie doplníme podľa finálnej etikety produktu.</p></details>
-      <details class="rv"><summary>Kedy si ho budem môcť kúpiť?<i>+</i></summary><p>Zanechaj nám e-mail v sekcii vyššie a ozveme sa ti ako prvému, keď spustíme predaj.</p></details>
-      <details class="rv"><summary>Ako sa Dunastar užíva?<i>+</i></summary><p>Návod na užívanie a odporúčané dávkovanie doplníme podľa etikety. Pri zdravotných problémoch sa vždy poraď s lekárom.</p></details>
-      <details class="rv"><summary>Je to pre športovcov?<i>+</i></summary><p>Elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa. Detaily doplníme.</p></details>
+      <details class="rv"><summary><span data-i18n="q1">Čo presne Dunastar obsahuje?</span><i>+</i></summary><p data-i18n="a1">Presné zloženie a dávkovanie doplníme podľa finálnej etikety produktu.</p></details>
+      <details class="rv"><summary><span data-i18n="q2">Kedy si ho budem môcť kúpiť?</span><i>+</i></summary><p data-i18n="a2">Zanechaj nám e-mail v sekcii vyššie a ozveme sa ti ako prvému, keď spustíme predaj.</p></details>
+      <details class="rv"><summary><span data-i18n="q3">Ako sa Dunastar užíva?</span><i>+</i></summary><p data-i18n="a3">Návod na užívanie a odporúčané dávkovanie doplníme podľa etikety. Pri zdravotných problémoch sa vždy poraď s lekárom.</p></details>
+      <details class="rv"><summary><span data-i18n="q4">Je to pre športovcov?</span><i>+</i></summary><p data-i18n="a4">Elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa. Detaily doplníme.</p></details>
     </div>
   </div>
 </section>
@@ -446,23 +462,129 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 <footer>
   <div class="giant" aria-hidden="true">DUNA<svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>TAR</div>
   <div class="wrap foot">
-    <span>© 2026 Dunastar – študentská firma</span>
-    <span><a href="#top">Hore ↑</a></span>
-    <span>Doplnok stravy nenahrádza pestrú stravu.</span>
+    <span data-i18n="f1">© 2026 Dunastar – študentská firma</span>
+    <span><a href="#top" data-i18n="f2">Hore ↑</a></span>
+    <span data-i18n="f3">Doplnok stravy nenahrádza pestrú stravu.</span>
   </div>
 </footer>
 
 <script>
 const bolt=(c='')=>`<svg class="b ${c}" viewBox="0 0 100 140"><use href="#bolt"/></svg>`;
 
+/* ================= LANGUAGES (sk / hu) ================= */
+const I18N={
+sk:{
+  title:'Dunastar Electrolytes – Nabi sa',
+  desc:'Dunastar – elektrolytový prášok od študentskej firmy. Hydratácia a energia v jednom sáčku.',
+  mq:['Nabi sa','Elektrolyty','Dunastar','Energize','Hydratácia','Naplno'],
+  nav_menu:'MENU',nav_about:'O NÁS',nav_buy:'KÚPIŤ',
+  tagline:'Dopĺňaj elektrolyty <b>jedným sáčkom.</b> Trénuj, uč sa, žij naplno – bez zbytočného zdržiavania.',
+  cta:'NABIŤ SA',star:'Elektro<br>lyty<br>v prášku',
+  st1:'Elektrolyty',st2:'Študentská firma',st3:'Prášok',st4:'Hydratácia',
+  w_eye:'Čo sú elektrolyty',w_h2:'Iskra,<br>ktorú telo<br><em>potrebuje.</em>',
+  w_lead:'Elektrolyty sú minerály, ktoré telu pomáhajú udržiavať hydratáciu a fungovanie svalov a nervov. Keď sa potíš, trénuješ alebo máš náročný deň, práve ich môžeš potrebovať doplniť. Dunastar ich dáva do praktického sáčku s práškom, ktorý vezmeš kamkoľvek.',
+  c1h:'Energia',c1p:'Pre dni, keď musíš stíhať viac – škola, tréning aj brigáda v jednom.',
+  c2h:'Hydratácia',c2p:'Doplň minerály, ktoré telo stráca potením, a drž hydratáciu pod kontrolou.',
+  c3h:'Pohodlie',c3p:'Jeden sáčok, fľaša vody a ideš ďalej. Bez zložitého odmerávania.',
+  h_eye:'Ako to funguje',h_h2:'Tri kroky<br>k <em>nabitiu.</em>',
+  s1h:'Roztrhni sáčok',s1p:'Vreckový formát – do batoha, do vrecka, do tašky na tréning.',
+  s2h:'Vysyp do vody',s2p:'Vymiešaj v pohári alebo fľaši. Presné dávkovanie doplníme podľa etikety.',
+  s3h:'Choď naplno',s3p:'A nechaj telo robiť to, čo vie najlepšie.',
+  ch1:'⚡ RÝCHLO',ch2:'💧 HYDRATÁCIA',ch3:'🎒 VŠADE S TEBOU',
+  big:'NABI SA',
+  tag:'DUNASTAR · PRÁŠOK',ph:'Placeholder – sem príde reálna fotka produktu',
+  b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
+  b_lead:'Zanechaj nám e-mail a dáme ti vedieť hneď, ako sa Dunastar dostane do predaja.',
+  o1h:'Štartovací balíček',o1p:'Vyskúšaj na pár dní',o2h:'Mesačný balíček',o2p:'Na celý mesiac naplno',
+  email_ph:'tvoj@email.sk',email_aria:'E-mail',btn:'DAJTE MI VEDIEŤ',
+  note0:'Ceny a balenia doplníme. Formulár je zatiaľ len ukážka.',
+  note_demo:'⚡ Super! Ozveme sa ti, keď to spustíme. (Ukážka – nič sa neodoslalo.)',
+  note_ok:'⚡ Super! Ozveme sa ti, keď to spustíme.',
+  note_err:'Niečo sa pokazilo, skús to prosím znova.',
+  a_eye:'O nás',a_h2:'Mladí.<br>Hladní.<br><em>Nabití.</em>',
+  a_lead:'Dunastar je študentská firma. Za značkou stoja študenti, ktorí chcú priniesť jednoduchý spôsob, ako dopĺňať elektrolyty – bez zbytočností a so štýlom.',
+  t1h:'Študentská<br>firma',t1p:'Vyrastá v škole, myslí na trh.',
+  t2h:'Prášok',t2p:'Rozmiešaš kdekoľvek, kde máš vodu.',
+  t3h:'Elektro-<br>lyty',t3p:'Základ pre hydratáciu a výkon.',
+  t4p:'Názov, ktorý nabíja.',
+  f_eye:'Časté otázky',f_h2:'Máš <em>otázky?</em>',
+  q1:'Čo presne Dunastar obsahuje?',a1:'Presné zloženie a dávkovanie doplníme podľa finálnej etikety produktu.',
+  q2:'Kedy si ho budem môcť kúpiť?',a2:'Zanechaj nám e-mail v sekcii vyššie a ozveme sa ti ako prvému, keď spustíme predaj.',
+  q3:'Ako sa Dunastar užíva?',a3:'Návod na užívanie a odporúčané dávkovanie doplníme podľa etikety. Pri zdravotných problémoch sa vždy poraď s lekárom.',
+  q4:'Je to pre športovcov?',a4:'Elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa. Detaily doplníme.',
+  f1:'© 2026 Dunastar – študentská firma',f2:'Hore ↑',f3:'Doplnok stravy nenahrádza pestrú stravu.'
+},
+hu:{
+  title:'Dunastar Electrolytes – Töltsd fel magad',
+  desc:'Dunastar – elektrolitpor egy diákvállalkozástól. Hidratálás és energia egyetlen tasakban.',
+  mq:['Töltsd fel','Elektrolitok','Dunastar','Energize','Hidratálás','Teljes gőzzel'],
+  nav_menu:'MENÜ',nav_about:'RÓLUNK',nav_buy:'VÁSÁRLÁS',
+  tagline:'Pótold az elektrolitokat <b>egyetlen tasakkal.</b> Edzel, tanulsz, élsz teljes gőzzel – felesleges időhúzás nélkül.',
+  cta:'TÖLTSD FEL',star:'Elektro<br>lit<br>por',
+  st1:'Elektrolitok',st2:'Diákvállalkozás',st3:'Por',st4:'Hidratálás',
+  w_eye:'Mik azok az elektrolitok',w_h2:'Szikra,<br>amit a tested<br><em>keres.</em>',
+  w_lead:'Az elektrolitok olyan ásványi anyagok, amelyek segítenek fenntartani a hidratáltságot, valamint az izmok és az idegek működését. Ha izzadsz, edzel vagy nehéz napod van, éppen ezeket kell pótolnod. A Dunastar egy praktikus tasakos porba csomagolja őket, amit bárhová magaddal vihetsz.',
+  c1h:'Energia',c1p:'Azokra a napokra, amikor többet kell bírnod – iskola, edzés és diákmunka egyben.',
+  c2h:'Hidratálás',c2p:'Pótold az izzadással elvesztett ásványi anyagokat, és tartsd kézben a hidratáltságodat.',
+  c3h:'Kényelem',c3p:'Egy tasak, egy palack víz, és mehetsz tovább. Bonyolult adagolás nélkül.',
+  h_eye:'Hogyan működik',h_h2:'Három lépés<br>a <em>feltöltődésig.</em>',
+  s1h:'Tépd fel a tasakot',s1p:'Zsebformátum – a hátizsákba, a zsebbe, az edzőtáskába.',
+  s2h:'Szórd vízbe',s2p:'Keverd el egy pohárban vagy palackban. A pontos adagolást a címke alapján egészítjük ki.',
+  s3h:'Indulj teljes gőzzel',s3p:'És hagyd, hogy a tested azt csinálja, amihez a legjobban ért.',
+  ch1:'⚡ GYORS',ch2:'💧 HIDRATÁLÁS',ch3:'🎒 MINDENHOL VELED',
+  big:'TÖLTSD FEL',
+  tag:'DUNASTAR · POR',ph:'Helyőrző – ide kerül a valódi termékfotó',
+  b_eye:'Rendeld meg',b_h2:'Kapd el<br>a <em>saját</em> boostodat.',
+  b_lead:'Hagyd meg az e-mail-címedet, és azonnal szólunk, amint a Dunastar megjelenik az értékesítésben.',
+  o1h:'Kezdőcsomag',o1p:'Próbáld ki pár napig',o2h:'Havi csomag',o2p:'Egy egész hónapra, teljes gőzzel',
+  email_ph:'te@email.hu',email_aria:'E-mail',btn:'SZÓLJATOK NEKEM',
+  note0:'Az árakat és a kiszereléseket még kiegészítjük. Az űrlap egyelőre csak bemutató.',
+  note_demo:'⚡ Szuper! Jelentkezünk, amint elindulunk. (Bemutató – nem lett elküldve semmi.)',
+  note_ok:'⚡ Szuper! Jelentkezünk, amint elindulunk.',
+  note_err:'Valami elromlott, kérlek, próbáld újra.',
+  a_eye:'Rólunk',a_h2:'Fiatalok.<br>Éhesek.<br><em>Feltöltve.</em>',
+  a_lead:'A Dunastar egy diákvállalkozás. A márka mögött diákok állnak, akik egyszerű módját szeretnék kínálni az elektrolitpótlásnak – felesleges dolgok nélkül, stílusosan.',
+  t1h:'Diák-<br>vállalkozás',t1p:'Az iskolában nő fel, a piacra gondol.',
+  t2h:'Por',t2p:'Bárhol elkeverheted, ahol van víz.',
+  t3h:'Elektro-<br>litok',t3p:'A hidratálás és a teljesítmény alapja.',
+  t4p:'A név, ami feltölt.',
+  f_eye:'Gyakori kérdések',f_h2:'Van <em>kérdésed?</em>',
+  q1:'Mit tartalmaz pontosan a Dunastar?',a1:'A pontos összetételt és adagolást a termék végleges címkéje alapján egészítjük ki.',
+  q2:'Mikor vásárolhatom meg?',a2:'Hagyd meg az e-mail-címedet a fenti részben, és elsőként értesítünk, amikor elindul az értékesítés.',
+  q3:'Hogyan kell használni a Dunastart?',a3:'A használati útmutatót és az ajánlott adagolást a címke alapján egészítjük ki. Egészségügyi problémák esetén mindig kérj orvosi tanácsot.',
+  q4:'Sportolóknak való?',a4:'Az elektrolitokat edzésnél, melegben és megterhelő napokon is értékelni fogod. A részleteket kiegészítjük.',
+  f1:'© 2026 Dunastar – diákvállalkozás',f2:'Fel ↑',f3:'Az étrend-kiegészítő nem helyettesíti a változatos étkezést.'
+}};
+
+let lang=(()=>{
+  try{const s=localStorage.getItem('dunastar-lang');if(s&&I18N[s])return s}catch(e){}
+  return /^hu\b/i.test(navigator.language||'')?'hu':'sk';
+})();
+const t=k=>I18N[lang][k];
+
 // marquees
-const words=['Nabi sa','Elektrolyty','Dunastar','Energize','Hydratácia','Naplno'];
 function fillMq(id){
   const el=document.getElementById(id);
-  const row=words.map(w=>`<span>${w}${bolt()}</span>`).join('');
+  const row=I18N[lang].mq.map(w=>`<span>${w}${bolt()}</span>`).join('');
   el.innerHTML=row+row+row+row;
 }
-fillMq('mq1');fillMq('mq2');
+
+function applyLang(l){
+  lang=l;
+  try{localStorage.setItem('dunastar-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.title=t('title');
+  document.querySelector('meta[name="description"]').content=t('desc');
+  const og=document.querySelector('meta[property="og:title"]');if(og)og.content=t('title');
+  const ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=t('desc');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria))});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  fillMq('mq1');fillMq('mq2');
+  fitHeadline();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
 
 // floating bolts in the hero
 const fl=document.getElementById('floaters');
@@ -479,7 +601,7 @@ spots.forEach(([x,y,h,c,r],i)=>{
   fl.appendChild(d);
 });
 
-// fit ENERGY to the screen width
+// fit the DUNASTAR headline to the screen width
 function fitHeadline(){
   const h=document.getElementById('headline'),f=document.getElementById('fit');
   h.style.fontSize='100px';
@@ -489,7 +611,7 @@ function fitHeadline(){
   h.style.marginTop=(fs*0.05)+'px';
   document.querySelector('.pouch-wrap').style.marginTop=(-fs*0.09)+'px';
 }
-document.fonts.ready.then(fitHeadline);addEventListener('resize',fitHeadline);fitHeadline();
+document.fonts.ready.then(fitHeadline);addEventListener('resize',fitHeadline);
 
 // pouch tilt
 const hero=document.querySelector('.hero'),pouch=document.getElementById('pouch');
@@ -509,13 +631,32 @@ document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#opts .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');
 });
 
-// form (demo only)
-document.getElementById('form').addEventListener('submit',e=>{
-  e.preventDefault();
+// e-mail signup
+// Paste your form endpoint here (e.g. Formspree: 'https://formspree.io/f/xxxxxxx').
+// While empty, the form stays in demo mode and nothing is sent.
+const FORM_ENDPOINT='';
+function setNote(key,cls){
   const n=document.getElementById('note');
-  n.textContent='⚡ Super! Ozveme sa ti, keď to spustíme. (Ukážka – nič sa neodoslalo.)';
-  n.classList.add('ok');e.target.reset();
+  n.className='note'+(cls?' '+cls:'');
+  n.dataset.i18n=key;n.innerHTML=t(key);
+}
+document.getElementById('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.target,btn=form.querySelector('button');
+  const email=form.querySelector('input').value.trim();
+  const pkg=document.querySelector('#opts .opt.on')?.dataset.pkg||'';
+  if(!FORM_ENDPOINT){setNote('note_demo','ok');form.reset();return}
+  btn.disabled=true;
+  try{
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email,balicek:pkg,jazyk:lang})});
+    if(!r.ok)throw new Error(r.status);
+    setNote('note_ok','ok');form.reset();
+  }catch(err){
+    setNote('note_err','err');
+  }finally{btn.disabled=false}
 });
+
+applyLang(lang);
 </script>
 </body>
 </html>
