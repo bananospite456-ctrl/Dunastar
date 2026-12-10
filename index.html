@@ -218,9 +218,10 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .how{position:relative}
 .how-grid{position:relative;z-index:1}
 .how-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.how-deco svg{position:absolute;rotate:var(--r,0deg);fill:var(--c,#fff);filter:drop-shadow(3px 3px 0 var(--black));animation:dfloat 6s ease-in-out infinite}
-.how-deco svg.k{filter:none}
-@keyframes dfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+/* quiet tone-on-tone bolts: a lighter and a darker cyan, no outlines or shadows */
+.how-deco svg{position:absolute;rotate:var(--r,0deg);fill:rgba(255,255,255,.3);animation:dfloat 9s ease-in-out infinite}
+.how-deco svg.dk{fill:rgba(11,11,12,.09);animation-delay:-4s}
+@keyframes dfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media (max-width:900px){.how-deco svg.hide-s{display:none}}
 
 .flavors{background:var(--cyan-l);color:var(--black);padding:clamp(70px,10vw,140px) 0}
@@ -473,7 +474,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 <!-- ================= HOW ================= -->
 <section class="how" id="ako">
-  <div class="how-deco" id="howDeco" aria-hidden="true"></div>
+  <div class="how-deco" aria-hidden="true">
+    <svg viewBox="0 0 100 140" style="left:-2%;top:5%;width:clamp(70px,11vw,150px);--r:-16deg"><use href="#bolt"/></svg>
+    <svg viewBox="0 0 100 140" class="dk" style="right:2%;top:-4%;width:clamp(90px,14vw,190px);--r:12deg"><use href="#bolt"/></svg>
+    <svg viewBox="0 0 100 140" class="dk hide-s" style="left:37%;top:38%;width:clamp(80px,9vw,120px);--r:18deg"><use href="#bolt"/></svg>
+    <svg viewBox="0 0 100 140" style="right:5%;bottom:3%;width:clamp(70px,10vw,140px);--r:-14deg"><use href="#bolt"/></svg>
+    <svg viewBox="0 0 100 140" class="dk" style="left:5%;bottom:-5%;width:clamp(80px,12vw,170px);--r:10deg"><use href="#bolt"/></svg>
+  </div>
   <div class="wrap how-grid">
     <div>
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="h_eye">Ako to funguje</span></div>
@@ -755,32 +762,9 @@ function applyLang(l){
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria))});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
   fillMq('mq1');fillMq('mq2');
-  fitHeadline();buildHowDeco();
+  fitHeadline();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
-
-// decorations behind "how it works": scattered over the whole section, kept clear of the loose heading text
-function buildHowDeco(){
-  const sec=document.querySelector('.how'),box=document.getElementById('howDeco');
-  const W=sec.clientWidth,H=sec.clientHeight,sr=sec.getBoundingClientRect();
-  const avoid=[...sec.querySelectorAll('.eyebrow,h2')].map(e=>{const r=e.getBoundingClientRect();
-    return {l:r.left-sr.left-30,t:r.top-sr.top-30,r:r.right-sr.left+30,b:r.bottom-sr.top+30}});
-  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-  const cell=W<700?125:165,cols=Math.max(3,Math.round(W/cell)),rows=Math.max(3,Math.round(H/cell));
-  const k=W<700?.7:1,kinds=['bolt','drop','spark','bolt','spark','drop'],cols3=['#fff','#ffe84d','#fff','#ffe84d','#0b0b0c','#fff','#ffe84d'];
-  const vb={bolt:'0 0 100 140',drop:'0 0 80 110',spark:'0 0 100 100'},ratio={bolt:1.4,drop:1.375,spark:1};
-  let out='',n=0;
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-    const kind=kinds[(n++*5)%kinds.length],col=cols3[(n*3)%cols3.length];
-    const w=Math.round((kind==='spark'?26+rnd()*26:30+rnd()*38)*k);
-    const x=(c+.15+rnd()*.7)*W/cols-w/2,y=(r+.15+rnd()*.7)*H/rows-w*ratio[kind]/2;
-    if(avoid.some(a=>x<a.r&&x+w>a.l&&y<a.b&&y+w*ratio[kind]>a.t))continue;
-    out+=`<svg viewBox="${vb[kind]}" class="${col==='#0b0b0c'?'k':''}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${w}px;--r:${Math.round(rnd()*50-25)}deg;--c:${col};animation-delay:${(-rnd()*6).toFixed(1)}s"><use href="#${kind}"/></svg>`;
-  }
-  box.innerHTML=out;
-}
-document.fonts.ready.then(buildHowDeco);
-let decoT;addEventListener('resize',()=>{clearTimeout(decoT);decoT=setTimeout(buildHowDeco,200)});
 
 // floating bolts in the hero
 const fl=document.getElementById('floaters');
