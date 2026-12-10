@@ -102,8 +102,9 @@ nav .burst{width:64px;height:64px;font-size:12px}
   font-size:30vw;white-space:nowrap;pointer-events:none;margin:1vw 0 0;
 }
 .headline .ln{display:block;width:fit-content;margin:0 auto}
-.headline .bolt-y{display:inline-block;height:.74em;width:.53em;margin-left:.02em;vertical-align:baseline;fill:var(--black);
-  margin-right:.03em;filter:drop-shadow(.03em .03em 0 var(--pop));animation:zapY 3.2s infinite;transform-origin:50% 60%;will-change:transform}
+/* the bolt is bigger than the letters (rises above and drops below them) but its negative margins keep the letter spacing unchanged */
+.headline .bolt-y{display:inline-block;height:.98em;width:.70em;margin-left:-.05em;vertical-align:-.16em;fill:var(--black);
+  margin-right:-.07em;filter:drop-shadow(.03em .03em 0 var(--pop));animation:zapY 3.2s infinite;transform-origin:50% 60%;will-change:transform}
 /* transform-only animation: animating filters on a huge SVG makes phones stutter */
 @keyframes zapY{
   0%,86%,100%{transform:scale(1)}
@@ -139,7 +140,7 @@ nav .burst{width:64px;height:64px;font-size:12px}
 .s4{--r:5deg;background:var(--white);color:var(--black)}
 
 .star{position:relative;width:clamp(130px,14vw,185px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
-  color:var(--cyan);font-family:var(--display);font-size:clamp(15px,1.5vw,21px);line-height:1.1;text-transform:uppercase}
+  color:var(--cyan);font-family:var(--display);font-size:clamp(15px,1.5vw,21px);line-height:1.55;text-transform:uppercase}
 /* only the black shape rotates; the text stays still so nothing gets clipped */
 .star::before{content:"";position:absolute;inset:0;z-index:0;background:var(--black);
   clip-path:polygon(50% 0,58% 16%,73% 4%,76% 22%,94% 18%,88% 36%,100% 46%,88% 58%,96% 76%,78% 76%,74% 96%,60% 82%,50% 100%,40% 82%,26% 96%,22% 76%,4% 76%,12% 58%,0 46%,12% 36%,6% 18%,24% 22%,27% 4%,42% 16%);
@@ -811,7 +812,7 @@ function fitHeadline(){
   const w=f.getBoundingClientRect().width;
   const fs=100*(document.documentElement.clientWidth*0.94)/w;
   h.style.fontSize=fs+'px';
-  h.style.marginTop=(fs*0.05)+'px';
+  h.style.marginTop=(fs*0.1)+'px'; /* room for the bolt, which rises above the letters */
   document.querySelector('.pouch-wrap').style.marginTop=(-fs*0.09)+'px';
 }
 document.fonts.ready.then(fitHeadline);addEventListener('resize',fitHeadline);
