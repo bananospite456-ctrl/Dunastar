@@ -111,9 +111,8 @@ nav.dark .cart .cnt{border-color:var(--black)}
   font-size:30vw;white-space:nowrap;pointer-events:none;margin:1vw 0 0;
 }
 .headline .ln{display:block;width:fit-content;margin:0 auto}
-/* the bolt is bigger than the letters (rises above and drops below them) but its negative margins keep the letter spacing unchanged */
-.headline .bolt-y{display:inline-block;height:.98em;width:.70em;margin-left:-.05em;vertical-align:-.16em;fill:var(--black);
-  margin-right:-.07em;filter:drop-shadow(.03em .03em 0 var(--pop));animation:zapY 3.2s infinite;transform-origin:50% 60%;will-change:transform}
+.headline .bolt-y{display:inline-block;height:.74em;width:.53em;margin-left:.02em;vertical-align:baseline;fill:var(--black);
+  margin-right:.03em;filter:drop-shadow(.03em .03em 0 var(--pop));animation:zapY 3.2s infinite;transform-origin:50% 60%;will-change:transform}
 /* transform-only animation: animating filters on a huge SVG makes phones stutter */
 @keyframes zapY{
   0%,86%,100%{transform:scale(1)}
@@ -821,7 +820,7 @@ function fitHeadline(){
   const w=f.getBoundingClientRect().width;
   const fs=100*(document.documentElement.clientWidth*0.94)/w;
   h.style.fontSize=fs+'px';
-  h.style.marginTop=(fs*0.1)+'px'; /* room for the bolt, which rises above the letters */
+  h.style.marginTop=(fs*0.05)+'px';
   document.querySelector('.pouch-wrap').style.marginTop=(-fs*0.09)+'px';
 }
 document.fonts.ready.then(fitHeadline);addEventListener('resize',fitHeadline);
