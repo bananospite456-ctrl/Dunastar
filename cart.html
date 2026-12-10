@@ -23,7 +23,9 @@ body{font-family:var(--body);background:var(--cyan);color:var(--black);min-heigh
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 svg.b{fill:currentColor}
-.nosel,.logo,.lang button,.btn,.cart,.stepper,.back{-webkit-user-select:none;user-select:none}
+body{-webkit-user-select:none;user-select:none}
+p,input{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none;user-drag:none}
 
 /* nav */
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px clamp(18px,4vw,56px)}
@@ -273,6 +275,7 @@ document.getElementById('form').addEventListener('submit',async e=>{
   }finally{btn.disabled=false}
 });
 
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.closest?.('svg'))e.preventDefault()});
 applyLang(lang);
 addEventListener('pageshow',render);
 </script>

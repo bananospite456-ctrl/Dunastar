@@ -354,6 +354,11 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
 .card .n,.flv .n,.step b,.tag,.ph,.nutri-chips button,footer .giant,summary i,.lang button{
   -webkit-user-select:none;user-select:none}
 .pouch,.pouch-wrap,.shop-visual,.how-visual,.pouch *,.cart{-webkit-user-select:none;user-select:none}
+/* nothing is selectable except real reading text: paragraphs, the nutrition label, inputs */
+body{-webkit-user-select:none;user-select:none}
+p,.label,.label *,input,textarea{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none;user-drag:none}
+img{-webkit-touch-callout:none}
 a,button,summary{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -830,6 +835,9 @@ function setQty(n){
 }
 document.getElementById('qm').onclick=()=>setQty(qty-1);
 document.getElementById('qp').onclick=()=>setQty(qty+1);
+
+// no dragging images out of the page
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.closest?.('svg'))e.preventDefault()});
 
 // cart (kept in localStorage, shown on cart.html)
 const CART_KEY='dunastar-cart';
