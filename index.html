@@ -138,13 +138,13 @@ nav .burst{width:64px;height:64px;font-size:12px}
 .s3{--r:-3deg;background:var(--pop);color:var(--black)}
 .s4{--r:5deg;background:var(--white);color:var(--black)}
 
-.star{position:relative;width:clamp(120px,13vw,170px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
-  color:var(--cyan);font-family:var(--display);font-size:clamp(16px,1.7vw,24px);line-height:1.05;text-transform:uppercase}
+.star{position:relative;width:clamp(130px,14vw,185px);aspect-ratio:1;display:grid;place-items:center;text-align:center;
+  color:var(--cyan);font-family:var(--display);font-size:clamp(15px,1.5vw,21px);line-height:1.1;text-transform:uppercase}
 /* only the black shape rotates; the text stays still so nothing gets clipped */
 .star::before{content:"";position:absolute;inset:0;z-index:0;background:var(--black);
   clip-path:polygon(50% 0,58% 16%,73% 4%,76% 22%,94% 18%,88% 36%,100% 46%,88% 58%,96% 76%,78% 76%,74% 96%,60% 82%,50% 100%,40% 82%,26% 96%,22% 76%,4% 76%,12% 58%,0 46%,12% 36%,6% 18%,24% 22%,27% 4%,42% 16%);
   animation:spin 14s linear infinite}
-.star span{position:relative;z-index:1;display:block;max-width:68%}
+.star span{position:relative;z-index:1;display:block;white-space:nowrap} /* whole words only, never split a word across lines */
 @keyframes spin{to{rotate:360deg}}
 
 .tagline{max-width:300px;font-weight:600;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
@@ -421,7 +421,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     </div>
 
     <div class="side r">
-      <div class="star"><span data-i18n="star">Elektro<br>lyty<br>v prášku</span></div>
+      <div class="star"><span data-i18n="star">Elektrolyty<br>v prášku</span></div>
       <div class="stickers">
         <span class="sticker s1" data-i18n="st1">Elektrolyty</span>
         <span class="sticker s2" data-i18n="st2">Študentská firma</span>
@@ -671,7 +671,7 @@ sk:{
   logo_sub:'ELEKTROLYTY',
   nav_menu:'MENU',nav_about:'O NÁS',nav_buy:'KÚPIŤ',
   tagline:'Dopĺňaj elektrolyty <b>jedným sáčkom.</b> Trénuj, uč sa, žij naplno – bez zbytočného zdržiavania.',
-  cta:'NABIŤ SA',star:'Elektro<br>lyty<br>v prášku',
+  cta:'NABIŤ SA',star:'Elektrolyty<br>v prášku',
   st1:'Elektrolyty',st2:'Študentská firma',st3:'Prášok',st4:'Hydratácia',
   w_eye:'Čo sú elektrolyty',w_h2:'Iskra,<br>ktorú telo<br><em>potrebuje.</em>',
   w_lead:'Elektrolyty sú minerály, ktoré telu pomáhajú udržiavať hydratáciu a fungovanie svalov a nervov. Keď sa potíš, trénuješ alebo máš náročný deň, práve ich môžeš potrebovať doplniť. Dunastar ich dáva do praktického sáčku s práškom, ktorý vezmeš kamkoľvek.',
@@ -718,7 +718,7 @@ hu:{
   logo_sub:'ELEKTROLITOK',
   nav_menu:'MENÜ',nav_about:'RÓLUNK',nav_buy:'RENDELÉS',
   tagline:'Töltsd fel az elektrolitjaidat <b>egyetlen tasakkal.</b> Suli, edzés, pörgős napok – megállás és felesleges körök nélkül.',
-  cta:'TÖLTSD FEL MAGAD',star:'Elektro<br>litok<br>italpor',
+  cta:'TÖLTSD FEL MAGAD',star:'Elektrolitok<br>italpor',
   st1:'Elektrolitok',st2:'Diákvállalkozás',st3:'Italpor',st4:'Hidratáció',
   w_eye:'Mik azok az elektrolitok',w_h2:'A löket,<br>amire a testednek<br><em>szüksége van.</em>',
   w_lead:'Az elektrolitok olyan ásványi anyagok, amelyek segítenek fenntartani a folyadékháztartást, és támogatják az izmok meg az idegrendszer normál működését. Ha sokat izzadsz, edzel, vagy egyszerűen csak húzós a napod, jól jön, ha pótolod őket. A Dunastar ezt egy praktikus tasakba zárta, hogy bárhová magaddal vihesd.',
