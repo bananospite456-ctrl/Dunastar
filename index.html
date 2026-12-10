@@ -60,7 +60,11 @@ nav .logo .w svg{color:var(--black)}
 .cart{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--cyan);transition:transform .2s}
 .cart:hover{transform:translateY(-2px) rotate(-6deg)}
 .cart svg{width:22px;height:22px}
-.opts.single{grid-template-columns:minmax(0,260px)}
+.opts.fopts{grid-template-columns:repeat(3,1fr)}
+.opts.fopts .opt{text-align:center;padding:16px 10px}
+.opts.fopts .opt img{width:100%;height:84px;object-fit:contain;display:block;margin-bottom:10px;pointer-events:none}
+.opts.fopts .opt strong{font-size:13px;margin-bottom:0}
+.opts.fopts .opt .price{font-size:30px;margin-top:6px}
 .lang{display:inline-flex;background:var(--black);border-radius:999px;padding:4px;gap:2px}
 .lang button{border:0;cursor:pointer;font-family:var(--wide);font-size:13px;letter-spacing:.06em;padding:8px 13px;border-radius:999px;background:transparent;color:var(--cyan);transition:.2s}
 .lang button[aria-pressed="true"]{background:var(--cyan);color:var(--black)}
@@ -301,7 +305,11 @@ footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s
   .tagline{display:none}
   .cta-hero{align-self:center}
 }
-@media (max-width:520px){.opts,.opts.single{grid-template-columns:1fr}}
+@media (max-width:520px){.opts,.opts.fopts{grid-template-columns:1fr}
+  .opts.fopts .opt{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:14px;text-align:left;padding:12px 18px}
+  .opts.fopts .opt img{height:56px;margin:0}
+  .opts.fopts .opt strong{font-size:15px}
+  .opts.fopts .opt .price{margin:0;font-size:28px}}
 /* phones: keep the top bar inside the screen */
 @media (max-width:640px){
   nav{padding:16px 16px;gap:10px}
@@ -528,8 +536,10 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="b_eye">Objednaj si</span></div>
       <h2 class="rv" data-i18n="b_h2">Daj si<br><em>svoj</em> boost.</h2>
 
-      <div class="opts single rv" id="opts">
-        <button class="opt on" type="button" data-pkg="piece"><strong data-i18n="o1h">1 sáčok</strong><span data-i18n="o1p">10 g elektrolytového prášku</span><span class="price">1,50 €</span></button>
+      <div class="opts fopts rv" id="opts" role="radiogroup" aria-label="Príchuť">
+        <button class="opt on" type="button" role="radio" aria-checked="true" data-pkg="blueberry"><img src="img/blueberry.png" alt=""><strong data-i18n="fl1">Čučoriedka</strong><span class="price">1,50 €</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-pkg="passion"><img src="img/passion.png" alt=""><strong data-i18n="fl2">Maracuja</strong><span class="price">1,50 €</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-pkg="peach"><img src="img/peach.png" alt=""><strong data-i18n="fl3">Broskyňa</strong><span class="price">1,50 €</span></button>
       </div>
 
       <form class="signup rv" id="form">
@@ -619,7 +629,7 @@ sk:{
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
-  o1h:'1 sáčok',o1p:'10 g elektrolytového prášku',cart_aria:'Objednať',
+  cart_aria:'Objednať',
   email_ph:'tvoj@email.sk',email_aria:'E-mail',btn:'OBJEDNAŤ',
   note_demo:'⚡ Vďaka, objednávku sme prijali! (Ukážka – nič sa neodoslalo.)',
   note_ok:'⚡ Vďaka, objednávku sme prijali! Čoskoro sa ti ozveme.',
@@ -668,7 +678,7 @@ hu:{
   big:'TÖLTSD FEL',
   tag:'DUNASTAR · ITALPOR',
   b_eye:'Rendelés',b_h2:'Adj magadnak<br>egy <em>saját</em><br>löketet.',
-  o1h:'1 tasak',o1p:'10 g elektrolitpor',cart_aria:'Rendelés',
+  cart_aria:'Rendelés',
   email_ph:'te@email.hu',email_aria:'E-mail',btn:'RENDELÉS',
   note_demo:'⚡ Köszi, megkaptuk a rendelésedet! (Bemutató – még nem küldtünk el semmit.)',
   note_ok:'⚡ Köszi, megkaptuk a rendelésedet! Hamarosan jelentkezünk.',
@@ -763,7 +773,8 @@ document.querySelectorAll('.nutri-chips button').forEach(b=>b.addEventListener('
 
 // options
 document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#opts .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('#opts .opt').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});
+  b.classList.add('on');b.setAttribute('aria-checked','true');
 });
 
 // e-mail signup
@@ -783,7 +794,7 @@ document.getElementById('form').addEventListener('submit',async e=>{
   if(!FORM_ENDPOINT){setNote('note_demo','ok');form.reset();return}
   btn.disabled=true;
   try{
-    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email,balicek:pkg,jazyk:lang})});
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email,iz:pkg,jazyk:lang})});
     if(!r.ok)throw new Error(r.status);
     setNote('note_ok','ok');form.reset();
   }catch(err){
