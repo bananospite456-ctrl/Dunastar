@@ -60,6 +60,16 @@ nav .logo .w svg{color:var(--black)}
 .cart{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--cyan);transition:transform .2s}
 .cart:hover{transform:translateY(-2px) rotate(-6deg)}
 .cart svg{width:22px;height:22px}
+.qty{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:-6px 0 24px}
+.qty-l{font-family:var(--wide);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.stepper{display:inline-flex;align-items:center;border:3px solid var(--black);border-radius:999px;overflow:hidden;background:var(--white)}
+.stepper button{width:46px;height:44px;border:0;background:transparent;color:var(--black);cursor:pointer;transition:background .2s}
+.stepper button:hover{background:var(--cyan)}
+.stepper .minus{background-image:linear-gradient(currentColor,currentColor);background-size:14px 3px;background-position:center;background-repeat:no-repeat}
+.stepper .plus{background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:14px 3px,3px 14px;background-position:center,center;background-repeat:no-repeat}
+.stepper .minus:hover,.stepper .plus:hover{background-color:var(--cyan)}
+.stepper output{min-width:44px;text-align:center;font-family:var(--display);font-size:24px;line-height:1}
+.qty-t{font-family:var(--display);font-size:30px;line-height:1;color:var(--cyan-d)}
 .opts.fopts{grid-template-columns:repeat(3,1fr)}
 .opts.fopts .opt{text-align:center;padding:16px 10px}
 .opts.fopts .opt img{width:100%;height:84px;object-fit:contain;display:block;margin-bottom:10px;pointer-events:none}
@@ -542,6 +552,16 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
         <button class="opt" type="button" role="radio" aria-checked="false" data-pkg="peach"><img src="img/peach.png" alt=""><strong data-i18n="fl3">Broskyňa</strong><span class="price">1,50 €</span></button>
       </div>
 
+      <div class="qty rv">
+        <span class="qty-l" data-i18n="qty">Množstvo</span>
+        <div class="stepper">
+          <button type="button" class="minus" id="qm" aria-label="−"></button>
+          <output id="qn" aria-live="polite">1</output>
+          <button type="button" class="plus" id="qp" aria-label="+"></button>
+        </div>
+        <span class="qty-t" id="qt">1,50 €</span>
+      </div>
+
       <form class="signup rv" id="form">
         <input type="email" required placeholder="tvoj@email.sk" data-i18n-ph="email_ph" data-i18n-aria="email_aria" aria-label="E-mail">
         <button class="btn" type="submit"><span data-i18n="btn">OBJEDNAŤ</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button>
@@ -629,7 +649,7 @@ sk:{
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
-  cart_aria:'Objednať',
+  cart_aria:'Objednať',qty:'Množstvo',
   email_ph:'tvoj@email.sk',email_aria:'E-mail',btn:'OBJEDNAŤ',
   note_demo:'⚡ Vďaka, objednávku sme prijali! (Ukážka – nič sa neodoslalo.)',
   note_ok:'⚡ Vďaka, objednávku sme prijali! Čoskoro sa ti ozveme.',
@@ -678,7 +698,7 @@ hu:{
   big:'TÖLTSD FEL',
   tag:'DUNASTAR · ITALPOR',
   b_eye:'Rendelés',b_h2:'Adj magadnak<br>egy <em>saját</em><br>löketet.',
-  cart_aria:'Rendelés',
+  cart_aria:'Rendelés',qty:'Darab',
   email_ph:'te@email.hu',email_aria:'E-mail',btn:'RENDELÉS',
   note_demo:'⚡ Köszi, megkaptuk a rendelésedet! (Bemutató – még nem küldtünk el semmit.)',
   note_ok:'⚡ Köszi, megkaptuk a rendelésedet! Hamarosan jelentkezünk.',
@@ -777,6 +797,17 @@ document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
   b.classList.add('on');b.setAttribute('aria-checked','true');
 });
 
+// quantity
+let qty=1;const UNIT=1.5;
+const money=n=>n.toFixed(2).replace('.',',')+' €';
+function setQty(n){
+  qty=Math.min(99,Math.max(1,n));
+  document.getElementById('qn').textContent=qty;
+  document.getElementById('qt').textContent=money(qty*UNIT);
+}
+document.getElementById('qm').onclick=()=>setQty(qty-1);
+document.getElementById('qp').onclick=()=>setQty(qty+1);
+
 // e-mail signup
 // Paste your form endpoint here (e.g. Formspree: 'https://formspree.io/f/xxxxxxx').
 // While empty, the form stays in demo mode and nothing is sent.
@@ -794,9 +825,9 @@ document.getElementById('form').addEventListener('submit',async e=>{
   if(!FORM_ENDPOINT){setNote('note_demo','ok');form.reset();return}
   btn.disabled=true;
   try{
-    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email,iz:pkg,jazyk:lang})});
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email,iz:pkg,darab:qty,osszeg:money(qty*UNIT),jazyk:lang})});
     if(!r.ok)throw new Error(r.status);
-    setNote('note_ok','ok');form.reset();
+    setNote('note_ok','ok');form.reset();setQty(1);
   }catch(err){
     setNote('note_err','err');
   }finally{btn.disabled=false}
