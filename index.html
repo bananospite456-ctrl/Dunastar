@@ -57,6 +57,15 @@ nav .logo .w{color:var(--black);font-size:clamp(30px,3vw,42px)}
 nav .logo small{color:var(--black);font-size:clamp(9px,.9vw,12px);margin-top:4px}
 nav .logo .w svg{color:var(--black)}
 nav .burst{width:64px;height:64px;font-size:12px}
+/* over a black section the bar turns into dark glass with cyan details (JS toggles .dark) */
+nav .logo .w,nav .logo small,nav .logo .w svg,nav .pill,nav .cart,nav .lang,nav .cart .cnt{transition:color .3s,background-color .3s,border-color .3s}
+nav.scrolled.dark{background:rgba(11,11,12,.6);box-shadow:0 1px 0 rgba(71,197,214,.35)}
+nav.dark .logo .w,nav.dark .logo small,nav.dark .logo .w svg{color:var(--cyan)}
+nav.dark .pill{background:var(--cyan);color:var(--black)}
+nav.dark .pill.alt{background:var(--white);color:var(--black)}
+nav.dark .lang{background:rgba(255,255,255,.12)}
+nav.dark .cart{background:var(--cyan);color:var(--black)}
+nav.dark .cart .cnt{border-color:var(--black)}
 .pills{display:flex;gap:12px;align-items:center}
 .pill{font-family:var(--wide);font-size:14px;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:var(--black);color:var(--cyan);transition:transform .2s}
 .pill:hover{transform:translateY(-2px) rotate(-2deg)}
@@ -857,8 +866,22 @@ document.getElementById('qp').onclick=()=>setQty(qty+1);
 
 // top bar: shadow line appears once the page is scrolled
 const topbar=document.getElementById('topbar');
-const onTopScroll=()=>topbar.classList.toggle('scrolled',scrollY>8);
-addEventListener('scroll',onTopScroll,{passive:true});onTopScroll();
+// ...and it switches between cyan glass and dark glass depending on the section currently under it
+let barTick=false;
+function barUpdate(){
+  barTick=false;
+  topbar.classList.toggle('scrolled',scrollY>8);
+  let dark=false;
+  for(const el of document.elementsFromPoint(2,topbar.offsetHeight/2)){
+    if(topbar.contains(el))continue;
+    const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+    if(!m||(m.length>3&&+m[3]<.5))continue;
+    dark=(.2126*m[0]+.7152*m[1]+.0722*m[2])/255<.35;break;
+  }
+  topbar.classList.toggle('dark',dark);
+}
+addEventListener('scroll',()=>{if(!barTick){barTick=true;requestAnimationFrame(barUpdate)}},{passive:true});
+addEventListener('resize',barUpdate);addEventListener('load',barUpdate);barUpdate();
 
 // no dragging images out of the page
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.closest?.('svg'))e.preventDefault()});
