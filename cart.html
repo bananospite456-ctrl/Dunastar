@@ -157,6 +157,7 @@ footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(1
           <select name="country" required autocomplete="country"><option value="SK" data-i18n="c_sk">Slovensko</option><option value="HU" data-i18n="c_hu">Maďarsko</option></select></label>
         <label class="f s6"><span><span data-i18n="f_note">Poznámka</span><i data-i18n="opt">nepovinné</i></span><textarea name="note" rows="3"></textarea></label>
       </div>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px">
       <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="consent">Súhlasím so spracovaním osobných údajov na účely vybavenia objednávky.</span></label>
       <button class="btn" type="submit"><span data-i18n="btn">OBJEDNAŤ</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button>
     </form>
@@ -214,6 +215,9 @@ const MAIL_NAMES={blueberry:'Áfonya',passion:'Maracuja',peach:'Őszibarack'};
 const KEYS=['blueberry','passion','peach'];
 const IMG={blueberry:'img/blueberry.png',passion:'img/passion.png',peach:'img/peach.png'};
 const UNIT=1.5;
+// Web3Forms (free, ~250 orders/month). Paste the Access Key from the e-mail Web3Forms sends you; while it is empty, Formspree is used instead.
+const W3F_KEY='';
+const W3F_URL='https://api.web3forms.com/submit';
 const FORM_ENDPOINT='https://formspree.io/f/mdezaqge';
 const CART_KEY='dunastar-cart';
 
@@ -300,8 +304,14 @@ document.getElementById('form').addEventListener('submit',async e=>{
   };
   btn.disabled=true;setNote('');
   try{
-    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
-    if(!r.ok)throw new Error(r.status);
+    if(W3F_KEY){
+      Object.assign(body,{access_key:W3F_KEY,from_name:'Dunastar weboldal',subject:`Új Dunastar rendelés – ${body.nev} – ${body.osszeg}`});
+      if(fd.get('botcheck'))body.botcheck='true'; // hidden trap field: only bots tick it
+    }
+    const r=await fetch(W3F_KEY?W3F_URL:FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    let ok=r.ok;
+    if(W3F_KEY){const d=await r.json().catch(()=>({}));ok=ok&&d.success!==false}
+    if(!ok)throw new Error(r.status);
     saveCart({blueberry:0,passion:0,peach:0});form.reset();setCountry();
     thanksShown=true;render();window.scrollTo(0,0);
   }catch(err){
