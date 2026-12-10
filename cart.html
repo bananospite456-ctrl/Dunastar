@@ -86,6 +86,7 @@ h1 em{font-style:normal;color:var(--white)}
 .f input:focus,.f select:focus,.f textarea:focus{box-shadow:0 0 0 4px var(--white)}
 .f select{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:pointer;
   background:var(--white) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'><path d='M1 1.5l6 6 6-6' fill='none' stroke='%230b0b0c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 18px center/14px 9px}
+.pickup{background:var(--white);border:2px solid var(--black);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.45}
 .s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
 @media (max-width:560px){.s3{grid-column:span 6}.s2{grid-column:span 3}.s4{grid-column:span 3}}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;font-weight:600;cursor:pointer}
@@ -145,17 +146,13 @@ footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(1
     <div class="items" id="items"></div>
     <div class="sum"><span data-i18n="total">Spolu</span><b id="total">0,00 €</b></div>
     <form class="order" id="form">
-      <h2 data-i18n="sec">Doručovacie údaje</h2>
+      <h2 data-i18n="sec">Údaje k objednávke</h2>
+      <p class="pickup" data-i18n="pickup"><b>Osobný odber.</b> Zatiaľ vybavujeme objednávky len takto, platba prebieha pri odbere.</p>
       <div class="fgrid">
         <label class="f s6"><span data-i18n="f_name">Meno a priezvisko</span><input name="name" type="text" required autocomplete="name"></label>
         <label class="f s3"><span data-i18n="f_email">E-mail</span><input name="email" type="email" required autocomplete="email" inputmode="email"></label>
         <label class="f s3"><span data-i18n="f_phone">Telefón</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
-        <label class="f s6"><span data-i18n="f_street">Ulica a číslo domu</span><input name="street" type="text" required autocomplete="street-address"></label>
-        <label class="f s2"><span data-i18n="f_zip">PSČ</span><input name="zip" type="text" required autocomplete="postal-code" inputmode="numeric"></label>
-        <label class="f s4"><span data-i18n="f_city">Mesto</span><input name="city" type="text" required autocomplete="address-level2"></label>
-        <label class="f s6"><span data-i18n="f_country">Krajina</span>
-          <select name="country" required autocomplete="country"><option value="SK" data-i18n="c_sk">Slovensko</option><option value="HU" data-i18n="c_hu">Maďarsko</option></select></label>
-        <label class="f s6"><span><span data-i18n="f_note">Poznámka</span><i data-i18n="opt">nepovinné</i></span><textarea name="note" rows="3"></textarea></label>
+        <label class="f s6"><span><span data-i18n="f_note">Poznámka</span><i data-i18n="opt">nepovinné</i></span><textarea name="note" rows="3" data-i18n-ph="note_ph"></textarea></label>
       </div>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px">
       <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="consent">Súhlasím so spracovaním osobných údajov na účely vybavenia objednávky.</span></label>
@@ -188,8 +185,8 @@ const I18N={
     back:'← Pokračovať v nákupe',h1:'Tvoj <em>košík.</em>',total:'Spolu',
     n_blueberry:'Čučoriedka',n_passion:'Maracuja',n_peach:'Broskyňa',
     unit:'1,50 € / sáčok',qty:'Počet',rm:'Odstrániť',
-    sec:'Doručovacie údaje',f_name:'Meno a priezvisko',f_email:'E-mail',f_phone:'Telefón',f_street:'Ulica a číslo domu',
-    f_zip:'PSČ',f_city:'Mesto',f_country:'Krajina',c_sk:'Slovensko',c_hu:'Maďarsko',f_note:'Poznámka',opt:'nepovinné',
+    sec:'Údaje k objednávke',f_name:'Meno a priezvisko',f_email:'E-mail',f_phone:'Telefón',f_note:'Poznámka',opt:'nepovinné',
+    pickup:'<b>Osobný odber.</b> Zatiaľ vybavujeme objednávky len takto, platba prebieha pri odbere.',note_ph:'napr. v ktoré dni môžeš prísť',
     consent:'Súhlasím so spracovaním osobných údajov na účely vybavenia objednávky.',btn:'OBJEDNAŤ',
     empty:'Tvoj košík je zatiaľ prázdny.',shop:'VYBRAŤ PRÍCHUŤ',
     thanks_h:'Vďaka!',thanks_p:'Objednávku sme prijali a čoskoro sa ti ozveme na zadaný e-mail.',home:'SPÄŤ NA ÚVOD',
@@ -201,8 +198,8 @@ const I18N={
     back:'← Vissza a vásárláshoz',h1:'A te <em>kosarad.</em>',total:'Összesen',
     n_blueberry:'Áfonya',n_passion:'Maracuja',n_peach:'Őszibarack',
     unit:'1,50 € / tasak',qty:'Darab',rm:'Eltávolítás',
-    sec:'Szállítási adatok',f_name:'Teljes név',f_email:'E-mail',f_phone:'Telefonszám',f_street:'Utca, házszám',
-    f_zip:'Irányítószám',f_city:'Város',f_country:'Ország',c_sk:'Szlovákia',c_hu:'Magyarország',f_note:'Megjegyzés',opt:'nem kötelező',
+    sec:'Rendelési adatok',f_name:'Teljes név',f_email:'E-mail',f_phone:'Telefonszám',f_note:'Megjegyzés',opt:'nem kötelező',
+    pickup:'<b>Személyes átvétel.</b> Egyelőre csak így tudunk rendelést teljesíteni, a fizetés az átvételkor történik.',note_ph:'pl. mely napokon tudod átvenni',
     consent:'Hozzájárulok, hogy a rendelés teljesítéséhez szükséges személyes adataimat kezeljétek.',btn:'RENDELÉS',
     empty:'A kosarad még üres.',shop:'ÍZ KIVÁLASZTÁSA',
     thanks_h:'Köszi!',thanks_p:'Megkaptuk a rendelésedet, és hamarosan jelentkezünk a megadott e-mail-címen.',home:'VISSZA A FŐOLDALRA',
@@ -292,11 +289,9 @@ document.getElementById('form').addEventListener('submit',async e=>{
   const form=e.target,btn=form.querySelector('button');
   const fd=new FormData(form),v=k=>String(fd.get(k)||'').trim();
   const c=readCart(),n=count(c);if(!n)return;
-  const COUNTRY={SK:'Szlovákia',HU:'Magyarország'};
   const body={
     nev:v('name'),email:v('email'),telefon:v('phone'),
-    cim:`${v('zip')} ${v('city')}, ${v('street')}, ${COUNTRY[v('country')]||v('country')}`,
-    orszag:COUNTRY[v('country')]||v('country'),iranyitoszam:v('zip'),varos:v('city'),utca:v('street'),
+    atvetel:'Személyes átvétel, fizetés átvételkor',
     megjegyzes:v('note'),
     rendeles:KEYS.filter(k=>c[k]>0).map(k=>`${MAIL_NAMES[k]} × ${c[k]}`).join(', '),
     afonya:c.blueberry,maracuja:c.passion,oszibarack:c.peach,
@@ -312,21 +307,12 @@ document.getElementById('form').addEventListener('submit',async e=>{
     let ok=r.ok;
     if(W3F_KEY){const d=await r.json().catch(()=>({}));ok=ok&&d.success!==false}
     if(!ok)throw new Error(r.status);
-    saveCart({blueberry:0,passion:0,peach:0});form.reset();setCountry();
+    saveCart({blueberry:0,passion:0,peach:0});form.reset();
     thanksShown=true;render();window.scrollTo(0,0);
   }catch(err){
     setNote('note_err','err');
   }finally{btn.disabled=false}
 });
-
-// country defaults to the language of the page (the customer can still change it)
-function setCountry(){document.querySelector('select[name=country]').value=lang==='hu'?'HU':'SK'}
-setCountry();
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
-  const s=document.querySelector('select[name=country]');
-  if(!s.dataset.touched)setCountry();
-}));
-document.querySelector('select[name=country]').addEventListener('change',e=>{e.target.dataset.touched='1'});
 
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.closest?.('svg'))e.preventDefault()});
 applyLang(lang);
