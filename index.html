@@ -796,6 +796,7 @@ document.querySelectorAll('.nutri-chips button').forEach(b=>b.addEventListener('
 
 // options
 document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
+  if(!b.classList.contains('on')){setQty(1);const n=document.getElementById('note');n.removeAttribute('data-i18n');n.textContent='';n.className='note'} // new flavor: start again from 1
   document.querySelectorAll('#opts .opt').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});
   b.classList.add('on');b.setAttribute('aria-checked','true');
 });
