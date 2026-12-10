@@ -57,17 +57,22 @@ nav .logo .w svg{color:var(--black)}
 .pill{font-family:var(--wide);font-size:14px;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:var(--black);color:var(--cyan);transition:transform .2s}
 .pill:hover{transform:translateY(-2px) rotate(-2deg)}
 .pill.alt{background:var(--white);color:var(--black)}
-.cart{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--cyan);transition:transform .2s}
+.cart{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--cyan);transition:transform .2s}
+.cart .cnt{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--pop);color:var(--black);font:800 12px/22px var(--body);text-align:center;border:2px solid var(--cyan)}
+.cart .cnt[hidden]{display:none}
 .cart:hover{transform:translateY(-2px) rotate(-6deg)}
 .cart svg{width:22px;height:22px}
 .qty{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:-6px 0 24px}
 .qty-l{font-family:var(--wide);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .stepper{display:inline-flex;align-items:center;border:3px solid var(--black);border-radius:999px;overflow:hidden;background:var(--white)}
-.stepper button{width:46px;height:44px;border:0;background:transparent;color:var(--black);cursor:pointer;transition:background .2s}
-.stepper button:hover{background:var(--cyan)}
-.stepper .minus{background-image:linear-gradient(currentColor,currentColor);background-size:14px 3px;background-position:center;background-repeat:no-repeat}
-.stepper .plus{background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:14px 3px,3px 14px;background-position:center,center;background-repeat:no-repeat}
+/* plus / minus icons: 16x16 glyph, 2px bars, all offsets are whole pixels (46x44 button) so both arms are identical */
+.stepper button{width:46px;height:44px;border:0;background-color:transparent;color:var(--black);cursor:pointer;transition:background-color .2s;background-repeat:no-repeat}
+.stepper .minus{background-image:linear-gradient(currentColor,currentColor);background-position:15px 21px;background-size:16px 2px}
+.stepper .plus{background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-position:15px 21px,22px 14px;background-size:16px 2px,2px 16px}
 .stepper .minus:hover,.stepper .plus:hover{background-color:var(--cyan)}
+.addrow{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+.viewcart{font-family:var(--wide);font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--black);padding-bottom:2px}
+.viewcart:hover{color:var(--cyan-d);border-color:var(--cyan-d)}
 .stepper output{min-width:44px;text-align:center;font-family:var(--display);font-size:24px;line-height:1}
 .qty-t{font-family:var(--display);font-size:30px;line-height:1;color:var(--cyan-d)}
 .opts.fopts{grid-template-columns:repeat(3,1fr)}
@@ -226,8 +231,9 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .nutri{background:var(--black);padding:clamp(70px,10vw,140px) 0}
 .nutri-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .nutri-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.nutri-chips button{font-family:var(--wide);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:var(--cyan);color:var(--black);border:2px solid var(--cyan);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .2s}
-.nutri-chips button::after{content:"";flex:none;width:11px;height:11px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:rotate .2s}
+.nutri-chips button{font-family:var(--wide);font-size:13px;line-height:1;letter-spacing:.05em;text-transform:uppercase;height:40px;padding:0 16px;border-radius:999px;background:var(--cyan);color:var(--black);border:2px solid var(--cyan);cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .2s,color .2s,transform .2s}
+/* 12x12 glyph, 2px bars at 5px offsets -> whole pixels, identical arms */
+.nutri-chips button::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) 0 5px/12px 2px no-repeat,linear-gradient(currentColor,currentColor) 5px 0/2px 12px no-repeat;transition:rotate .2s}
 .nutri-chips button:hover{transform:translateY(-2px)}
 .nutri-chips button[aria-expanded="true"]{background:transparent;color:var(--cyan)}
 .nutri-chips button[aria-expanded="true"]::after{rotate:45deg}
@@ -286,8 +292,9 @@ summary::-webkit-details-marker{display:none}
 summary i{flex:none;position:relative;width:32px;height:32px;border-radius:50%;background:var(--cyan);font-size:0;line-height:0;font-style:normal;transition:.3s}
 /* the plus is drawn with two bars so it is always dead-centre in the circle */
 summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--black);border-radius:2px}
-summary i::before{width:14px;height:3px}
-summary i::after{width:3px;height:14px}
+/* 32px circle, 14x4 bars: (32-4)/2=14 and (32-14)/2=9 are whole pixels -> four equal 5px arms */
+summary i::before{width:14px;height:4px}
+summary i::after{width:4px;height:14px}
 details[open] summary i{rotate:45deg;background:var(--white)}
 details p{padding:0 0 24px;color:#b9c2c5;line-height:1.6;max-width:680px}
 
@@ -360,7 +367,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <a class="burst" href="#co" data-i18n="nav_menu">MENU</a>
       <a class="pill alt" href="#o-nas" data-i18n="nav_about">O NÁS</a>
       <a class="pill" href="#kupit" data-i18n="nav_buy">KÚPIŤ</a>
-      <a class="cart" href="#kupit" data-i18n-aria="cart_aria" aria-label="Objednať"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/><circle cx="9.8" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></a>
+      <a class="cart" href="cart.html" data-i18n-aria="cart_aria" aria-label="Košík"><span class="cnt" id="cnt" hidden>0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/><circle cx="9.8" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></a>
     </div>
   </nav>
 
@@ -562,10 +569,10 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
         <span class="qty-t" id="qt">1,50 €</span>
       </div>
 
-      <form class="signup rv" id="form">
-        <input type="email" required placeholder="tvoj@email.sk" data-i18n-ph="email_ph" data-i18n-aria="email_aria" aria-label="E-mail">
-        <button class="btn" type="submit"><span data-i18n="btn">OBJEDNAŤ</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button>
-      </form>
+      <div class="addrow rv">
+        <button class="btn" id="add" type="button"><span data-i18n="add">DO KOŠÍKA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button>
+        <a class="viewcart" href="cart.html" data-i18n="viewcart">Zobraziť košík →</a>
+      </div>
       <p class="note" id="note" aria-live="polite"></p>
     </div>
   </div>
@@ -593,7 +600,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <h2 class="rv" data-i18n="f_h2">Máš <em>otázky?</em></h2>
     <div class="faq-list">
       <details class="rv"><summary><span data-i18n="q1">Čo presne obsahuje elektrolytový prášok?</span><i>+</i></summary><p data-i18n="a1">Presné zloženie a dávkovanie doplníme podľa finálnej etikety produktu.</p></details>
-      <details class="rv"><summary><span data-i18n="q2">Ako si ho môžem objednať?</span><i>+</i></summary><p data-i18n="a2">Zadaj e-mail v objednávke vyššie a ozveme sa ti s ďalšími podrobnosťami.</p></details>
+      <details class="rv"><summary><span data-i18n="q2">Ako si ho môžem objednať?</span><i>+</i></summary><p data-i18n="a2">Vyber príchuť a počet, daj to do košíka a v košíku zadaj svoj e-mail. Ozveme sa ti s ďalšími podrobnosťami.</p></details>
       <details class="rv"><summary><span data-i18n="q3">Ako sa elektrolytový prášok užíva?</span><i>+</i></summary><p data-i18n="a3">Návod na užívanie a odporúčané dávkovanie doplníme podľa etikety. Pri zdravotných problémoch sa vždy poraď s lekárom.</p></details>
       <details class="rv"><summary><span data-i18n="q4">Je to pre športovcov?</span><i>+</i></summary><p data-i18n="a4">Elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa. Detaily doplníme.</p></details>
     </div>
@@ -649,17 +656,15 @@ sk:{
   big:'NABI SA',
   tag:'DUNASTAR · PRÁŠOK',
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
-  cart_aria:'Objednať',qty:'Množstvo',
-  email_ph:'tvoj@email.sk',email_aria:'E-mail',btn:'OBJEDNAŤ',
-  note_demo:'⚡ Vďaka, objednávku sme prijali! (Ukážka – nič sa neodoslalo.)',
-  note_ok:'⚡ Vďaka, objednávku sme prijali! Čoskoro sa ti ozveme.',
+  cart_aria:'Košík',qty:'Množstvo',
+  add:'DO KOŠÍKA',viewcart:'Zobraziť košík →',added:'⚡ Pridané do košíka.',
   note_err:'Niečo sa pokazilo, skús to prosím znova.',
   a_eye:'O nás',a_h2:'Sme <em>študenti.</em>',
   a_lead:'Dunastar je študentská firma MTAG – Základnej školy a gymnázia s vyučovacím jazykom maďarským.',
   a_lead2:'Robíme jednoduchý prášok s elektrolytmi, ktorý rozmiešaš vo vode a môžeš ho piť kdekoľvek.',
   f_eye:'Časté otázky',f_h2:'Máš <em>otázky?</em>',
   q1:'Čo presne obsahuje elektrolytový prášok?',a1:'Jeden sáčok (10 g) obsahuje magnézium, vitamín C, draslík, zinok a ďalšie B-vitamíny. Všetky výživové údaje nájdeš v tabuľke vyššie.',
-  q2:'Ako si ho môžem objednať?',a2:'Zadaj e-mail v objednávke vyššie a ozveme sa ti s ďalšími podrobnosťami.',
+  q2:'Ako si ho môžem objednať?',a2:'Vyber príchuť a počet, daj to do košíka a v košíku zadaj svoj e-mail. Ozveme sa ti s ďalšími podrobnosťami.',
   q3:'Ako sa elektrolytový prášok užíva?',a3:'Obsah jedného sáčku (10 g) rozpusti v 500 ml vody a dôkladne premiešaj, aby sa všetko úplne rozpustilo. Nápoj je hneď pripravený na pitie. Pri zdravotných problémoch sa vždy poraď s lekárom.',
   q4:'Je to pre športovcov?',a4:'Nie len pre nich – elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa.',
   f1:'© 2026 Dunastar – študentská firma',f2:'Hore ↑',f3:'Doplnok stravy nenahrádza pestrú stravu.'
@@ -698,17 +703,15 @@ hu:{
   big:'TÖLTSD FEL',
   tag:'DUNASTAR · ITALPOR',
   b_eye:'Rendelés',b_h2:'Adj magadnak<br>egy <em>saját</em><br>löketet.',
-  cart_aria:'Rendelés',qty:'Darab',
-  email_ph:'te@email.hu',email_aria:'E-mail',btn:'RENDELÉS',
-  note_demo:'⚡ Köszi, megkaptuk a rendelésedet! (Bemutató – még nem küldtünk el semmit.)',
-  note_ok:'⚡ Köszi, megkaptuk a rendelésedet! Hamarosan jelentkezünk.',
+  cart_aria:'Kosár',qty:'Darab',
+  add:'KOSÁRBA',viewcart:'Kosár megnyitása →',added:'⚡ A kosárba tetted.',
   note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
   a_eye:'Rólunk',a_h2:'Diákok <em>vagyunk.</em>',
   a_lead:'A Dunastar az MTAG – a Magyar Tanítási Nyelvű Alapiskola és Gimnázium – diákvállalkozása.',
   a_lead2:'Egyszerű elektrolitport készítünk, amit vízbe keverve bárhol megihatsz.',
   f_eye:'Gyakori kérdések',f_h2:'Van még <em>kérdésed?</em>',
   q1:'Mit tartalmaz pontosan az elektrolitpor?',a1:'Egy tasak (10 g) magnéziumot, C-vitamint, káliumot, cinket és további B-vitaminokat tartalmaz. A teljes tápértéktáblázatot fent találod.',
-  q2:'Hogyan tudok rendelni?',a2:'Add meg az e-mail-címedet a fenti rendelési résznél, és a további részletekkel keresünk.',
+  q2:'Hogyan tudok rendelni?',a2:'Válaszd ki az ízt és a darabszámot, tedd a kosárba, és a kosárban add meg az e-mail-címedet. A további részletekkel keresünk.',
   q3:'Hogyan kell használni az elektrolitport?',a3:'Egy tasak tartalmát oldd fel 500 ml vízben, és alaposan keverd el, hogy teljesen feloldódjon. Azonnal fogyasztható. Egészségügyi panasz esetén mindig egyeztess orvossal.',
   q4:'Sportolóknak való az elektrolitpor?',a4:'Nem csak nekik: edzésnél, nagy melegben és sűrű napokon is jól jön.',
   f1:'© 2026 Dunastar – diákvállalkozás',f2:'Fel ↑',f3:'Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, változatos étrendet.'
@@ -808,30 +811,30 @@ function setQty(n){
 document.getElementById('qm').onclick=()=>setQty(qty-1);
 document.getElementById('qp').onclick=()=>setQty(qty+1);
 
-// e-mail signup
-// Paste your form endpoint here (e.g. Formspree: 'https://formspree.io/f/xxxxxxx').
-// While empty, the form stays in demo mode and nothing is sent.
-const FORM_ENDPOINT='https://formspree.io/f/mdezaqge';
+// cart (kept in localStorage, shown on cart.html)
+const CART_KEY='dunastar-cart';
+const readCart=()=>{
+  try{const c=JSON.parse(localStorage.getItem(CART_KEY)||'{}');
+    return {blueberry:+c.blueberry||0,passion:+c.passion||0,peach:+c.peach||0}}
+  catch(e){return {blueberry:0,passion:0,peach:0}}
+};
+function updateBadge(){
+  const c=readCart(),n=c.blueberry+c.passion+c.peach,el=document.getElementById('cnt');
+  el.textContent=n;el.hidden=n===0;
+}
 function setNote(key,cls){
   const n=document.getElementById('note');
   n.className='note'+(cls?' '+cls:'');
   n.dataset.i18n=key;n.innerHTML=t(key);
 }
-document.getElementById('form').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.target,btn=form.querySelector('button');
-  const email=form.querySelector('input').value.trim();
-  const pkg=document.querySelector('#opts .opt.on')?.dataset.pkg||'';
-  if(!FORM_ENDPOINT){setNote('note_demo','ok');form.reset();return}
-  btn.disabled=true;
-  try{
-    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email,iz:pkg,darab:qty,osszeg:money(qty*UNIT),jazyk:lang})});
-    if(!r.ok)throw new Error(r.status);
-    setNote('note_ok','ok');form.reset();setQty(1);
-  }catch(err){
-    setNote('note_err','err');
-  }finally{btn.disabled=false}
+document.getElementById('add').addEventListener('click',()=>{
+  const k=document.querySelector('#opts .opt.on')?.dataset.pkg;if(!k)return;
+  const c=readCart();c[k]=Math.min(99,c[k]+qty);
+  try{localStorage.setItem(CART_KEY,JSON.stringify(c))}catch(e){setNote('note_err','err');return}
+  updateBadge();setQty(1);setNote('added','ok');
 });
+updateBadge();
+addEventListener('pageshow',updateBadge);
 
 applyLang(lang);
 </script>
