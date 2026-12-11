@@ -336,6 +336,13 @@ footer{background:var(--black);padding:80px 0 30px;overflow:hidden;position:rela
 footer .giant{font-family:var(--display);text-transform:uppercase;font-size:20vw;line-height:1.05;text-align:center;color:var(--cyan);display:flex;justify-content:center;align-items:center;gap:.01em;margin-bottom:30px;white-space:nowrap}
 footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s infinite}
 /* social links live inside the footer bar; add more <a> items to .social later */
+.foot .disc{flex:1 1 100%;font-size:13px} /* the disclaimer always gets its own row, so SK and HU lay out the same */
+/* wide screens: three fixed columns (left text | centered links | "up" on the right), same in every language */
+@media (min-width:901px){
+  .wrap.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  .wrap.foot>:nth-child(3){justify-self:end}
+  .wrap.foot .disc{grid-column:1/-1}
+}
 .foot .priv{margin-left:18px;text-decoration:underline;text-underline-offset:3px}
 .foot .social{display:inline-flex;flex-wrap:wrap;gap:10px}
 .foot .social a{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px 0 12px;border:2px solid var(--cyan);border-radius:999px;color:var(--cyan);font-family:var(--wide);font-size:13px;letter-spacing:.05em;transition:background .2s,color .2s,transform .2s}
@@ -676,7 +683,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       </a>
     </span>
     <span><a href="#top" data-i18n="f2">Hore ↑</a></span>
-    <span data-i18n="f3">Doplnok stravy nenahrádza pestrú stravu.</span>
+    <span class="disc" data-i18n="f3">Doplnok stravy nenahrádza pestrú stravu.</span>
   </div>
 </footer>
 
