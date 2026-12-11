@@ -327,6 +327,7 @@ footer{background:var(--black);padding:80px 0 30px;overflow:hidden;position:rela
 footer .giant{font-family:var(--display);text-transform:uppercase;font-size:20vw;line-height:1.05;text-align:center;color:var(--cyan);display:flex;justify-content:center;align-items:center;gap:.01em;margin-bottom:30px;white-space:nowrap}
 footer .giant svg{width:.42em;height:.82em;color:var(--white);animation:zap 3.2s infinite}
 /* social links live inside the footer bar; add more <a> items to .social later */
+.foot .priv{margin-left:18px;text-decoration:underline;text-underline-offset:3px}
 .foot .social{display:inline-flex;flex-wrap:wrap;gap:10px}
 .foot .social a{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px 0 12px;border:2px solid var(--cyan);border-radius:999px;color:var(--cyan);font-family:var(--wide);font-size:13px;letter-spacing:.05em;transition:background .2s,color .2s,transform .2s}
 .foot .social a:hover{background:var(--cyan);color:var(--black);transform:translateY(-2px)}
@@ -656,7 +657,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <footer>
   <div class="giant" aria-hidden="true">DUNA<svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>TAR</div>
   <div class="wrap foot">
-    <span data-i18n="f1">© 2026 Dunastar – študentská firma</span>
+    <span><span data-i18n="f1">© 2026 Dunastar – študentská firma</span><a class="priv" href="adatvedelem.html" data-i18n="priv">Ochrana údajov</a></span>
     <span class="social">
       <a href="https://www.instagram.com/dunastar26/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dunastar26">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
@@ -718,7 +719,7 @@ sk:{
   q2:'Ako si ho môžem objednať?',a2:'Vyber príchuť a počet, daj to do košíka a v košíku zadaj meno a kontakt. Odber je osobný, s podrobnosťami sa ti ozveme.',
   q3:'Ako sa elektrolytový prášok užíva?',a3:'Obsah jedného sáčku (10 g) rozpusti v 500 ml vody a dôkladne premiešaj, aby sa všetko úplne rozpustilo. Nápoj je hneď pripravený na pitie. Pri zdravotných problémoch sa vždy poraď s lekárom.',
   q4:'Je to pre športovcov?',a4:'Nie len pre nich – elektrolyty oceníš pri tréningu, v horúčave aj počas náročného dňa.',
-  f1:'© 2026 Dunastar – študentská firma',f2:'Hore ↑',f3:'Doplnok stravy nenahrádza pestrú stravu.'
+  f1:'© 2026 Dunastar – študentská firma',priv:'Ochrana údajov',f2:'Hore ↑',f3:'Doplnok stravy nenahrádza pestrú stravu.'
 },
 hu:{
   title:'Dunastar Elektrolitok – Töltsd fel magad',
@@ -765,7 +766,7 @@ hu:{
   q2:'Hogyan tudok rendelni?',a2:'Válaszd ki az ízt és a darabszámot, tedd a kosárba, majd a kosárban add meg a nevedet és az elérhetőségedet. Az átvétel személyesen történik, a részletekkel keresünk.',
   q3:'Hogyan kell használni az elektrolitport?',a3:'Egy tasak tartalmát oldd fel 500 ml vízben, és alaposan keverd el, hogy teljesen feloldódjon. Azonnal fogyasztható. Egészségügyi panasz esetén mindig egyeztess orvossal.',
   q4:'Sportolóknak való az elektrolitpor?',a4:'Nem csak nekik: edzésnél, nagy melegben és sűrű napokon is jól jön.',
-  f1:'© 2026 Dunastar – diákvállalkozás',f2:'Fel ↑',f3:'Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, változatos étrendet.'
+  f1:'© 2026 Dunastar – diákvállalkozás',priv:'Adatkezelés',f2:'Fel ↑',f3:'Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, változatos étrendet.'
 }};
 
 let lang=(()=>{

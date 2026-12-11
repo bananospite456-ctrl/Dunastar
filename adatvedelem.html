@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ochrana osobných údajov – Dunastar</title>
+<meta name="theme-color" content="#47c5d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2347c5d6'/%3E%3Cpath d='M58 8 L22 55 H45 L36 92 L78 42 H55 Z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyan:#47c5d6;--cyan-d:#26a3b5;--cyan-l:#c9f1f6;
+  --black:#0b0b0c;--white:#fff;--pop:#ffe84d;
+  --display:'Anton','Impact','Arial Narrow',sans-serif;
+  --wide:'Archivo Black','Arial Black',sans-serif;
+  --body:'Archivo','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--cyan);color:var(--black);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+svg.b{fill:currentColor}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px clamp(18px,4vw,56px)}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none}
+.logo .w{font-family:var(--wide);font-size:clamp(26px,4.4vw,52px);letter-spacing:.02em;display:inline-flex;align-items:center}
+.logo .w svg{width:.62em;height:1.25em;margin:0 -.04em;transform:translateY(-.04em)}
+.logo small{font-family:var(--wide);font-size:clamp(10px,1.4vw,17px);letter-spacing:.14em;margin-top:6px;align-self:center}
+.lang{display:inline-flex;background:var(--black);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;cursor:pointer;font-family:var(--wide);font-size:13px;letter-spacing:.06em;padding:8px 13px;border-radius:999px;background:transparent;color:var(--cyan);transition:.2s}
+.lang button[aria-pressed="true"]{background:var(--cyan);color:var(--black)}
+.lang button:hover{color:var(--white)}
+.lang button[aria-pressed="true"]:hover{color:var(--black)}
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:clamp(10px,3vw,30px) clamp(18px,4vw,40px) 80px}
+.back{display:inline-block;font-family:var(--wide);font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--black);padding-bottom:2px;margin-bottom:26px;text-decoration:none}
+.back:hover{color:var(--white);border-color:var(--white)}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6.5vw,76px);line-height:1.2;margin-bottom:26px}
+.doc{background:var(--white);border:2px solid var(--black);border-radius:22px;padding:clamp(22px,4vw,44px)}
+.doc h2{font-family:var(--wide);font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:30px 0 10px}
+.doc h2:first-child{margin-top:0}
+.doc p,.doc li{font-size:16px;line-height:1.65}
+.doc p+p{margin-top:10px}
+.doc ul{margin:8px 0 0 22px}
+.doc li+li{margin-top:5px}
+.todo{background:var(--pop);padding:1px 6px;border-radius:5px;font-weight:800}
+[data-l]{display:none}
+html[lang="sk"] [data-l="sk"],html[lang="hu"] [data-l="hu"]{display:block}
+html[lang="sk"] .back [data-l="sk"],html[lang="hu"] .back [data-l="hu"]{display:inline}
+footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer a:hover{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo" aria-label="Dunastar">
+    <span class="w">DUNA<svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>TAR</span>
+  </a>
+  <div class="lang" role="group" aria-label="Jazyk / Nyelv">
+    <button type="button" data-lang="sk" aria-pressed="true">SK</button>
+    <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+  </div>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bolt" viewBox="0 0 100 140"><path d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z"/></symbol>
+</svg>
+
+<main>
+  <a class="back" href="index.html"><span data-l="sk">← Späť na úvod</span><span data-l="hu">← Vissza a főoldalra</span></a>
+
+  <!-- ===================== SLOVENSKY ===================== -->
+  <div data-l="sk">
+    <h1>Ochrana osobných údajov</h1>
+    <div class="doc">
+      <h2>1. Kto spracúva tvoje údaje</h2>
+      <p>Správcom osobných údajov je študentská firma Dunastar, ktorá pôsobí pri škole MTAG – Magyar Tanítási Nyelvű Alapiskola és Gimnázium (Základná škola a gymnázium s vyučovacím jazykom maďarským).</p>
+      <p><span class="todo">[DOPLNIŤ: presný názov správcu, sídlo / adresa, IČO, ak existuje]</span></p>
+      <p>Kontakt vo veci ochrany údajov: <a href="mailto:dunastar@mtag.sk">dunastar@mtag.sk</a></p>
+
+      <h2>2. Aké údaje zbierame</h2>
+      <p>Pri odoslaní objednávky v košíku ti ukladáme len to, čo vyplníš a čo si objednáš:</p>
+      <ul>
+        <li>meno a priezvisko, e-mailovú adresu, telefónne číslo,</li>
+        <li>obsah objednávky (príchute, počet sáčkov, celková suma),</li>
+        <li>poznámku, ak ju napíšeš,</li>
+        <li>čas objednávky a jazyk stránky (SK/HU).</li>
+      </ul>
+
+      <h2>3. Na čo údaje používame a na akom základe</h2>
+      <p>Údaje používame iba na vybavenie objednávky: aby sme ťa mohli kontaktovať, dohodnúť osobný odber a vedieť, čo si objednal(a). Právnym základom je tvoj súhlas (čl. 6 ods. 1 písm. a) GDPR) a plnenie objednávky (čl. 6 ods. 1 písm. b) GDPR). Údaje nepoužívame na reklamu ani ich nepredávame.</p>
+      <p>Súhlas môžeš kedykoľvek odvolať; odvolanie sa nedotýka zákonnosti spracovania pred odvolaním.</p>
+
+      <h2>4. Komu sa údaje dostanú</h2>
+      <p>Objednávku nám pomáhajú doručiť a uložiť tieto služby (sprostredkovatelia):</p>
+      <ul>
+        <li><b>Web3Forms</b> – odošle obsah objednávky e-mailom do našej schránky,</li>
+        <li><b>Google</b> (Google Apps Script, Google Tabuľky, e-mail) – tabuľka, do ktorej sa objednávky zapisujú, a poštová schránka,</li>
+        <li><b>Google Fonts</b> – načítava písma stránky, preto pri otvorení stránky vidí Google IP adresu tvojho zariadenia.</li>
+      </ul>
+      <p>Títo poskytovatelia môžu údaje spracúvať aj mimo EÚ/EHP (napr. v USA); prenos sa riadi ich zmluvnými podmienkami a zárukami ochrany údajov. Údaje inak nikomu neodovzdávame.</p>
+
+      <h2>5. Ako dlho údaje uchovávame</h2>
+      <p><span class="todo">[DOPLNIŤ: napr. „po dobu vybavenia objednávky a následných X mesiacov“]</span> Potom údaje zmažeme.</p>
+
+      <h2>6. Tvoje práva</h2>
+      <p>Máš právo požiadať o prístup k svojim údajom, ich opravu, vymazanie alebo obmedzenie spracovania, namietať proti spracovaniu a odvolať súhlas. Stačí napísať na <a href="mailto:dunastar@mtag.sk">dunastar@mtag.sk</a>.</p>
+      <p>Ak máš pocit, že s údajmi nakladáme nesprávne, môžeš podať sťažnosť dozornému orgánu: na Slovensku Úrad na ochranu osobných údajov SR (<a href="https://dataprotection.gov.sk" target="_blank" rel="noopener">dataprotection.gov.sk</a>), v Maďarsku NAIH (<a href="https://naih.hu" target="_blank" rel="noopener">naih.hu</a>).</p>
+      <p><span class="todo">[ROZHODNÚŤ: môžu objednávať aj osoby mladšie ako 16 rokov? Ak áno, treba súhlas zákonného zástupcu.]</span></p>
+
+      <h2>7. Cookies a ukladanie v prehliadači</h2>
+      <p>Stránka nepoužíva sledovacie cookies ani analytiku. V pamäti tvojho prehliadača (localStorage) uchováva len obsah košíka a zvolený jazyk; tieto údaje zostávajú v tvojom zariadení a k nám sa nedostanú.</p>
+
+      <h2>8. Aktualizácia</h2>
+      <p>Posledná aktualizácia: <span class="todo">[DOPLNIŤ: dátum]</span></p>
+    </div>
+  </div>
+
+  <!-- ===================== MAGYARUL ===================== -->
+  <div data-l="hu">
+    <h1>Adatkezelési tájékoztató</h1>
+    <div class="doc">
+      <h2>1. Ki kezeli az adataidat</h2>
+      <p>Az adatkezelő a Dunastar diákvállalkozás, amely az MTAG – Magyar Tanítási Nyelvű Alapiskola és Gimnázium mellett működik.</p>
+      <p><span class="todo">[KITÖLTENDŐ: az adatkezelő pontos neve, székhelye / címe, adószáma vagy azonosítója, ha van]</span></p>
+      <p>Kapcsolat adatkezelési ügyekben: <a href="mailto:dunastar@mtag.sk">dunastar@mtag.sk</a></p>
+
+      <h2>2. Milyen adatokat gyűjtünk</h2>
+      <p>A kosárban leadott rendeléskor csak azt tároljuk, amit te kitöltesz, és amit rendelsz:</p>
+      <ul>
+        <li>teljes név, e-mail-cím, telefonszám,</li>
+        <li>a rendelés tartalma (ízek, tasakok száma, végösszeg),</li>
+        <li>a megjegyzés, ha írsz ilyet,</li>
+        <li>a rendelés ideje és az oldal nyelve (SK/HU).</li>
+      </ul>
+
+      <h2>3. Mire használjuk az adatokat, és milyen alapon</h2>
+      <p>Az adatokat kizárólag a rendelés teljesítéséhez használjuk: hogy fel tudjuk venni veled a kapcsolatot, egyeztessük a személyes átvételt, és tudjuk, mit rendeltél. A jogalap a hozzájárulásod (GDPR 6. cikk (1) a) pont), valamint a rendelés teljesítése (6. cikk (1) b) pont). Az adatokat nem használjuk reklámra, és nem adjuk el.</p>
+      <p>A hozzájárulásodat bármikor visszavonhatod; a visszavonás nem érinti a korábbi kezelés jogszerűségét.</p>
+
+      <h2>4. Kikhez kerülnek az adatok</h2>
+      <p>A rendelés eljuttatásában és tárolásában ezek a szolgáltatások segítenek (adatfeldolgozók):</p>
+      <ul>
+        <li><b>Web3Forms</b> – a rendelés tartalmát e-mailben elküldi a postafiókunkba,</li>
+        <li><b>Google</b> (Google Apps Script, Google Táblázatok, e-mail) – a táblázat, amelybe a rendeléseket írjuk, és a postafiók,</li>
+        <li><b>Google Fonts</b> – az oldal betűtípusait tölti be, ezért az oldal megnyitásakor a Google látja az eszközöd IP-címét.</li>
+      </ul>
+      <p>Ezek a szolgáltatók az EU/EGT-n kívül (például az USA-ban) is kezelhetik az adatokat; az adattovábbításra az ő szerződési feltételeik és adatvédelmi garanciáik vonatkoznak. Máshoz az adatokat nem adjuk tovább.</p>
+
+      <h2>5. Meddig őrizzük az adatokat</h2>
+      <p><span class="todo">[KITÖLTENDŐ: pl. „a rendelés teljesítéséig és azt követően X hónapig”]</span> Ezután töröljük őket.</p>
+
+      <h2>6. A jogaid</h2>
+      <p>Kérhetsz hozzáférést az adataidhoz, helyesbítést, törlést vagy a kezelés korlátozását, tiltakozhatsz a kezelés ellen, és visszavonhatod a hozzájárulásodat. Elég írnod a <a href="mailto:dunastar@mtag.sk">dunastar@mtag.sk</a> címre.</p>
+      <p>Ha úgy érzed, hogy helytelenül kezeljük az adataidat, panaszt tehetsz a felügyeleti hatóságnál: Szlovákiában az Úrad na ochranu osobných údajov SR (<a href="https://dataprotection.gov.sk" target="_blank" rel="noopener">dataprotection.gov.sk</a>), Magyarországon a NAIH (<a href="https://naih.hu" target="_blank" rel="noopener">naih.hu</a>).</p>
+      <p><span class="todo">[ELDÖNTENDŐ: rendelhetnek-e 16 év alattiak is? Ha igen, a szülő / gondviselő hozzájárulása kell.]</span></p>
+
+      <h2>7. Sütik és böngészőtárolás</h2>
+      <p>Az oldal nem használ követő sütiket vagy elemzőt. A böngésződ tárolójában (localStorage) csak a kosár tartalmát és a választott nyelvet őrzi meg; ezek az eszközödön maradnak, hozzánk nem jutnak el.</p>
+
+      <h2>8. Frissítés</h2>
+      <p>Utolsó frissítés: <span class="todo">[KITÖLTENDŐ: dátum]</span></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span data-l="sk">© 2026 Dunastar – študentská firma</span>
+  <span data-l="hu">© 2026 Dunastar – diákvállalkozás</span>
+  <a href="index.html">Dunastar</a>
+</footer>
+
+<script>
+(function(){
+  const T={sk:'Ochrana osobných údajov – Dunastar',hu:'Adatkezelési tájékoztató – Dunastar'};
+  let lang='sk';
+  try{const s=localStorage.getItem('dunastar-lang');if(s==='sk'||s==='hu')lang=s;else if(/^hu\b/i.test(navigator.language||''))lang='hu'}catch(e){}
+  function apply(l){
+    lang=l;
+    try{localStorage.setItem('dunastar-lang',l)}catch(e){}
+    document.documentElement.lang=l;
+    document.title=T[l];
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+  apply(lang);
+})();
+</script>
+</body>
+</html>
