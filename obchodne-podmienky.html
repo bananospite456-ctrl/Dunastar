@@ -50,6 +50,8 @@ html[lang="sk"] .back [data-l="sk"],html[lang="hu"] .back [data-l="hu"]{display:
 html[lang="sk"] footer [data-l="sk"],html[lang="hu"] footer [data-l="hu"]{display:inline}
 footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
 footer a:hover{color:var(--cyan)}
+@media (max-width:900px){.back{padding:10px 0 4px}footer a{display:inline-block;padding:10px 0}}
+@media (max-width:640px){.lang button{font-size:12px;padding:0 10px;min-width:38px;height:36px}}
 </style>
 </head>
 <body>
