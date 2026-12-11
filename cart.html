@@ -216,6 +216,12 @@ const UNIT=1.5;
 const W3F_KEY='40fc2bfe-8a3d-46cb-9264-2407c3cf658f';
 const W3F_URL='https://api.web3forms.com/submit';
 const FORM_ENDPOINT='https://formspree.io/f/mdezaqge';
+// Google Sheet that collects every order as a row (paste the Apps Script web-app address here; empty = no sheet)
+const SHEET_URL='';
+function sendToSheet(data){
+  if(!SHEET_URL)return;
+  try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{})}catch(e){}
+}
 const CART_KEY='dunastar-cart';
 
 let lang=(()=>{
@@ -297,6 +303,7 @@ document.getElementById('form').addEventListener('submit',async e=>{
     afonya:c.blueberry,maracuja:c.passion,oszibarack:c.peach,
     darab:n,osszeg:money(n*UNIT),jazyk:lang
   };
+  const sheetBody={...body,osszeg_eur:+(n*UNIT).toFixed(2)}; // copy for the Google Sheet (made before the access key is added to body)
   btn.disabled=true;setNote('');
   try{
     if(W3F_KEY){
@@ -307,6 +314,7 @@ document.getElementById('form').addEventListener('submit',async e=>{
     let ok=r.ok;
     if(W3F_KEY){const d=await r.json().catch(()=>({}));ok=ok&&d.success!==false}
     if(!ok)throw new Error(r.status);
+    if(!fd.get('botcheck'))sendToSheet(sheetBody); // the e-mail already went out; a sheet hiccup must never block the order
     saveCart({blueberry:0,passion:0,peach:0});form.reset();
     thanksShown=true;render();window.scrollTo(0,0);
   }catch(err){
