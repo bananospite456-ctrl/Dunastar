@@ -2,7 +2,7 @@
 
 window.DUNASTAR = {
   // A Google Apps Script webalkalmazás címe (rendelések + készlet). Ha új telepítést csinálsz, csak itt kell átírni.
-  SHEET_URL: 'https://script.google.com/macros/s/AKfycbx__0AaCclqax49xolb40yY3F4pBh6bfz0pj6zY6LGrvmtxdz-f6A5gE2IflFJIq8C-og/exec',
+  SHEET_URL: 'https://script.google.com/macros/s/AKfycbynYUbUkQWcmINftZkUaXR387iKfTeyoEEcpfbyy-P_BZyqb5qQddZ6l2FVgLSR6ytD/exec',
   // Ennyi vagy ennél kevesebb tasaknál írja ki az oldal, hogy mennyi maradt
   LOW_STOCK: 5
 };
