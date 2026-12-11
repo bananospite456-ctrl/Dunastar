@@ -180,6 +180,7 @@ footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(1
   <span data-i18n="f3">Doplnok stravy nenahrádza pestrú stravu.</span>
 </footer>
 
+<script src="config.js"></script>
 <script>
 const I18N={
   sk:{
@@ -193,6 +194,7 @@ const I18N={
     empty:'Tvoj košík je zatiaľ prázdny.',shop:'VYBRAŤ PRÍCHUŤ',
     thanks_h:'Ďakujeme!',thanks_p:'Objednávku sme prijali a čoskoro sa vám ozveme na zadaný e-mail.',home:'SPÄŤ NA ÚVOD',
     note_err:'Niečo sa pokazilo, skús to prosím znova.',
+    stock_max:'Toľko kusov už nemáme na sklade.',stock_adj:'Niektoré množstvá sme upravili podľa aktuálnej zásoby.',stock_short:'Medzitým sa niektoré príchute minuli. Košík sme upravili, skontrolujte ho prosím.',
     f1:'© 2026 Dunastar, š. f. – študentská firma',f3:'Doplnok stravy nenahrádza pestrú stravu.'
   },
   hu:{
@@ -206,6 +208,7 @@ const I18N={
     empty:'A kosarad még üres.',shop:'ÍZ KIVÁLASZTÁSA',
     thanks_h:'Köszönjük!',thanks_p:'Megkaptuk a rendelését, és hamarosan jelentkezünk a megadott e-mail címen.',home:'VISSZA A FŐOLDALRA',
     note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
+    stock_max:'Ennyi már nincs készleten.',stock_adj:'Néhány mennyiséget a jelenlegi készlethez igazítottunk.',stock_short:'Közben néhány íz elfogyott. A kosarat módosítottuk, kérjük, ellenőrizze.',
     f1:'© 2026 Dunastar, š. f. – diákvállalkozás',f3:'Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, változatos étrendet.'
   }
 };
@@ -218,11 +221,37 @@ const UNIT=1.5;
 const W3F_KEY='40fc2bfe-8a3d-46cb-9264-2407c3cf658f';
 const W3F_URL='https://api.web3forms.com/submit';
 const FORM_ENDPOINT='https://formspree.io/f/mdezaqge';
-// Google Sheet that collects every order as a row (paste the Apps Script web-app address here; empty = no sheet)
-const SHEET_URL='https://script.google.com/macros/s/AKfycbx__0AaCclqax49xolb40yY3F4pBh6bfz0pj6zY6LGrvmtxdz-f6A5gE2IflFJIq8C-og/exec';
+// Google Sheet that collects every order as a row and keeps the stock (web-app address: config.js; empty = no sheet)
+const SHEET_URL=(window.DUNASTAR&&DUNASTAR.SHEET_URL)||''; // the address lives in config.js
+// Order to the sheet, answer readable: {ok:true} | {ok:false,error:'stock',left:{...}} | null (sheet not reachable / answer unreadable)
+async function postSheet(data){
+  if(!SHEET_URL)return null;
+  const ctl=typeof AbortController==='function'?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),12000):0;
+  try{
+    const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined});
+    const j=await r.json();
+    return j&&typeof j==='object'?j:null;
+  }catch(e){return null}finally{if(timer)clearTimeout(timer)}
+}
+// fallback when the answer could not be read: fire and forget (the sheet ignores a repeated order id)
 function sendToSheet(data){
   if(!SHEET_URL)return;
   try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{})}catch(e){}
+}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let orderId=null; // stays the same on a retry, so the sheet never records one order twice
+
+// stock (from the sheet; null = unknown/unlimited)
+let stock=null;
+const stockLeft=k=>stock&&stock[k]!=null?stock[k]:Infinity;
+function setStock(s){
+  if(!s)return;
+  stock=s;
+  const c=readCart();let changed=false;
+  KEYS.forEach(k=>{const l=stockLeft(k);if(c[k]>l){c[k]=l;changed=true}});
+  if(changed){saveCart(c);render()}
+  return changed;
 }
 const CART_KEY='dunastar-cart';
 
@@ -270,7 +299,11 @@ document.getElementById('items').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const c=readCart(),k=b.dataset.k;
   if(b.classList.contains('rm'))c[k]=0;
-  else c[k]=Math.min(99,Math.max(1,c[k]+parseInt(b.dataset.d,10)));
+  else{
+    const want=Math.min(99,Math.max(1,c[k]+parseInt(b.dataset.d,10)));
+    if(parseInt(b.dataset.d,10)>0&&want>stockLeft(k)){setNote('stock_max','err');return} // not more than what is in stock
+    c[k]=want;setNote('');
+  }
   saveCart(c);render();
 });
 
@@ -305,18 +338,33 @@ document.getElementById('form').addEventListener('submit',async e=>{
     afonya:c.blueberry,maracuja:c.passion,oszibarack:c.peach,
     darab:n,osszeg:money(n*UNIT),jazyk:lang
   };
-  const sheetBody={...body,osszeg_eur:+(n*UNIT).toFixed(2)}; // copy for the Google Sheet (made before the access key is added to body)
+  if(!orderId)orderId=newId();
+  const sheetBody={...body,osszeg_eur:+(n*UNIT).toFixed(2),azonosito:orderId}; // copy for the Google Sheet (made before the access key is added to body)
   btn.disabled=true;setNote('');
   try{
-    if(W3F_KEY){
-      Object.assign(body,{access_key:W3F_KEY,from_name:'Dunastar weboldal',subject:`Új Dunastar rendelés – ${body.nev} – ${body.osszeg}`});
-      if(fd.get('botcheck'))body.botcheck='true'; // hidden trap field: only bots tick it
+    // 1) the sheet goes first: it checks the stock and answers (a bot's trap-field order is never sent there)
+    const bot=!!fd.get('botcheck');
+    const res=bot?null:await postSheet(sheetBody);
+    if(res&&res.ok===false&&res.error==='stock'){ // something sold out in the meantime: adjust the cart, nothing is sent
+      const s={};KEYS.forEach(k=>{const v=res.left&&res.left[k];s[k]=(v===null||v===undefined||!isFinite(Number(v)))?null:Math.max(0,Math.floor(Number(v)))});
+      orderId=null;setStock(s);render();setNote('stock_short','err');
+      return;
     }
-    const r=await fetch(W3F_KEY?W3F_URL:FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
-    let ok=r.ok;
-    if(W3F_KEY){const d=await r.json().catch(()=>({}));ok=ok&&d.success!==false}
-    if(!ok)throw new Error(r.status);
-    if(!fd.get('botcheck'))sendToSheet(sheetBody); // the e-mail already went out; a sheet hiccup must never block the order
+    const saved=!!(res&&res.ok); // the order is already safe in the sheet
+    // 2) e-mail to the shop
+    let mailOk=false;
+    try{
+      if(W3F_KEY){
+        Object.assign(body,{access_key:W3F_KEY,from_name:'Dunastar weboldal',subject:`Új Dunastar rendelés – ${body.nev} – ${body.osszeg}`});
+        if(bot)body.botcheck='true'; // hidden trap field: only bots tick it
+      }
+      const r=await fetch(W3F_KEY?W3F_URL:FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+      mailOk=r.ok;
+      if(W3F_KEY){const d=await r.json().catch(()=>({}));mailOk=mailOk&&d.success!==false}
+    }catch(e){mailOk=false}
+    if(!mailOk&&!saved)throw new Error('send');
+    if(!bot&&!saved)sendToSheet(sheetBody); // answer was unreadable: try once more quietly (the sheet ignores a repeated id)
+    orderId=null;
     saveCart({blueberry:0,passion:0,peach:0});form.reset();
     thanksShown=true;render();window.scrollTo(0,0);
   }catch(err){
@@ -327,6 +375,8 @@ document.getElementById('form').addEventListener('submit',async e=>{
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.closest?.('svg'))e.preventDefault()});
 applyLang(lang);
 addEventListener('pageshow',render);
+// the stock may have changed since the cart was filled: adjust it quietly
+loadStock().then(s=>{if(setStock(s))setNote('stock_adj','err')});
 </script>
 </body>
 </html>

@@ -300,6 +300,15 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .opt{border:3px solid var(--black);border-radius:20px;padding:20px;cursor:pointer;transition:.2s;background:var(--white);text-align:left;font-family:var(--body);color:var(--black)}
 .opt:hover{transform:translateY(-3px)}
 .opt.on{background:var(--cyan);box-shadow:5px 5px 0 var(--black)}
+.opt{position:relative}
+/* stock label in the corner of a flavor: yellow = nearly gone, black = sold out */
+.opt .stk{position:absolute;top:-12px;right:12px;font:800 12px/1 var(--body);font-style:normal;letter-spacing:.02em;padding:6px 10px;border-radius:999px;background:var(--pop);color:var(--black);border:2px solid var(--black);opacity:1;white-space:nowrap}
+.opt .stk[hidden]{display:none}
+.opt.out{background:#e4e8e9;cursor:not-allowed;box-shadow:none}
+.opt.out:hover{transform:none}
+.opt.out .stk{background:var(--black);color:var(--white)}
+.opt.out img,.opt.out strong,.opt.out .price{opacity:.45;filter:grayscale(1)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .opt strong{display:block;font-family:var(--wide);font-size:16px;text-transform:uppercase;margin-bottom:4px}
 .opt span{font-size:14px;opacity:.75}
 .opt .price{display:block;margin-top:12px;font-family:var(--display);font-size:38px;opacity:1}
@@ -620,9 +629,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <h2 class="rv" data-i18n="b_h2">Daj si<br><em>svoj</em> boost.</h2>
 
       <div class="opts fopts rv" id="opts" role="radiogroup" aria-label="Príchuť">
-        <button class="opt on" type="button" role="radio" aria-checked="true" data-pkg="blueberry"><img src="img/blueberry.png" alt=""><strong data-i18n="fl1">Čučoriedka</strong><span class="price">1,50 €</span></button>
-        <button class="opt" type="button" role="radio" aria-checked="false" data-pkg="passion"><img src="img/passion.png" alt=""><strong data-i18n="fl2">Maracuja</strong><span class="price">1,50 €</span></button>
-        <button class="opt" type="button" role="radio" aria-checked="false" data-pkg="peach"><img src="img/peach.png" alt=""><strong data-i18n="fl3">Broskyňa</strong><span class="price">1,50 €</span></button>
+        <button class="opt on" type="button" role="radio" aria-checked="true" data-pkg="blueberry"><i class="stk" hidden></i><img src="img/blueberry.png" alt=""><strong data-i18n="fl1">Čučoriedka</strong><span class="price">1,50 €</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-pkg="passion"><i class="stk" hidden></i><img src="img/passion.png" alt=""><strong data-i18n="fl2">Maracuja</strong><span class="price">1,50 €</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-pkg="peach"><i class="stk" hidden></i><img src="img/peach.png" alt=""><strong data-i18n="fl3">Broskyňa</strong><span class="price">1,50 €</span></button>
       </div>
 
       <div class="qty rv">
@@ -693,6 +702,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script>
 const bolt=(c='')=>`<svg class="b ${c}" viewBox="0 0 100 140"><use href="#bolt"/></svg>`;
 
@@ -735,6 +745,7 @@ sk:{
   cart_aria:'Košík',qty:'Množstvo',
   add:'DO KOŠÍKA',viewcart:'Zobraziť košík →',added:'⚡ Pridané do košíka.',
   note_err:'Niečo sa pokazilo, skús to prosím znova.',
+  low:'Len {n} ks',out:'Vypredané',stock_max:'Toľko kusov už nemáme na sklade.',all_out:'Momentálne je všetko vypredané.',
   a_eye:'O nás',a_h2:'Sme <em>študenti.</em>',
   f_eye:'Časté otázky',f_h2:'Máš <em>otázky?</em>',
   q1:'Čo presne obsahuje elektrolytový prášok?',a1:'Jeden sáčok (10 g) obsahuje magnézium, vitamín C, draslík, zinok a ďalšie B-vitamíny. Všetky výživové údaje nájdeš v tabuľke vyššie.',
@@ -781,6 +792,7 @@ hu:{
   cart_aria:'Kosár',qty:'Darab',
   add:'KOSÁRBA',viewcart:'Kosár megnyitása →',added:'⚡ A kosárba tetted.',
   note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
+  low:'Csak {n} db',out:'Elfogyott',stock_max:'Ennyi már nincs készleten.',all_out:'Jelenleg minden íz elfogyott.',
   a_eye:'Rólunk',a_h2:'Diákok <em>vagyunk.</em>',
   f_eye:'Gyakori kérdések',f_h2:'Van még <em>kérdésed?</em>',
   q1:'Mit tartalmaz pontosan az elektrolitpor?',a1:'Egy tasak (10 g) magnéziumot, C-vitamint, káliumot, cinket és további B-vitaminokat tartalmaz. A teljes tápértéktáblázatot fent találod.',
@@ -817,6 +829,7 @@ function applyLang(l){
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria))});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
   fillMq('mq1');fillMq('mq2');
+  renderStock();
   fitHeadline();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
@@ -869,10 +882,15 @@ document.querySelectorAll('.nutri-chips button').forEach(b=>b.addEventListener('
 }));
 
 // options
-document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
-  if(!b.classList.contains('on')){setQty(1);const n=document.getElementById('note');n.removeAttribute('data-i18n');n.textContent='';n.className='note'} // new flavor: start again from 1
+function clearNote(){const n=document.getElementById('note');n.removeAttribute('data-i18n');n.textContent='';n.className='note'}
+function pick(b){
+  if(!b.classList.contains('on')){setQty(1);clearNote()} // new flavor: start again from 1
   document.querySelectorAll('#opts .opt').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});
   b.classList.add('on');b.setAttribute('aria-checked','true');
+}
+document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('out'))return; // sold out
+  pick(b);
 });
 
 // quantity
@@ -884,7 +902,11 @@ function setQty(n){
   document.getElementById('qt').textContent=money(qty*UNIT);
 }
 document.getElementById('qm').onclick=()=>setQty(qty-1);
-document.getElementById('qp').onclick=()=>setQty(qty+1);
+document.getElementById('qp').onclick=()=>{
+  const k=document.querySelector('#opts .opt.on')?.dataset.pkg;
+  if(k&&qty+1>avail(k)){setNote('stock_max','err');return} // not more than what is in stock
+  setQty(qty+1);
+};
 
 // top bar: shadow line appears once the page is scrolled
 const topbar=document.getElementById('topbar');
@@ -927,12 +949,41 @@ function setNote(key,cls){
 }
 document.getElementById('add').addEventListener('click',()=>{
   const k=document.querySelector('#opts .opt.on')?.dataset.pkg;if(!k)return;
-  const c=readCart();c[k]=Math.min(99,c[k]+qty);
+  const a=avail(k);
+  if(a<=0){setNote('stock_max','err');return}
+  const q=Math.min(qty,a),c=readCart();c[k]=Math.min(99,c[k]+q);
   try{localStorage.setItem(CART_KEY,JSON.stringify(c))}catch(e){setNote('note_err','err');return}
-  updateBadge();setQty(1);setNote('added','ok');
+  updateBadge();setQty(1);setNote(q<qty?'stock_max':'added',q<qty?'err':'ok');
 });
 updateBadge();
 addEventListener('pageshow',updateBadge);
+
+// stock (read from the Google Sheet, see config.js): a flavor with <=LOW_STOCK left gets a small label, a sold-out one cannot be ordered.
+// If the sheet cannot be reached, nothing is limited and the page works as before.
+let stock=null;
+const LOW=(window.DUNASTAR&&DUNASTAR.LOW_STOCK)||5;
+const stockLeft=k=>stock&&stock[k]!=null?stock[k]:Infinity;
+const avail=k=>Math.max(0,stockLeft(k)-readCart()[k]); // what is still free after what is already in the cart
+function renderStock(){
+  const opts=[...document.querySelectorAll('#opts .opt')];
+  opts.forEach(b=>{
+    const n=stockLeft(b.dataset.pkg),el=b.querySelector('.stk');
+    const out=n<=0,low=!out&&n<=LOW;
+    b.classList.toggle('out',out);
+    b.setAttribute('aria-disabled',String(out));
+    el.hidden=!(out||low);
+    el.textContent=out?t('out'):low?t('low').replace('{n}',n):'';
+  });
+  const sel=document.querySelector('#opts .opt.on');
+  if(sel&&sel.classList.contains('out')){const alt=opts.find(b=>!b.classList.contains('out'));if(alt)pick(alt)}
+  const allOut=opts.every(b=>b.classList.contains('out'));
+  document.getElementById('add').disabled=allOut;
+  if(allOut)setNote('all_out','err');
+  else if(document.getElementById('note').dataset.i18n==='all_out')clearNote();
+}
+function refreshStock(){loadStock().then(s=>{if(s){stock=s;renderStock()}})}
+refreshStock();
+addEventListener('pageshow',e=>{if(e.persisted)refreshStock()});
 
 applyLang(lang);
 </script>
