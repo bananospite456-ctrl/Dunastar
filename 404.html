@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 – Dunastar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#47c5d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2347c5d6'/%3E%3Cpath d='M58 8 L22 55 H45 L36 92 L78 42 H55 Z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyan:#47c5d6;--cyan-d:#26a3b5;--cyan-l:#c9f1f6;
+  --black:#0b0b0c;--white:#fff;--pop:#ffe84d;
+  --display:'Anton','Impact','Arial Narrow',sans-serif;
+  --wide:'Archivo Black','Arial Black',sans-serif;
+  --body:'Archivo','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--cyan);color:var(--black);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+svg.b{fill:currentColor}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px clamp(18px,4vw,56px)}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none}
+.logo .w{font-family:var(--wide);font-size:clamp(26px,4.4vw,52px);letter-spacing:.02em;display:inline-flex;align-items:center}
+.logo .w svg{width:.62em;height:1.25em;margin:0 -.04em;transform:translateY(-.04em)}
+.lang{display:inline-flex;background:var(--black);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;cursor:pointer;font-family:var(--wide);font-size:13px;letter-spacing:.06em;padding:8px 13px;border-radius:999px;background:transparent;color:var(--cyan);transition:.2s}
+.lang button[aria-pressed="true"]{background:var(--cyan);color:var(--black)}
+.lang button:hover{color:var(--white)}
+.lang button[aria-pressed="true"]:hover{color:var(--black)}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:30px clamp(18px,4vw,40px) 80px}
+.big{font-family:var(--display);font-weight:400;font-size:clamp(120px,26vw,300px);line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.big svg{height:.8em;width:.5em;margin:0 .02em}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,5vw,60px);line-height:1.2;margin:6px 0 12px}
+p{font-size:17px;line-height:1.6;max-width:480px;margin:0 auto 28px}
+.btn{background:var(--black);color:var(--cyan);font-family:var(--wide);font-size:15px;letter-spacing:.05em;padding:17px 30px;border-radius:999px;transition:.2s;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.btn:hover{background:var(--white);color:var(--black);transform:rotate(-2deg) scale(1.04)}
+.btn svg{width:13px;height:18px}
+[data-l]{display:none}
+html[lang="sk"] [data-l="sk"],html[lang="hu"] [data-l="hu"]{display:block}
+html[lang="sk"] .btn [data-l="sk"],html[lang="hu"] .btn [data-l="hu"]{display:inline}
+footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo" aria-label="Dunastar">
+    <span class="w">DUNA<svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>TAR</span>
+  </a>
+  <div class="lang" role="group" aria-label="Jazyk / Nyelv">
+    <button type="button" data-lang="sk" aria-pressed="true">SK</button>
+    <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+  </div>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bolt" viewBox="0 0 100 140"><path d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z"/></symbol>
+</svg>
+
+<main>
+  <div>
+    <div class="big" aria-hidden="true">4<svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>4</div>
+    <h1><span data-l="sk">Stránka sa nenašla</span><span data-l="hu">Az oldal nem található</span></h1>
+    <p><span data-l="sk">Túto stránku sme nenašli. Možno je v odkaze preklep, alebo už neexistuje.</span><span data-l="hu">Ezt az oldalt nem találjuk. Lehet, hogy elírás van a címben, vagy már nem létezik.</span></p>
+    <a class="btn" href="/"><span data-l="sk">SPÄŤ NA ÚVOD</span><span data-l="hu">VISSZA A FŐOLDALRA</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></a>
+  </div>
+</main>
+
+<footer>
+  <span data-l="sk">© 2026 Dunastar, š. f. – študentská firma</span>
+  <span data-l="hu">© 2026 Dunastar, š. f. – diákvállalkozás</span>
+</footer>
+
+<script>
+(function(){
+  const T={sk:'404 – Dunastar',hu:'404 – Dunastar'};
+  let lang='sk';
+  try{const s=localStorage.getItem('dunastar-lang');if(s==='sk'||s==='hu')lang=s;else if(/^hu\b/i.test(navigator.language||''))lang='hu'}catch(e){}
+  function apply(l){
+    lang=l;
+    try{localStorage.setItem('dunastar-lang',l)}catch(e){}
+    document.documentElement.lang=l;
+    document.title=T[l];
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+  apply(lang);
+})();
+</script>
+</body>
+</html>
