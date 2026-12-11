@@ -52,7 +52,6 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:clamp(10px,3vw,30p
 .back:hover{color:var(--white);border-color:var(--white)}
 h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,84px);line-height:1.2;margin-bottom:14px}
 h1 em{font-style:normal;color:var(--white)}
-.g-lead{max-width:640px;font-size:clamp(16px,1.6vw,19px);line-height:1.6}
 
 /* photo grid: photos keep their own proportions */
 .g-grid{margin-top:36px;column-count:3;column-gap:16px}
@@ -115,7 +114,6 @@ footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(1
 <main>
   <a class="back" href="index.html" data-i18n="back">← Späť na úvod</a>
   <h1 data-i18n="h1">Ako to <em>vzniká.</em></h1>
-  <p class="g-lead" data-i18n="lead">Fotky z toho, ako prášok odmeriavame a ako vyzerá výsledok.</p>
 
   <div class="g-grid" id="g-grid"></div>
   <div class="g-empty" id="g-empty">
@@ -144,13 +142,13 @@ footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(1
 const I18N={
   sk:{
     title:'Galéria – Dunastar',logo_sub:'ELEKTROLYTY',cart_aria:'Košík',back:'← Späť na úvod',
-    h1:'Ako to <em>vzniká.</em>',lead:'Fotky z toho, ako prášok odmeriavame a ako vyzerá výsledok.',
+    h1:'Ako to <em>vzniká.</em>',
     empty:'Fotky pribudnú čoskoro.',close:'Zavrieť',prev:'Predchádzajúca fotka',next:'Ďalšia fotka',
     f1:'© 2026 Dunastar, š. f. – študentská firma',f3:'Doplnok stravy nenahrádza pestrú stravu.'
   },
   hu:{
     title:'Galéria – Dunastar',logo_sub:'ELEKTROLITOK',cart_aria:'Kosár',back:'← Vissza a főoldalra',
-    h1:'Így <em>készül.</em>',lead:'Képek arról, hogyan mérjük ki a port, és hogyan néz ki a végeredmény.',
+    h1:'Így <em>készül.</em>',
     empty:'A képek hamarosan érkeznek.',close:'Bezárás',prev:'Előző kép',next:'Következő kép',
     f1:'© 2026 Dunastar, š. f. – diákvállalkozás',f3:'Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, változatos étrendet.'
   }
