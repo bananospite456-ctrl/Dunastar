@@ -342,50 +342,17 @@ footer .giant svg{width:.66em;height:.95em;color:var(--cyan);animation:zap 3.2s 
 @media (min-width:901px){
   .wrap.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
   .wrap.foot>:nth-child(3){justify-self:end}
-  .wrap.foot .disc{grid-column:1/-1}
+  .wrap.foot .disc,.wrap.foot .flinks{grid-column:1/-1}
 }
-.foot .priv{margin-left:18px;text-decoration:underline;text-underline-offset:3px}
+/* page links get their own row, so a longer translation never changes the row above */
+.foot .flinks{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot .flinks a{text-decoration:underline;text-underline-offset:3px}
 .foot .social{display:inline-flex;flex-wrap:wrap;gap:10px}
 .foot .social a{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px 0 12px;border:2px solid var(--cyan);border-radius:999px;color:var(--cyan);font-family:var(--wide);font-size:13px;letter-spacing:.05em;transition:background .2s,color .2s,transform .2s}
 .foot .social a:hover{background:var(--cyan);color:var(--black);transform:translateY(-2px)}
 .foot .social a svg{width:20px;height:20px;flex:none}
 .foot{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center;color:#8b969a;font-size:14px;border-top:1px solid #26292c;padding-top:24px}
 .foot a:hover{color:var(--cyan)}
-
-/* ---------- GALLERY ---------- */
-/* photos live in img/galeria/ and are listed in img/galeria/galeria.json */
-.gallery{background:var(--white);color:var(--black);padding:clamp(70px,9vw,120px) 0}
-.gallery .eyebrow{color:var(--cyan-d)}
-.gallery h2 em{color:var(--cyan-d)}
-.g-lead{margin-top:18px;max-width:640px;font-size:clamp(16px,1.6vw,19px);line-height:1.6;color:#4a565a}
-.g-grid{margin-top:44px;column-count:3;column-gap:16px}
-.g-grid:empty{display:none}
-.g-item{display:inline-block;width:100%;margin:0 0 16px;padding:0;vertical-align:top;border:3px solid var(--black);border-radius:20px;overflow:hidden;background:var(--cyan-l);min-height:140px;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
-.g-item:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:5px 5px 0 var(--black)}
-.g-item img{display:block;width:100%;height:auto;opacity:0;transition:opacity .5s}
-.g-item img.ld{opacity:1}
-.g-empty{margin-top:44px;border:3px dashed var(--black);border-radius:22px;padding:clamp(34px,6vw,70px) 20px;text-align:center}
-.g-empty svg{width:54px;height:54px;color:var(--cyan-d);margin-bottom:14px}
-.g-empty p{font-family:var(--wide);font-size:clamp(14px,1.6vw,17px);letter-spacing:.06em;text-transform:uppercase}
-.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--white)}
-.lb[open]{display:flex;align-items:center;justify-content:center;gap:14px}
-.lb::backdrop{background:rgba(11,11,12,.93)}
-.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,1200px)}
-.lb img{max-width:100%;max-height:76vh;border-radius:16px;border:3px solid var(--cyan);display:block;background:var(--black)}
-.lb figcaption{text-align:center;font-size:16px;line-height:1.5;max-width:720px}
-.lb .lb-n{font-family:var(--wide);font-size:12px;letter-spacing:.12em;color:var(--cyan)}
-.lb button{border:0;cursor:pointer;background:var(--cyan);color:var(--black);width:48px;height:48px;border-radius:50%;font:900 26px/1 var(--wide);display:grid;place-items:center;flex:none;padding:0}
-.lb button:hover{background:var(--white)}
-.lb .lb-x{position:absolute;top:18px;right:18px}
-.lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-n{display:none}
-@media (max-width:900px){.g-grid{column-count:2}}
-@media (max-width:640px){
-  .g-grid{column-gap:10px}
-  .g-item{margin-bottom:10px;border-radius:16px;min-height:100px}
-  .lb .lb-prev,.lb .lb-next{position:absolute;bottom:18px}
-  .lb .lb-prev{left:18px}.lb .lb-next{right:18px}
-  .lb img{max-height:70vh}
-}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -457,7 +424,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
         <button type="button" data-lang="hu" aria-pressed="false">HU</button>
       </div>
       <a class="burst" href="#co" data-i18n="nav_menu">ČO JE<br>TO?</a>
-      <a class="pill alt" href="#galeria" data-i18n="nav_gal">GALÉRIA</a>
+      <a class="pill alt" href="galeria.html" data-i18n="nav_gal">GALÉRIA</a>
       <a class="pill alt" href="#o-nas" data-i18n="nav_about">O NÁS</a>
       <a class="pill" href="#kupit" data-i18n="nav_buy">KÚPIŤ</a>
       <a class="cart" href="cart.html" data-i18n-aria="cart_aria" aria-label="Košík"><span class="cnt" id="cnt" hidden>0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/><circle cx="9.8" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></a>
@@ -680,30 +647,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <!-- ================= MARQUEE 2 ================= -->
 <div class="marquee rev" aria-hidden="true"><div class="track" id="mq2"></div></div>
 
-<!-- ================= GALLERY ================= -->
-<section class="gallery" id="galeria">
-  <div class="wrap">
-    <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="g_eye">Galéria</span></div>
-    <h2 class="rv" data-i18n="g_h2">Ako to <em>vzniká.</em></h2>
-    <p class="g-lead rv" data-i18n="g_lead">Fotky z toho, ako prášok odmeriavame a ako vyzerá výsledok.</p>
-    <div class="g-grid" id="g-grid"></div>
-    <div class="g-empty" id="g-empty">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg>
-      <p data-i18n="g_empty">Fotky pribudnú čoskoro.</p>
-    </div>
-  </div>
-  <dialog class="lb" id="lb" aria-label="Galéria">
-    <button type="button" class="lb-x" data-i18n-aria="g_close" aria-label="Zavrieť">×</button>
-    <button type="button" class="lb-prev" data-i18n-aria="g_prev" aria-label="Predchádzajúca fotka">‹</button>
-    <figure>
-      <img id="lb-img" alt="">
-      <figcaption id="lb-cap"></figcaption>
-      <span class="lb-n" id="lb-n"></span>
-    </figure>
-    <button type="button" class="lb-next" data-i18n-aria="g_next" aria-label="Ďalšia fotka">›</button>
-  </dialog>
-</section>
-
 <!-- ================= ABOUT ================= -->
 <section class="about" id="o-nas">
   <div class="wrap about-grid">
@@ -732,7 +675,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <footer>
   <div class="giant" aria-hidden="true">DUNA<svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg>TAR</div>
   <div class="wrap foot">
-    <span><span data-i18n="f1">© 2026 Dunastar, š. f.</span><a class="priv" href="adatvedelem.html" data-i18n="priv">Ochrana údajov</a><a class="priv" href="obchodne-podmienky.html" data-i18n="terms">Obchodné podmienky</a></span>
+    <span data-i18n="f1">© 2026 Dunastar, š. f.</span>
     <span class="social">
       <a href="https://www.instagram.com/dunastar26/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dunastar26">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
@@ -744,6 +687,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       </a>
     </span>
     <span><a href="#top" data-i18n="f2">Hore ↑</a></span>
+    <span class="flinks"><a href="adatvedelem.html" data-i18n="priv">Ochrana údajov</a><a href="obchodne-podmienky.html" data-i18n="terms">Obchodné podmienky</a><a href="galeria.html" data-i18n="gal_link">Galéria</a></span>
     <span class="disc" data-i18n="f4">Dunastar, š. f. je vzdelávací projekt študentov školy MTAG v rámci programu Aplikovaná ekonómia – Študentská firma (JA Slovensko, n. o.).</span>
     <span class="disc" data-i18n="f3">Doplnok stravy nenahrádza pestrú stravu.</span>
   </div>
@@ -759,9 +703,7 @@ sk:{
   desc:'Dunastar – elektrolytový prášok od študentskej firmy. Hydratácia a energia v jednom sáčku.',
   mq:['Nabi sa','Elektrolyty','Dunastar','Energize','Hydratácia','Naplno'],
   logo_sub:'ELEKTROLYTY',
-  nav_menu:'ČO JE<br>TO?',nav_gal:'GALÉRIA',nav_about:'O NÁS',nav_buy:'KÚPIŤ',
-  g_eye:'Galéria',g_h2:'Ako to <em>vzniká.</em>',g_lead:'Fotky z toho, ako prášok odmeriavame a ako vyzerá výsledok.',g_empty:'Fotky pribudnú čoskoro.',
-  g_close:'Zavrieť',g_prev:'Predchádzajúca fotka',g_next:'Ďalšia fotka',
+  nav_menu:'ČO JE<br>TO?',nav_gal:'GALÉRIA',nav_about:'O NÁS',nav_buy:'KÚPIŤ',gal_link:'Galéria',
   tagline:'Dopĺňaj elektrolyty <b>jedným sáčkom.</b> Trénuj, uč sa, žij naplno – bez zbytočného zdržiavania.',
   cta:'NABIŤ SA',star:'Elektrolyty<br>v prášku',
   st1:'Elektrolyty',st2:'Študentská firma',st3:'Prášok',st4:'Hydratácia',
@@ -807,9 +749,7 @@ hu:{
   desc:'Dunastar – elektrolit italpor diákvállalkozástól, három ízben. Hidratáció és energia egyetlen tasakban.',
   mq:['Töltődj fel','Elektrolitok','Dunastar','Három ízben','Élj egészségesen','Hidratáció'],
   logo_sub:'ELEKTROLITOK',
-  nav_menu:'MI EZ?',nav_gal:'GALÉRIA',nav_about:'RÓLUNK',nav_buy:'RENDELÉS',
-  g_eye:'Galéria',g_h2:'Így <em>készül.</em>',g_lead:'Képek arról, hogyan mérjük ki a port, és hogyan néz ki a végeredmény.',g_empty:'A képek hamarosan érkeznek.',
-  g_close:'Bezárás',g_prev:'Előző kép',g_next:'Következő kép',
+  nav_menu:'MI EZ?',nav_gal:'GALÉRIA',nav_about:'RÓLUNK',nav_buy:'RENDELÉS',gal_link:'Galéria',
   tagline:'Töltsd fel az elektrolitjaidat <b>egyetlen tasakkal.</b> Suli, edzés, pörgős napok – megállás és felesleges körök nélkül.',
   cta:'TÖLTSD FEL MAGAD',star:'Elektrolitok<br>italpor',
   st1:'Elektrolitok',st2:'Diákvállalkozás',st3:'Italpor',st4:'Hidratáció',
@@ -968,56 +908,6 @@ addEventListener('resize',barUpdate);addEventListener('load',barUpdate);barUpdat
 // no dragging images out of the page
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.closest?.('svg'))e.preventDefault()});
 
-// gallery: photos are listed in img/galeria/galeria.json, e.g. ["1.jpg", {"f":"2.jpg","sk":"popis","hu":"leírás"}]
-(function(){
-  const DIR='img/galeria/';
-  const grid=document.getElementById('g-grid'),empty=document.getElementById('g-empty');
-  const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),lbN=document.getElementById('lb-n');
-  let items=[],list=[],cur=0,opener=null,x0=null;
-  const cap=it=>(lang==='hu'?it.hu:it.sk)||it.sk||it.hu||'';
-  const src=it=>DIR+encodeURIComponent(it.f);
-  function paint(){ // captions follow the language
-    items.forEach(it=>{if(it.el){it.el.querySelector('img').alt=cap(it)}});
-    if(lb.open)fill();
-  }
-  function fill(){
-    const it=list[cur];if(!it)return;
-    lbImg.src=src(it);lbImg.alt=cap(it);
-    lbCap.textContent=cap(it);lbCap.hidden=!cap(it);
-    lbN.textContent=(cur+1)+' / '+list.length;
-    lb.classList.toggle('single',list.length<2);
-  }
-  function step(d){cur=(cur+d+list.length)%list.length;fill()}
-  function open(it,btn){
-    list=items.filter(x=>!x.bad);cur=Math.max(0,list.indexOf(it));opener=btn;
-    fill();document.documentElement.style.overflow='hidden';lb.showModal();
-  }
-  lb.addEventListener('close',()=>{document.documentElement.style.overflow='';lbImg.removeAttribute('src');if(opener)opener.focus()});
-  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-  lb.querySelector('.lb-x').onclick=()=>lb.close();
-  lb.querySelector('.lb-prev').onclick=()=>step(-1);
-  lb.querySelector('.lb-next').onclick=()=>step(1);
-  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
-  lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-  lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50&&list.length>1)step(dx<0?1:-1)},{passive:true});
-  function build(raw){
-    items=(Array.isArray(raw)?raw:[]).map(x=>typeof x==='string'?{f:x}:x)
-      .filter(x=>x&&typeof x.f==='string'&&/^[\w. -]+\.(jpe?g|png|webp|gif|avif)$/i.test(x.f));
-    grid.textContent='';
-    items.forEach(it=>{
-      const b=document.createElement('button');b.type='button';b.className='g-item';
-      const im=new Image();im.decoding='async';im.loading='lazy';im.draggable=false;im.alt=cap(it);
-      const done=()=>im.classList.add('ld');
-      im.onload=done;
-      im.onerror=()=>{it.bad=true;b.remove();if(!items.some(x=>!x.bad)){empty.hidden=false}};
-      im.src=src(it);
-      b.appendChild(im);b.onclick=()=>open(it,b);it.el=b;grid.appendChild(b);
-    });
-    empty.hidden=items.length>0;
-  }
-  fetch(DIR+'galeria.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(build);
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',paint));
-})();
 
 // cart (kept in localStorage, shown on cart.html)
 const CART_KEY='dunastar-cart';
