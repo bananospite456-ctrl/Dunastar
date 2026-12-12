@@ -302,13 +302,13 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .shop-visual{background:var(--black);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
 .shop-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 36px,rgba(71,197,214,.09) 36px 38px)}
 .shop-visual .pouch{width:56%;transform:rotate(-5deg);position:relative;animation:bob 5s ease-in-out infinite}
-.shop-visual .pbox{position:relative;width:56%;transform:rotate(-5deg);animation:bob 5s ease-in-out infinite;container-type:inline-size}
+.shop-visual .pbox{position:relative;width:50%;transform:rotate(-4deg);animation:bob 5s ease-in-out infinite;container-type:inline-size;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))}
 .shop-visual .pbox svg{display:block;width:100%;height:auto}
-.plabel{position:absolute;left:17%;width:66%;top:58.5%;height:25%;background:#fff;border:.9cqw solid var(--black);border-radius:2.4cqw;box-shadow:1.8cqw 1.8cqw 0 var(--cyan);transform:rotate(-3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw}
-.plabel img{height:17cqw;width:auto;max-width:90%;object-fit:contain;display:block}
+.plabel{position:absolute;left:17%;width:66%;top:50%;height:30%;background:linear-gradient(135deg,#fdfefe,#e6ecf0);border:.5cqw solid #0d0e0f;border-radius:1.4cqw;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.55);transform:rotate(-1.5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw}
+.plabel img{height:26cqw;width:auto;max-width:90%;object-fit:contain;display:block}
 .plabel strong{font-family:var(--wide);font-size:5.4cqw;text-transform:uppercase;color:var(--black);line-height:1;letter-spacing:.02em;white-space:nowrap}
 .plabel.pop{animation:lblpop .3s ease-out}
-@keyframes lblpop{from{transform:rotate(-3deg) scale(.86);opacity:.35}to{transform:rotate(-3deg) scale(1);opacity:1}}
+@keyframes lblpop{from{transform:rotate(-1.5deg) scale(.88);opacity:.35}to{transform:rotate(-1.5deg) scale(1);opacity:1}}
 .shop-visual .tag{z-index:2;position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
 .shop-visual .ph{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#7f8a8e;letter-spacing:.04em}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px 0 26px}
@@ -667,7 +667,37 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <div class="shop-visual rv">
       <span class="tag" data-i18n="tag">DUNASTAR · PRÁŠOK</span>
       <div class="pbox">
-        <svg viewBox="0 0 260 320" role="img" aria-label="Sáčok Dunastar"><use href="#sachet"/></svg>
+        <svg viewBox="0 0 260 400" role="img" aria-label="Sáčok Dunastar">
+          <defs>
+            <linearGradient id="pbBody" x1="0" x2="1"><stop offset="0" stop-color="#2d3032"/><stop offset=".3" stop-color="#151617"/><stop offset=".72" stop-color="#0a0a0b"/><stop offset="1" stop-color="#1d1f20"/></linearGradient>
+            <linearGradient id="pbSheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="pbEdge" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+            <pattern id="pbSeal" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="4" fill="#0d0e0f"/><rect y="2" width="6" height="1" fill="#1c1e20"/></pattern>
+            <clipPath id="pbClip"><path id="pbShape" d="M40 10H220Q246 10 246 36V56L237 64L246 72V364Q246 390 220 390H40Q14 390 14 364V72L23 64L14 56V36Q14 10 40 10Z"/></clipPath>
+          </defs>
+          <g clip-path="url(#pbClip)">
+            <rect x="0" y="0" width="260" height="400" fill="url(#pbBody)"/>
+            <rect x="0" y="0" width="260" height="55" fill="url(#pbSeal)"/>
+            <path d="M0 55H260" stroke="#000" stroke-opacity=".7" stroke-width="2"/>
+            <path d="M0 57H260" stroke="#fff" stroke-opacity=".08" stroke-width="1.2"/>
+            <rect x="0" y="66" width="260" height="22" fill="#101112"/>
+            <path d="M0 70H260M0 84H260" stroke="#3b3f42" stroke-width="2.2"/>
+            <path d="M0 77H260" stroke="#000" stroke-opacity=".75" stroke-width="2"/>
+            <path d="M0 90H260" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M18 102H52L40 352H18Z" fill="url(#pbSheen)"/>
+            <rect x="222" y="60" width="30" height="340" fill="url(#pbEdge)"/>
+            <path d="M30 112Q80 126 140 118M52 330Q120 314 214 326M206 104Q192 168 208 238" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 352Q130 378 246 352" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>
+            <rect x="0" y="372" width="260" height="30" fill="url(#pbSeal)"/>
+            <path d="M0 372H260" stroke="#000" stroke-opacity=".7" stroke-width="2"/>
+            <path d="M0 374H260" stroke="#fff" stroke-opacity=".07" stroke-width="1.2"/>
+            <text x="38" y="140" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">DUNA</text>
+            <path transform="translate(131 110) scale(.2)" d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z" fill="#47c5d6"/>
+            <text x="156" y="140" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">TAR</text>
+            <text x="130" y="164" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="13.5" fill="#47c5d6" letter-spacing="3">ELECTROLYTES</text>
+          </g>
+          <use href="#pbShape" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6"/>
+        </svg>
         <div class="plabel" id="plabel"><img id="plimg" src="img/blueberry.png" alt=""><strong id="pltxt" data-i18n="fl1">Čučoriedka</strong></div>
       </div>
     </div>
