@@ -226,14 +226,9 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .how-visual{position:relative;display:grid;place-items:center;min-height:560px;padding:50px 0}
 .how-visual .disc{position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:var(--white)}
 .how-visual .disc::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed var(--black);animation:spin 40s linear infinite}
-/* same pouch as in the order section (cut-out + HTML sticker), with a flavour switcher */
+/* same pouch as in the order section (cut-out + HTML sticker); the flavour changes by itself */
 .how-visual .pbox{position:relative;width:min(54%,280px);aspect-ratio:697/1045;rotate:3deg;animation:bob 5s ease-in-out infinite;container-type:inline-size;z-index:1}
-.hv-flv{position:absolute;right:1%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:2}
-.hv-opt{width:58px;height:58px;border-radius:50%;background:var(--white);border:3px solid var(--black);box-shadow:3px 3px 0 var(--black);display:grid;place-items:center;padding:6px;cursor:pointer;transition:transform .15s,background .2s}
-.hv-opt img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.hv-opt:hover{transform:translateY(-2px)}
-.hv-opt.on{background:var(--cyan)}
-.hv-opt:focus-visible{outline:3px solid var(--black);outline-offset:3px}.how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
+.how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
 .chip.c1{left:-2%;top:2%;rotate:-5deg}.chip.c2{right:-2%;top:2%;rotate:4deg;display:none}.chip.c3{left:50%;bottom:0;translate:-50% 0;rotate:0deg}
 
 /* slim divider band instead of three screen-high lines */
@@ -613,11 +608,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
           </div>
           <strong class="pname" id="hvtxt" data-i18n="fl1">Čučoriedka</strong>
         </div>
-      </div>
-      <div class="hv-flv" role="group" aria-label="Príchuť / Íz">
-        <button type="button" class="hv-opt on" data-hv="blueberry" data-k="fl1" aria-pressed="true"><img src="img/blueberry.png" alt=""></button>
-        <button type="button" class="hv-opt" data-hv="passion" data-k="fl2" aria-pressed="false"><img src="img/passion.png" alt=""></button>
-        <button type="button" class="hv-opt" data-hv="peach" data-k="fl3" aria-pressed="false"><img src="img/peach.png" alt=""></button>
       </div>
     </div>
   </div>
@@ -1001,21 +991,18 @@ document.querySelectorAll('.nutri-flv button').forEach(b=>b.addEventListener('cl
   Object.keys(v).forEach(k=>{document.getElementById('nv-'+k).textContent=v[k]});
 }));
 
-// "How it works" pouch: switch flavour with the buttons; it also cycles by itself until somebody clicks
+// "How it works" pouch: the flavour on the sticker changes by itself (visitors cannot pick it)
 (function(){
   const box=document.querySelector('.how-visual');if(!box)return;
-  const btns=[...box.querySelectorAll('.hv-opt')];let idx=0,timer=null;
+  const flv=[['blueberry','fl1'],['passion','fl2'],['peach','fl3']];let idx=0;
   function show(i){
-    idx=i;const b=btns[i];
-    btns.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));x.setAttribute('aria-label',t(x.dataset.k))});
-    box.querySelectorAll('.pp').forEach(p=>p.classList.toggle('on',p.dataset.pp===b.dataset.hv));
-    const n=document.getElementById('hvtxt');n.dataset.i18n=b.dataset.k;n.textContent=t(b.dataset.k);
+    idx=i;const [pp,key]=flv[i];
+    box.querySelectorAll('.pp').forEach(p=>p.classList.toggle('on',p.dataset.pp===pp));
+    const n=document.getElementById('hvtxt');n.dataset.i18n=key;n.textContent=t(key);
   }
-  btns.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(timer);show(i)}));
   show(0);
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>show((idx+1)%btns.length),3600);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>show((idx+1)%flv.length),3200);
 })();
-
 // options
 function clearNote(){const n=document.getElementById('note');n.removeAttribute('data-i18n');n.textContent='';n.className='note'}
 function pick(b){
