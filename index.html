@@ -302,9 +302,13 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .shop-visual{background:var(--black);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
 .shop-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 36px,rgba(71,197,214,.09) 36px 38px)}
 .shop-visual .pouch{width:56%;transform:rotate(-5deg);position:relative;animation:bob 5s ease-in-out infinite}
-.shop-visual .pp-box{position:absolute;top:7%;bottom:7%;left:50%;aspect-ratio:786/1296;transform:translateX(-50%) rotate(-4deg);animation:bob 5s ease-in-out infinite}
-.shop-visual .pp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s;filter:drop-shadow(9px 9px 0 var(--cyan));pointer-events:none}
-.shop-visual .pp.on{opacity:1}
+.shop-visual .pbox{position:relative;width:56%;transform:rotate(-5deg);animation:bob 5s ease-in-out infinite;container-type:inline-size}
+.shop-visual .pbox svg{display:block;width:100%;height:auto}
+.plabel{position:absolute;left:17%;width:66%;top:58.5%;height:25%;background:#fff;border:.9cqw solid var(--black);border-radius:2.4cqw;box-shadow:1.8cqw 1.8cqw 0 var(--cyan);transform:rotate(-3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw}
+.plabel img{height:17cqw;width:auto;max-width:90%;object-fit:contain;display:block}
+.plabel strong{font-family:var(--wide);font-size:5.4cqw;text-transform:uppercase;color:var(--black);line-height:1;letter-spacing:.02em;white-space:nowrap}
+.plabel.pop{animation:lblpop .3s ease-out}
+@keyframes lblpop{from{transform:rotate(-3deg) scale(.86);opacity:.35}to{transform:rotate(-3deg) scale(1);opacity:1}}
 .shop-visual .tag{z-index:2;position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
 .shop-visual .ph{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#7f8a8e;letter-spacing:.04em}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px 0 26px}
@@ -662,10 +666,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="wrap shop-grid">
     <div class="shop-visual rv">
       <span class="tag" data-i18n="tag">DUNASTAR · PRÁŠOK</span>
-      <div class="pp-box">
-        <img class="pp on" data-pp="blueberry" src="img/pouch-blueberry.png" alt="Dunastar Electrolytes – čučoriedka / áfonya">
-        <img class="pp" data-pp="passion" src="img/pouch-passion.png" alt="Dunastar Electrolytes – maracuja">
-        <img class="pp" data-pp="peach" src="img/pouch-peach.png" alt="Dunastar Electrolytes – broskyňa / őszibarack">
+      <div class="pbox">
+        <svg viewBox="0 0 260 320" role="img" aria-label="Sáčok Dunastar"><use href="#sachet"/></svg>
+        <div class="plabel" id="plabel"><img id="plimg" src="img/blueberry.png" alt=""><strong id="pltxt" data-i18n="fl1">Čučoriedka</strong></div>
       </div>
     </div>
     <div>
@@ -962,7 +965,11 @@ function pick(b){
   if(!b.classList.contains('on')){setQty(1);clearNote()} // new flavor: start again from 1
   document.querySelectorAll('#opts .opt').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});
   b.classList.add('on');b.setAttribute('aria-checked','true');
-  document.querySelectorAll('.shop-visual .pp').forEach(i=>i.classList.toggle('on',i.dataset.pp===b.dataset.pkg)); // photo follows the flavor
+  // the white flavour label on the pouch follows the selection
+  const key={blueberry:'fl1',passion:'fl2',peach:'fl3'}[b.dataset.pkg],pl=document.getElementById('plabel');
+  document.getElementById('plimg').src='img/'+b.dataset.pkg+'.png';
+  const pt=document.getElementById('pltxt');pt.dataset.i18n=key;pt.textContent=t(key);
+  pl.classList.remove('pop');void pl.offsetWidth;pl.classList.add('pop');
 }
 document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
   if(b.classList.contains('out'))return; // sold out
