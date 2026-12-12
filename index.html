@@ -226,9 +226,14 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .how-visual{position:relative;display:grid;place-items:center;min-height:560px;padding:50px 0}
 .how-visual .disc{position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:var(--white)}
 .how-visual .disc::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed var(--black);animation:spin 40s linear infinite}
-/* the pouch with its top torn open (step 1: "tear the sachet"): a single cut-out image of the torn pouch */
-.how-visual .tpouch{position:relative;display:block;width:min(54%,280px);height:auto;aspect-ratio:697/1044;rotate:3deg;animation:bob 5s ease-in-out infinite;pointer-events:none}
-.how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
+/* same pouch as in the order section (cut-out + HTML sticker), with a flavour switcher */
+.how-visual .pbox{position:relative;width:min(54%,280px);aspect-ratio:697/1045;rotate:3deg;animation:bob 5s ease-in-out infinite;container-type:inline-size;z-index:1}
+.hv-flv{position:absolute;right:1%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:2}
+.hv-opt{width:58px;height:58px;border-radius:50%;background:var(--white);border:3px solid var(--black);box-shadow:3px 3px 0 var(--black);display:grid;place-items:center;padding:6px;cursor:pointer;transition:transform .15s,background .2s}
+.hv-opt img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.hv-opt:hover{transform:translateY(-2px)}
+.hv-opt.on{background:var(--cyan)}
+.hv-opt:focus-visible{outline:3px solid var(--black);outline-offset:3px}.how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
 .chip.c1{left:-2%;top:2%;rotate:-5deg}.chip.c2{right:-2%;top:2%;rotate:4deg;display:none}.chip.c3{left:50%;bottom:0;translate:-50% 0;rotate:0deg}
 
 /* slim divider band instead of three screen-high lines */
@@ -308,15 +313,15 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .shop-visual .sv-spark.a{width:7%;left:11%;top:68%}
 .shop-visual .sv-spark.b{width:4.5%;right:12%;top:26%;opacity:.55}
 .shop-visual .pbox{position:relative;width:50%;aspect-ratio:697/1045;animation:bob 5s ease-in-out infinite;container-type:inline-size;z-index:1}
-.shop-visual .pbody{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shop-visual .pbody,.how-visual .pbody{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* white sticker like on the real pouch: black logo, blue bolt, fruit + flavour name (HTML, so SK/HU follow the language) */
 .plab{position:absolute;left:50.6%;top:52.63%;width:71.6cqw;height:62.6cqw;transform:translate(-50%,-50%) rotate(-5deg);background:#f4f3ee;border-radius:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.7cqw;color:#0d0d0d}
 .plab .lg{font-family:var(--wide);font-size:9.4cqw;line-height:1;display:flex;align-items:center;gap:.3cqw;white-space:nowrap}
 .plab .lg svg{width:5.2cqw;height:8.6cqw;color:#1b9fe3;fill:#1b9fe3;flex:none}
 .plab .sub{font-family:var(--wide);font-size:4.1cqw;letter-spacing:.06em;color:#1b9fe3;line-height:1;margin-top:-1.2cqw}
 .plab .fr{position:relative;width:28cqw;height:24cqw}
-.shop-visual .pp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s;pointer-events:none}
-.shop-visual .pp.on{opacity:1}
+.shop-visual .pp,.how-visual .pp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s;pointer-events:none}
+.shop-visual .pp.on,.how-visual .pp.on{opacity:1}
 .pname{font-family:var(--wide);font-size:6.6cqw;text-transform:uppercase;color:#0d0d0d;line-height:1;letter-spacing:.01em;white-space:nowrap}
 .shop-visual .tag{z-index:2;position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
 .shop-visual .ph{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#7f8a8e;letter-spacing:.04em}
@@ -596,7 +601,24 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <div class="how-visual rv">
       <div class="disc"></div>
       <span class="chip c1" data-i18n="ch1">⚡ RÝCHLO</span><span class="chip c2" data-i18n="ch2">💧 HYDRATÁCIA</span><span class="chip c3" data-i18n="ch3">🌍 VŠADE S TEBOU</span>
-      <img class="tpouch" src="img/pouch-torn.png" alt="Dunastar Electrolytes" width="697" height="1044" loading="lazy">
+      <div class="pbox">
+        <img class="pbody" src="img/pouch-art.png" alt="Dunastar Electrolytes" loading="lazy">
+        <div class="plab" aria-hidden="true">
+          <div class="lg">DUNA<svg viewBox="0 0 100 140"><use href="#bolt"/></svg>TAR</div>
+          <div class="sub">ELECTROLYTES</div>
+          <div class="fr">
+            <img class="pp on" data-pp="blueberry" src="img/blueberry.png" alt="">
+            <img class="pp" data-pp="passion" src="img/passion.png" alt="">
+            <img class="pp" data-pp="peach" src="img/peach.png" alt="">
+          </div>
+          <strong class="pname" id="hvtxt" data-i18n="fl1">Čučoriedka</strong>
+        </div>
+      </div>
+      <div class="hv-flv" role="group" aria-label="Príchuť / Íz">
+        <button type="button" class="hv-opt on" data-hv="blueberry" data-k="fl1" aria-pressed="true"><img src="img/blueberry.png" alt=""></button>
+        <button type="button" class="hv-opt" data-hv="passion" data-k="fl2" aria-pressed="false"><img src="img/passion.png" alt=""></button>
+        <button type="button" class="hv-opt" data-hv="peach" data-k="fl3" aria-pressed="false"><img src="img/peach.png" alt=""></button>
+      </div>
     </div>
   </div>
 </section>
@@ -978,6 +1000,21 @@ document.querySelectorAll('.nutri-flv button').forEach(b=>b.addEventListener('cl
   document.querySelectorAll('.nutri-flv button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
   Object.keys(v).forEach(k=>{document.getElementById('nv-'+k).textContent=v[k]});
 }));
+
+// "How it works" pouch: switch flavour with the buttons; it also cycles by itself until somebody clicks
+(function(){
+  const box=document.querySelector('.how-visual');if(!box)return;
+  const btns=[...box.querySelectorAll('.hv-opt')];let idx=0,timer=null;
+  function show(i){
+    idx=i;const b=btns[i];
+    btns.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));x.setAttribute('aria-label',t(x.dataset.k))});
+    box.querySelectorAll('.pp').forEach(p=>p.classList.toggle('on',p.dataset.pp===b.dataset.hv));
+    const n=document.getElementById('hvtxt');n.dataset.i18n=b.dataset.k;n.textContent=t(b.dataset.k);
+  }
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(timer);show(i)}));
+  show(0);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>show((idx+1)%btns.length),3600);
+})();
 
 // options
 function clearNote(){const n=document.getElementById('note');n.removeAttribute('data-i18n');n.textContent='';n.className='note'}
