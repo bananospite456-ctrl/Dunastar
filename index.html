@@ -226,16 +226,20 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .how-visual{position:relative;display:grid;place-items:center;min-height:560px;padding:50px 0}
 .how-visual .disc{position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:var(--white)}
 .how-visual .disc::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed var(--black);animation:spin 40s linear infinite}
-/* the pouch with its top torn open (step 1: "tear the sachet"): two copies of the pouch art, cut along a jagged tear line; the top strip swings open when the block is revealed */
+/* the pouch with its top torn open (step 1: "tear the sachet"): the torn flap is cut into 4 slices that fold up one after another, so it bends like a peeled strip instead of standing up stiffly */
 .how-visual .tpouch{position:relative;width:min(54%,280px);aspect-ratio:697/1045;rotate:3deg;animation:bob 5s ease-in-out infinite}
-.tpouch>img,.tpouch>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tpouch .tp-in{overflow:visible}
-.tpouch .tp-body{clip-path:polygon(0% 15.58%,5% 15.82%,10% 14.43%,15% 15.34%,20% 13.66%,25% 14.28%,30% 12.8%,35% 13.7%,40% 12.89%,40% 0%,100% 0%,100% 100%,0% 100%)}
-.tpouch .tp-top{clip-path:polygon(0% 0%,40% 0%,40% 12.89%,35% 13.7%,30% 12.8%,25% 14.28%,20% 13.66%,15% 15.34%,10% 14.43%,5% 15.82%,0% 15.58%);transform-origin:40% 12.89%;transform:rotate(0deg);transition:transform 1.6s cubic-bezier(.25,.8,.25,1) .4s}
-.how-visual.in .tpouch .tp-top{transform:rotate(24deg)}
-.tpouch .tp-dust{opacity:0;transition:opacity .8s ease 1.3s}
-.how-visual.in .tpouch .tp-dust{opacity:.9}
-@media (prefers-reduced-motion:reduce){.tpouch .tp-top,.tpouch .tp-dust{transition:none}}
+.tpouch>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tpouch .tp-body{clip-path:polygon(0% 15.582%,5% 15.819%,10% 14.43%,15% 15.337%,20% 13.66%,25% 14.28%,30% 12.795%,35% 13.702%,40% 12.887%,40% 0%,100% 0%,100% 100%,0% 100%)}
+.tpouch .tp-top{transition:transform 1.6s cubic-bezier(.25,.8,.25,1)}
+.tpouch .tp-top.t0{clip-path:polygon(30% 0%,40% 0%,40% 12.887%,35% 13.702%,30% 12.795%);transform-origin:40% 12.887%;transition-delay:0.4s}
+.how-visual.in .tpouch .tp-top.t0{transform:translate(0%,0%) rotate(6deg)}
+.tpouch .tp-top.t1{clip-path:polygon(20% 0%,30.43% 0%,30.43% 12.795%,30% 12.795%,25% 14.28%,20% 13.66%);transform-origin:30% 12.795%;transition-delay:0.49s}
+.how-visual.in .tpouch .tp-top.t1{transform:translate(0.069%,-0.697%) rotate(12deg)}
+.tpouch .tp-top.t2{clip-path:polygon(10% 0%,20.43% 0%,20.43% 13.66%,20% 13.66%,15% 15.337%,10% 14.43%);transform-origin:20% 13.66%;transition-delay:0.58s}
+.how-visual.in .tpouch .tp-top.t2{transform:translate(0.018%,-2.102%) rotate(18deg)}
+.tpouch .tp-top.t3{clip-path:polygon(0% 0%,10.43% 0%,10.43% 14.43%,10% 14.43%,5% 15.819%,0% 15.582%);transform-origin:10% 14.43%;transition-delay:0.67s}
+.how-visual.in .tpouch .tp-top.t3{transform:translate(0.151%,-4.201%) rotate(24deg)}
+@media (prefers-reduced-motion:reduce){.tpouch .tp-top{transition:none}}
 .how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
 .chip.c1{left:-2%;top:2%;rotate:-5deg}.chip.c2{right:-2%;top:2%;rotate:4deg;display:none}.chip.c3{left:50%;bottom:0;translate:-50% 0;rotate:0deg}
 
@@ -605,13 +609,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <div class="disc"></div>
       <span class="chip c1" data-i18n="ch1">⚡ RÝCHLO</span><span class="chip c2" data-i18n="ch2">💧 HYDRATÁCIA</span><span class="chip c3" data-i18n="ch3">🌍 VŠADE S TEBOU</span>
       <div class="tpouch" role="img" aria-label="Dunastar Electrolytes">
-        <svg class="tp-in" viewBox="0 0 697 1045" aria-hidden="true">
-          <defs><linearGradient id="tpg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1a1d1d"/><stop offset="1" stop-color="#030404"/></linearGradient></defs>
-          <path d="M34 168L279 135L279 66L70 74Z" fill="url(#tpg)"/>
-          <g class="tp-dust"><circle cx="80" cy="118" r="7" fill="#47c5d6"/><circle cx="130" cy="100" r="4.5" fill="#fff"/><circle cx="178" cy="112" r="6" fill="#47c5d6"/><circle cx="222" cy="92" r="4" fill="#fff"/><circle cx="104" cy="146" r="3.5" fill="#fff"/><circle cx="200" cy="140" r="3.5" fill="#47c5d6"/><circle cx="36" cy="40" r="5" fill="#47c5d6"/><circle cx="14" cy="76" r="3.5" fill="#fff"/></g>
-        </svg>
         <img class="tp-body" src="img/pouch-art.png" alt="" loading="lazy">
-        <img class="tp-top" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t0" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t1" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t2" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t3" src="img/pouch-art.png" alt="" loading="lazy">
       </div>
     </div>
   </div>
