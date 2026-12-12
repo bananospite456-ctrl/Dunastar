@@ -322,6 +322,9 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .note{margin-top:14px;font-size:13px;color:#5a666a;min-height:20px}
 .note.ok{color:var(--cyan-d);font-weight:800}
 
+.about{background:var(--black);padding:clamp(70px,10vw,140px) 0}
+.about-grid>div{max-width:780px}
+.about p.lead{margin-top:24px}
 
 .faq{background:var(--cyan);color:var(--black);padding:clamp(70px,9vw,120px) 0}
 .faq .eyebrow{color:var(--black)}
@@ -368,7 +371,7 @@ footer .giant svg{width:.66em;height:.95em;color:var(--cyan);animation:zap 3.2s 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1150px){.tagline{display:none}.stage{grid-template-columns:1fr auto 1fr}}
 @media (max-width:900px){
-  .what-grid,.how-grid,.shop-grid{grid-template-columns:1fr;gap:36px}
+  .what-grid,.how-grid,.shop-grid,.about-grid{grid-template-columns:1fr;gap:36px}
   .cards{grid-template-columns:1fr}
   .how-visual{min-height:420px}
   .pills .pill.alt,.pills .burst{display:none}
@@ -452,7 +455,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       </div>
       <a class="burst" href="#co" data-i18n="nav_menu">ČO JE<br>TO?</a>
       <a class="pill alt" href="galeria.html" data-i18n="nav_gal">GALÉRIA</a>
-      <a class="pill alt" href="o-nas.html" data-i18n="nav_about">O NÁS</a>
+      <a class="pill alt" href="#o-nas" data-i18n="nav_about">O NÁS</a>
       <a class="pill" href="#kupit" data-i18n="nav_buy">KÚPIŤ</a>
       <a class="cart" href="cart.html" data-i18n-aria="cart_aria" aria-label="Košík"><span class="cnt" id="cnt" hidden>0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/><circle cx="9.8" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></a>
     </div>
@@ -674,6 +677,16 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <!-- ================= MARQUEE 2 ================= -->
 <div class="marquee rev" aria-hidden="true"><div class="track" id="mq2"></div></div>
 
+<!-- ================= ABOUT ================= -->
+<section class="about" id="o-nas">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="a_eye">O nás</span></div>
+      <h2 class="rv" data-i18n="a_h2">Sme <em>študenti.</em></h2>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq">
   <div class="wrap">
@@ -704,7 +717,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       </a>
     </span>
     <span><a href="#top" data-i18n="f2">Hore ↑</a></span>
-    <span class="flinks"><a href="adatvedelem.html" data-i18n="priv">Ochrana údajov</a><a href="obchodne-podmienky.html" data-i18n="terms">Obchodné podmienky</a><a href="galeria.html" data-i18n="gal_link">Galéria</a><a href="o-nas.html" data-i18n="about_link">O nás</a></span>
+    <span class="flinks"><a href="adatvedelem.html" data-i18n="priv">Ochrana údajov</a><a href="obchodne-podmienky.html" data-i18n="terms">Obchodné podmienky</a><a href="galeria.html" data-i18n="gal_link">Galéria</a></span>
     <span class="disc" data-i18n="f4">Dunastar, š. f. je vzdelávací projekt študentov školy MTAG v rámci programu Aplikovaná ekonómia – Študentská firma (JA Slovensko, n. o.).</span>
     <span class="disc" data-i18n="f3">Doplnok stravy nenahrádza pestrú stravu.</span>
   </div>
@@ -721,7 +734,7 @@ sk:{
   desc:'Dunastar – elektrolytový prášok od študentskej firmy. Hydratácia a energia v jednom sáčku.',
   mq:['Nabi sa','Elektrolyty','Dunastar','Energize','Hydratácia','Naplno'],
   logo_sub:'ELEKTROLYTY',
-  nav_menu:'ČO JE<br>TO?',nav_gal:'GALÉRIA',nav_about:'O NÁS',nav_buy:'KÚPIŤ',gal_link:'Galéria',about_link:'O nás',
+  nav_menu:'ČO JE<br>TO?',nav_gal:'GALÉRIA',nav_about:'O NÁS',nav_buy:'KÚPIŤ',gal_link:'Galéria',
   tagline:'Dopĺňaj elektrolyty <b>jedným sáčkom.</b> Trénuj, uč sa, žij naplno – bez zbytočného zdržiavania.',
   cta:'NABIŤ SA',star:'Elektrolyty<br>v prášku',
   st1:'Elektrolyty',st2:'Študentská firma',st3:'Prášok',st4:'Hydratácia',
@@ -754,6 +767,7 @@ sk:{
   add:'DO KOŠÍKA',viewcart:'Zobraziť košík →',added:'⚡ Pridané do košíka.',
   note_err:'Niečo sa pokazilo, skús to prosím znova.',
   low:'Len {n} ks',out:'Vypredané',stock_max:'Toľko kusov už nemáme na sklade.',all_out:'Momentálne je všetko vypredané.',
+  a_eye:'O nás',a_h2:'Sme <em>študenti.</em>',
   f_eye:'Časté otázky',f_h2:'Máš <em>otázky?</em>',
   q1:'Čo presne obsahuje elektrolytový prášok?',a1:'Jeden sáčok (10 g) obsahuje magnézium, vitamín C, draslík, zinok a ďalšie B-vitamíny. Všetky výživové údaje nájdeš v tabuľke vyššie.',
   q2:'Ako si ho môžem objednať?',a2:'Vyber príchuť a počet, daj to do košíka a v košíku zadaj meno a kontakt. Odber je osobný, s podrobnosťami sa ti ozveme.',
@@ -767,7 +781,7 @@ hu:{
   desc:'Dunastar – elektrolit italpor diákvállalkozástól, három ízben. Hidratáció és energia egyetlen tasakban.',
   mq:['Töltődj fel','Elektrolitok','Dunastar','Három ízben','Élj egészségesen','Hidratáció'],
   logo_sub:'ELEKTROLITOK',
-  nav_menu:'MI EZ?',nav_gal:'GALÉRIA',nav_about:'RÓLUNK',nav_buy:'RENDELÉS',gal_link:'Galéria',about_link:'Rólunk',
+  nav_menu:'MI EZ?',nav_gal:'GALÉRIA',nav_about:'RÓLUNK',nav_buy:'RENDELÉS',gal_link:'Galéria',
   tagline:'Töltsd fel az elektrolitjaidat <b>egyetlen tasakkal.</b> Suli, edzés, pörgős napok – megállás és felesleges körök nélkül.',
   cta:'TÖLTSD FEL MAGAD',star:'Elektrolitok<br>italpor',
   st1:'Elektrolitok',st2:'Diákvállalkozás',st3:'Italpor',st4:'Hidratáció',
@@ -800,6 +814,7 @@ hu:{
   add:'KOSÁRBA',viewcart:'Kosár megnyitása →',added:'⚡ A kosárba tetted.',
   note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
   low:'Csak {n} db',out:'Elfogyott',stock_max:'Ennyi már nincs készleten.',all_out:'Jelenleg minden íz elfogyott.',
+  a_eye:'Rólunk',a_h2:'Diákok <em>vagyunk.</em>',
   f_eye:'Gyakori kérdések',f_h2:'Van még <em>kérdésed?</em>',
   q1:'Mit tartalmaz pontosan az elektrolitpor?',a1:'Egy tasak (10 g) magnéziumot, C-vitamint, káliumot, cinket és további B-vitaminokat tartalmaz. A teljes tápértéktáblázatot fent találod.',
   q2:'Hogyan tudok rendelni?',a2:'Válaszd ki az ízt és a darabszámot, tedd a kosárba, majd a kosárban add meg a nevedet és az elérhetőségedet. Az átvétel személyesen történik, a részletekkel keresünk.',
