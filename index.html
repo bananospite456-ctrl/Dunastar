@@ -226,7 +226,16 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .how-visual{position:relative;display:grid;place-items:center;min-height:560px;padding:50px 0}
 .how-visual .disc{position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:var(--white)}
 .how-visual .disc::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed var(--black);animation:spin 40s linear infinite}
-.how-visual .pouch{position:relative;width:min(56%,290px);transform:rotate(6deg);animation:bob 5s ease-in-out infinite}
+/* the pouch with its top torn open (step 1: "tear the sachet"): two copies of the pouch art, cut along a jagged tear line; the top strip swings open when the block is revealed */
+.how-visual .tpouch{position:relative;width:min(54%,280px);aspect-ratio:697/1045;rotate:3deg;animation:bob 5s ease-in-out infinite}
+.tpouch>img,.tpouch>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tpouch .tp-in{overflow:visible}
+.tpouch .tp-body{clip-path:polygon(0% 15.58%,7.69% 15.64%,15.38% 14.07%,23.08% 14.79%,30.77% 12.93%,38.46% 13.37%,46.15% 11.71%,53.85% 12.62%,61.54% 11.05%,69.23% 11.49%,76.92% 9.73%,84.62% 10.36%,92.31% 8.88%,100% 8.85%,100% 100%,0% 100%)}
+.tpouch .tp-top{clip-path:polygon(0% 0%,100% 0%,100% 8.85%,92.31% 8.88%,84.62% 10.36%,76.92% 9.73%,69.23% 11.49%,61.54% 11.05%,53.85% 12.62%,46.15% 11.71%,38.46% 13.37%,30.77% 12.93%,23.08% 14.79%,15.38% 14.07%,7.69% 15.64%,0% 15.58%);transform-origin:86.4% 9.8%;transform:rotate(1.2deg);transition:transform 1.5s cubic-bezier(.2,.8,.2,1) .4s}
+.how-visual.in .tpouch .tp-top{transform:rotate(13deg)}
+.tpouch .tp-dust{opacity:0;transition:opacity .8s ease 1.3s}
+.how-visual.in .tpouch .tp-dust{opacity:.9}
+@media (prefers-reduced-motion:reduce){.tpouch .tp-top,.tpouch .tp-dust{transition:none}}
 .how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
 .chip.c1{left:-2%;top:2%;rotate:-5deg}.chip.c2{right:-2%;top:2%;rotate:4deg;display:none}.chip.c3{left:50%;bottom:0;translate:-50% 0;rotate:0deg}
 
@@ -595,7 +604,15 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <div class="how-visual rv">
       <div class="disc"></div>
       <span class="chip c1" data-i18n="ch1">⚡ RÝCHLO</span><span class="chip c2" data-i18n="ch2">💧 HYDRATÁCIA</span><span class="chip c3" data-i18n="ch3">🌍 VŠADE S TEBOU</span>
-      <svg class="pouch" viewBox="0 0 260 320"><use href="#sachet"/></svg>
+      <div class="tpouch" role="img" aria-label="Dunastar Electrolytes">
+        <svg class="tp-in" viewBox="0 0 697 1045" aria-hidden="true">
+          <defs><linearGradient id="tpg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1a1d1d"/><stop offset="1" stop-color="#030404"/></linearGradient></defs>
+          <path d="M22 170L610 98L28 24Z" fill="url(#tpg)"/>
+          <g class="tp-dust"><circle cx="-18" cy="30" r="9" fill="#47c5d6"/><circle cx="-52" cy="-6" r="5.5" fill="#fff"/><circle cx="-8" cy="-34" r="7" fill="#47c5d6"/><circle cx="34" cy="-62" r="4.5" fill="#fff"/><circle cx="-44" cy="66" r="4" fill="#47c5d6"/><circle cx="70" cy="-28" r="3.5" fill="#47c5d6"/><circle cx="-78" cy="34" r="3.5" fill="#fff"/></g>
+        </svg>
+        <img class="tp-body" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top" src="img/pouch-art.png" alt="" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
