@@ -226,12 +226,13 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .how-visual{position:relative;display:grid;place-items:center;min-height:560px;padding:50px 0}
 .how-visual .disc{position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:var(--white)}
 .how-visual .disc::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed var(--black);animation:spin 40s linear infinite}
-/* the pouch with its top torn open (step 1: "tear the sachet"): the torn-off flap is ONE piece; it folds back over the part that is not torn yet (flipped about the tear front at 40% of the width) and its free end curls up ~20deg, like pulled by an invisible fingertip */
+/* the pouch with its top torn open (step 1: "tear the sachet"): the front panel is torn along a ragged line from the left up to 40% of the width; the torn-off flap stays on the FRONT side and is lifted ~10deg, the darker back panel shows behind the tear */
 .how-visual .tpouch{position:relative;width:min(54%,280px);aspect-ratio:697/1045;rotate:3deg;animation:bob 5s ease-in-out infinite}
 .tpouch>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tpouch .tp-back{clip-path:polygon(0% 13.668%,3.333% 13.348%,6.667% 13.266%,10% 12.851%,13.333% 12.674%,16.667% 12.401%,20% 12.368%,23.333% 12.096%,26.667% 11.967%,30% 11.551%,33.333% 11.374%,36.667% 11.102%,40% 10.973%,40% 13.27%,36.667% 13.59%,33.333% 13.575%,30% 14.135%,26.667% 14.072%,23.333% 14.584%,20% 14.378%,16.667% 14.985%,13.333% 14.875%,10% 15.53%,6.667% 15.372%,3.333% 15.931%,0% 15.964%);filter:brightness(.8)}
 .tpouch .tp-body{clip-path:polygon(0% 15.582%,3.333% 15.548%,6.667% 14.989%,10% 15.147%,13.333% 14.492%,16.667% 14.602%,20% 13.995%,23.333% 14.201%,26.667% 13.69%,30% 13.752%,33.333% 13.193%,36.667% 13.207%,40% 12.887%,40% 0%,100% 0%,100% 100%,0% 100%)}
-.tpouch .tp-top{clip-path:polygon(0% 0%,40% 0%,40% 12.887%,36.667% 13.207%,33.333% 13.193%,30% 13.752%,26.667% 13.69%,23.333% 14.201%,20% 13.995%,16.667% 14.602%,13.333% 14.492%,10% 15.147%,6.667% 14.989%,3.333% 15.548%,0% 15.582%);transform-origin:40% 12.887%;transition:transform 1.8s cubic-bezier(.3,.7,.25,1) .3s,filter 1.8s ease .3s}
-.how-visual.in .tpouch .tp-top{transform:rotate(-20deg) rotateY(180deg);filter:brightness(1.9)}
+.tpouch .tp-top{clip-path:polygon(0% 0%,40% 0%,40% 12.887%,36.667% 13.207%,33.333% 13.193%,30% 13.752%,26.667% 13.69%,23.333% 14.201%,20% 13.995%,16.667% 14.602%,13.333% 14.492%,10% 15.147%,6.667% 14.989%,3.333% 15.548%,0% 15.582%);transform-origin:40% 12.887%;transition:transform 1.6s cubic-bezier(.3,.7,.25,1) .3s}
+.how-visual.in .tpouch .tp-top{transform:rotate(15deg)}
 @media (prefers-reduced-motion:reduce){.tpouch .tp-top{transition:none}}
 .how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
 .chip.c1{left:-2%;top:2%;rotate:-5deg}.chip.c2{right:-2%;top:2%;rotate:4deg;display:none}.chip.c3{left:50%;bottom:0;translate:-50% 0;rotate:0deg}
@@ -602,6 +603,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <div class="disc"></div>
       <span class="chip c1" data-i18n="ch1">⚡ RÝCHLO</span><span class="chip c2" data-i18n="ch2">💧 HYDRATÁCIA</span><span class="chip c3" data-i18n="ch3">🌍 VŠADE S TEBOU</span>
       <div class="tpouch" role="img" aria-label="Dunastar Electrolytes">
+        <img class="tp-back" src="img/pouch-art.png" alt="" loading="lazy">
         <img class="tp-body" src="img/pouch-art.png" alt="" loading="lazy">
         <img class="tp-top" src="img/pouch-art.png" alt="" loading="lazy">
       </div>
