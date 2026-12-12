@@ -302,15 +302,14 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .shop-visual{background:var(--black);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
 .shop-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 36px,rgba(71,197,214,.09) 36px 38px)}
 .shop-visual .pouch{width:56%;transform:rotate(-5deg);position:relative;animation:bob 5s ease-in-out infinite}
-.shop-visual .sv-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.shop-visual .pbox{position:relative;width:46%;transform:rotate(-4deg);animation:bob 5s ease-in-out infinite;container-type:inline-size}
-.shop-visual .pbox>svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(2.6cqw 2.6cqw 0 var(--cyan))}
-.plabel{position:absolute;left:14%;width:72%;top:27%;height:39%;background:#f3f6f9;border:.7cqw solid #07090a;border-radius:1.4cqw;box-shadow:1.4cqw 1.6cqw 0 rgba(0,0,0,.6);transform:rotate(-1.8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding:2cqw 2cqw 2.4cqw}
-.plabel .pl-logo{width:84%;height:auto;display:block;flex:none}
-.plabel img{height:25cqw;width:auto;max-width:90%;object-fit:contain;display:block;flex:none}
-.plabel strong{font-family:var(--wide);font-size:5cqw;text-transform:uppercase;color:#0b0c0c;line-height:1;letter-spacing:.03em;white-space:nowrap;flex:none}
-.plabel.pop{animation:lblpop .3s ease-out}
-@keyframes lblpop{from{transform:rotate(-1.8deg) scale(.9);opacity:.35}to{transform:rotate(-1.8deg) scale(1);opacity:1}}
+.shop-visual::after{content:"";position:absolute;left:50%;top:52%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(71,197,214,.16),rgba(71,197,214,0));pointer-events:none}
+.shop-visual .sv-spark{position:absolute;fill:var(--cyan);pointer-events:none;opacity:.85}
+.shop-visual .sv-spark.a{width:7%;left:11%;top:68%}
+.shop-visual .sv-spark.b{width:4.5%;right:12%;top:26%;opacity:.55}
+.shop-visual .pbox{position:relative;width:50%;aspect-ratio:639/966;animation:bob 5s ease-in-out infinite;container-type:inline-size;z-index:1}
+.shop-visual .pp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s;pointer-events:none}
+.shop-visual .pp.on{opacity:1}
+.pname{position:absolute;left:53.65%;top:77.03%;width:56%;transform:translate(-50%,-50%) rotate(-4.42deg);text-align:center;font-family:var(--wide);font-size:6cqw;text-transform:uppercase;color:#141414;line-height:1;letter-spacing:.01em;white-space:nowrap}
 .shop-visual .tag{z-index:2;position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
 .shop-visual .ph{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#7f8a8e;letter-spacing:.04em}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px 0 26px}
@@ -668,42 +667,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="wrap shop-grid">
     <div class="shop-visual rv">
       <span class="tag" data-i18n="tag">DUNASTAR · PRÁŠOK</span>
-    <svg class="sv-deco" viewBox="0 0 100 100" aria-hidden="true">
-      <g transform="rotate(-14 50 56)"><ellipse cx="50" cy="56" rx="56" ry="17" fill="none" stroke="#1f7f8a" stroke-width="5.5"/><ellipse cx="50" cy="56" rx="59.5" ry="19.4" fill="none" stroke="#f3ead4" stroke-opacity=".7" stroke-width=".6"/></g>
-      <path d="M13 17L14.3 22.7L20 24L14.3 25.3L13 31L11.7 25.3L6 24L11.7 22.7Z" fill="#47c5d6"/>
-      <path d="M87 62L87.9 66.1L92 67L87.9 67.9L87 72L86.1 67.9L82 67L86.1 66.1Z" fill="#f3ead4"/>
-      <path d="M84 16L84.7 18.8L87.5 19.5L84.7 20.2L84 23L83.3 20.2L80.5 19.5L83.3 18.8Z" fill="#47c5d6" fill-opacity=".8"/>
-    </svg>
+    <svg class="sv-spark a" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="sv-spark b" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
       <div class="pbox">
-        <svg viewBox="0 0 250 400" role="img" aria-label="Sáčok Dunastar">
-          <defs>
-            <clipPath id="pbClip"><path id="pbShape" d="M30 10H220Q236 10 236 26V54L229 62L236 70V82Q243 230 236 366Q236 390 214 390H36Q14 390 14 366Q7 230 14 82V70L21 62L14 54V26Q14 10 30 10Z"/></clipPath>
-            <pattern id="pbHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="5" height="5" fill="none"/><path d="M0 0V5" stroke="#000" stroke-opacity=".55" stroke-width="1.4"/></pattern>
-          </defs>
-          <use href="#pbShape" fill="none" stroke="#f4f1e6" stroke-width="12" stroke-linejoin="round"/>
-          <use href="#pbShape" fill="#15181a"/>
-          <g clip-path="url(#pbClip)">
-            <path d="M14 96Q34 96 44 108V352Q30 366 14 366Z" fill="#252a2d"/>
-            <path d="M14 100Q26 100 34 108V344" fill="none" stroke="#3a4146" stroke-width="2" stroke-linecap="round"/>
-            <path d="M210 90Q226 100 236 96V372H196Q214 300 210 90Z" fill="#0b0d0e"/>
-            <path d="M200 110Q220 130 236 124V360H190Q208 280 200 110Z" fill="url(#pbHatch)" opacity=".7"/>
-            <path d="M14 340Q125 372 236 340V390H14Z" fill="#0b0d0e"/>
-            <path d="M14 352Q125 384 236 352V390H14Z" fill="url(#pbHatch)" opacity=".8"/>
-            <rect x="0" y="0" width="250" height="52" fill="#0e1011"/>
-            <path d="M14 20H236M14 30H236M14 40H236" stroke="#262b2e" stroke-width="2"/>
-            <path d="M0 52H250" stroke="#000" stroke-width="3"/>
-            <path d="M14 64H236" stroke="#000" stroke-width="2.4"/>
-            <path d="M14 68H236M14 82H236" stroke="#434a4f" stroke-width="3" stroke-linecap="round"/>
-            <path d="M14 75H236" stroke="#000" stroke-width="3"/>
-            <path d="M14 88H236" stroke="#000" stroke-opacity=".8" stroke-width="2.4"/>
-            <path d="M44 100Q74 120 60 150M200 98Q176 116 186 148M52 336Q92 322 130 334M168 330Q200 322 214 338" fill="none" stroke="#39414a" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <use href="#pbShape" fill="none" stroke="#050606" stroke-width="4.4" stroke-linejoin="round"/>
-        </svg>
-        <div class="plabel" id="plabel">
-          <svg class="pl-logo" viewBox="0 0 112 36" aria-hidden="true"><text x="1" y="19" font-family="Archivo Black,Arial Black,sans-serif" font-size="19" fill="#0b0c0c">DUNA</text><path transform="translate(55.5 3.5) scale(.15)" d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z" fill="#2b9cd8"/><text x="72" y="19" font-family="Archivo Black,Arial Black,sans-serif" font-size="19" fill="#0b0c0c">TAR</text><text x="56" y="32" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="8.4" fill="#2b9cd8" letter-spacing="1.5">ELECTROLYTES</text></svg>
-          <img id="plimg" src="img/blueberry.png" alt=""><strong id="pltxt" data-i18n="fl1">Čučoriedka</strong>
-        </div>
+        <img class="pp on" data-pp="blueberry" src="img/pouch-blueberry.png" alt="Dunastar Electrolytes">
+        <img class="pp" data-pp="passion" data-src="img/pouch-passion.png" alt="Dunastar Electrolytes">
+        <img class="pp" data-pp="peach" data-src="img/pouch-peach.png" alt="Dunastar Electrolytes">
+        <strong class="pname" id="pltxt" data-i18n="fl1">Čučoriedka</strong>
       </div>
     </div>
     <div>
@@ -1000,11 +970,10 @@ function pick(b){
   if(!b.classList.contains('on')){setQty(1);clearNote()} // new flavor: start again from 1
   document.querySelectorAll('#opts .opt').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});
   b.classList.add('on');b.setAttribute('aria-checked','true');
-  // the white flavour label on the pouch follows the selection
-  const key={blueberry:'fl1',passion:'fl2',peach:'fl3'}[b.dataset.pkg],pl=document.getElementById('plabel');
-  document.getElementById('plimg').src='img/'+b.dataset.pkg+'.png';
+  // the pouch photo + its name follow the selected flavour
+  const key={blueberry:'fl1',passion:'fl2',peach:'fl3'}[b.dataset.pkg];
+  document.querySelectorAll('.shop-visual .pp').forEach(i=>{if(i.dataset.src&&!i.src)i.src=i.dataset.src;i.classList.toggle('on',i.dataset.pp===b.dataset.pkg)});
   const pt=document.getElementById('pltxt');pt.dataset.i18n=key;pt.textContent=t(key);
-  pl.classList.remove('pop');void pl.offsetWidth;pl.classList.add('pop');
 }
 document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
   if(b.classList.contains('out'))return; // sold out
@@ -1103,6 +1072,7 @@ function refreshStock(){loadStock().then(s=>{if(s){stock=s;renderStock()}})}
 refreshStock();
 addEventListener('pageshow',e=>{if(e.persisted)refreshStock()});
 
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.shop-visual .pp[data-src]').forEach(i=>{if(!i.src)i.src=i.dataset.src}),600));
 applyLang(lang);
 </script>
 </body>
