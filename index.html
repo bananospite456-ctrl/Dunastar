@@ -302,7 +302,10 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .shop-visual{background:var(--black);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
 .shop-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 36px,rgba(71,197,214,.09) 36px 38px)}
 .shop-visual .pouch{width:56%;transform:rotate(-5deg);position:relative;animation:bob 5s ease-in-out infinite}
-.shop-visual .tag{position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
+.shop-visual .pp-box{position:absolute;top:8%;bottom:8%;left:50%;aspect-ratio:3/5;transform:translateX(-50%) rotate(-4deg);animation:bob 5s ease-in-out infinite}
+.shop-visual .pp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:14px;opacity:0;transition:opacity .35s;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55));pointer-events:none}
+.shop-visual .pp.on{opacity:1}
+.shop-visual .tag{z-index:2;position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
 .shop-visual .ph{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#7f8a8e;letter-spacing:.04em}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px 0 26px}
 .opt{border:3px solid var(--black);border-radius:20px;padding:20px;cursor:pointer;transition:.2s;background:var(--white);text-align:left;font-family:var(--body);color:var(--black)}
@@ -659,7 +662,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="wrap shop-grid">
     <div class="shop-visual rv">
       <span class="tag" data-i18n="tag">DUNASTAR · PRÁŠOK</span>
-      <svg class="pouch" viewBox="0 0 260 320"><use href="#sachet"/></svg>
+      <div class="pp-box">
+        <img class="pp on" data-pp="blueberry" src="img/pouch-blueberry.jpg" alt="Dunastar Electrolytes – čučoriedka / áfonya">
+        <img class="pp" data-pp="passion" src="img/pouch-passion.jpg" alt="Dunastar Electrolytes – maracuja">
+        <img class="pp" data-pp="peach" src="img/pouch-peach.jpg" alt="Dunastar Electrolytes – broskyňa / őszibarack">
+      </div>
     </div>
     <div>
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="b_eye">Objednaj si</span></div>
@@ -955,6 +962,7 @@ function pick(b){
   if(!b.classList.contains('on')){setQty(1);clearNote()} // new flavor: start again from 1
   document.querySelectorAll('#opts .opt').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});
   b.classList.add('on');b.setAttribute('aria-checked','true');
+  document.querySelectorAll('.shop-visual .pp').forEach(i=>i.classList.toggle('on',i.dataset.pp===b.dataset.pkg)); // photo follows the flavor
 }
 document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{
   if(b.classList.contains('out'))return; // sold out
