@@ -298,7 +298,8 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .shop{background:var(--white);color:var(--black);padding:clamp(70px,10vw,140px) 0}
 .shop .eyebrow{color:var(--cyan-d)}
 .shop h2 em{color:var(--cyan-d)}
-.shop-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.shop-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.shop-grid .shop-visual{order:2} /* picture on the right, order form on the left (desktop) */
 .shop-visual{background:var(--black);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
 .shop-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 36px,rgba(71,197,214,.09) 36px 38px)}
 .shop-visual .pouch{width:56%;transform:rotate(-5deg);position:relative;animation:bob 5s ease-in-out infinite}
@@ -389,6 +390,7 @@ footer .giant svg{width:.66em;height:.95em;color:var(--cyan);animation:zap 3.2s 
 @media (max-width:1150px){.tagline{display:none}.stage{grid-template-columns:1fr auto 1fr}}
 @media (max-width:900px){
   .what-grid,.how-grid,.shop-grid,.about-grid{grid-template-columns:1fr;gap:36px}
+  .shop-grid .shop-visual{order:0}
   .cards{grid-template-columns:1fr}
   .how-visual{min-height:420px}
   .pills .pill.alt,.pills .burst{display:none}
