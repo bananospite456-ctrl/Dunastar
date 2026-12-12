@@ -331,7 +331,9 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 
 .about{background:var(--black);padding:clamp(70px,10vw,140px) 0}
 .about-grid>div{max-width:780px}
-.about p.lead{margin-top:24px}
+.about p.lead{margin-top:24px;max-width:680px}
+.about h3{font-family:var(--wide);font-weight:400;font-size:clamp(18px,2vw,24px);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:44px 0 0}
+.about h3+p.lead{margin-top:12px}
 
 .faq{background:var(--cyan);color:var(--black);padding:clamp(70px,9vw,120px) 0}
 .faq .eyebrow{color:var(--black)}
@@ -697,6 +699,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <div>
       <div class="eyebrow rv"><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><span data-i18n="a_eye">O nás</span></div>
       <h2 class="rv" data-i18n="a_h2">Sme <em>študenti.</em></h2>
+      <p class="lead rv" data-i18n="a_p1">Sme Dunastar, študentská firma, ktorú sme založili v rámci programu Aplikovaná ekonómia od JA Slovensko. Sme študenti gymnázia na Dunajskej ulici a počas školského roka si na vlastnej koži vyskúšame, aké je to naozaj podnikať: od nápadu cez výrobu a marketing až po predaj a záverečné vyúčtovanie.</p>
+      <h3 class="rv" data-i18n="a_h3a">Čo ponúkame</h3>
+      <p class="lead rv" data-i18n="a_p2">Predávame elektrolytový prášok, ktorý vám jednoducho pomôže doplniť tekutiny a minerály pri športe, v horúcich dňoch alebo počas dlhého učenia. Stačí ho rozmiešať vo vode a môžete pokračovať.</p>
+      <h3 class="rv" data-i18n="a_h3b">Prečo práve elektrolyty</h3>
+      <p class="lead rv" data-i18n="a_p3">Mnohí z nás športujú a vieme, aké ľahké je zabudnúť na pitný režim. Chceli sme ponúknuť produkt, ktorý je praktický, cenovo dostupný a zmestí sa do každej tašky.</p>
+      <h3 class="rv" data-i18n="a_h3c">Náš tím</h3>
+      <p class="lead rv" data-i18n="a_p4">*[DOPLNIŤ: členovia tímu]</p>
     </div>
   </div>
 </section>
@@ -782,6 +791,10 @@ sk:{
   note_err:'Niečo sa pokazilo, skús to prosím znova.',
   low:'Len {n} ks',out:'Vypredané',stock_max:'Toľko kusov už nemáme na sklade.',all_out:'Momentálne je všetko vypredané.',
   a_eye:'O nás',a_h2:'Sme <em>študenti.</em>',
+  a_p1:'Sme Dunastar, študentská firma, ktorú sme založili v rámci programu Aplikovaná ekonómia od JA Slovensko. Sme študenti gymnázia na Dunajskej ulici a počas školského roka si na vlastnej koži vyskúšame, aké je to naozaj podnikať: od nápadu cez výrobu a marketing až po predaj a záverečné vyúčtovanie.',
+  a_h3a:'Čo ponúkame',a_p2:'Predávame elektrolytový prášok, ktorý vám jednoducho pomôže doplniť tekutiny a minerály pri športe, v horúcich dňoch alebo počas dlhého učenia. Stačí ho rozmiešať vo vode a môžete pokračovať.',
+  a_h3b:'Prečo práve elektrolyty',a_p3:'Mnohí z nás športujú a vieme, aké ľahké je zabudnúť na pitný režim. Chceli sme ponúknuť produkt, ktorý je praktický, cenovo dostupný a zmestí sa do každej tašky.',
+  a_h3c:'Náš tím',a_p4:'*[DOPLNIŤ: členovia tímu]',
   f_eye:'Časté otázky',f_h2:'Máš <em>otázky?</em>',
   q1:'Čo presne obsahuje elektrolytový prášok?',a1:'Jeden sáčok (10 g) obsahuje magnézium, vitamín C, draslík, zinok a ďalšie B-vitamíny. Všetky výživové údaje nájdeš v tabuľke vyššie.',
   q2:'Ako si ho môžem objednať?',a2:'Vyber príchuť a počet, daj to do košíka a v košíku zadaj meno a kontakt. Odber je osobný, s podrobnosťami sa ti ozveme.',
@@ -829,6 +842,10 @@ hu:{
   note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
   low:'Csak {n} db',out:'Elfogyott',stock_max:'Ennyi már nincs készleten.',all_out:'Jelenleg minden íz elfogyott.',
   a_eye:'Rólunk',a_h2:'Diákok <em>vagyunk.</em>',
+  a_p1:'Mi vagyunk a Dunastar, egy diákvállalkozás, amelyet a JA Slovensko Aplikovaná ekonómia programjának keretében alapítottunk. A Dunajská utcai gimnázium diákjai vagyunk, és a tanév során a saját bőrünkön tapasztaljuk meg, milyen vállalkozni: az ötlettől a gyártáson és a marketingen át az értékesítésig és a záró elszámolásig.',
+  a_h3a:'Amit kínálunk',a_p2:'Elektrolitport árulunk, amely egyszerűen segít pótolni a folyadékot és az ásványi anyagokat sportolás közben, forró napokon vagy hosszú tanulás alatt. Elég vízben elkeverni, és mehetsz tovább.',
+  a_h3b:'Miért pont elektrolit',a_p3:'Sokan közülünk sportolnak, és tudjuk, milyen könnyű megfeledkezni az ivásról. Olyan terméket akartunk, ami praktikus, megfizethető, és belefér minden táskába.',
+  a_h3c:'Csapatunk',a_p4:'*[KITÖLTENDŐ: csapattagok]',
   f_eye:'Gyakori kérdések',f_h2:'Van még <em>kérdésed?</em>',
   q1:'Mit tartalmaz pontosan az elektrolitpor?',a1:'Egy tasak (10 g) magnéziumot, C-vitamint, káliumot, cinket és további B-vitaminokat tartalmaz. A teljes tápértéktáblázatot fent találod.',
   q2:'Hogyan tudok rendelni?',a2:'Válaszd ki az ízt és a darabszámot, tedd a kosárba, majd a kosárban add meg a nevedet és az elérhetőségedet. Az átvétel személyesen történik, a részletekkel keresünk.',
