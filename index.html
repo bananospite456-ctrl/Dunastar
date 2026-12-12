@@ -302,13 +302,14 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .shop-visual{background:var(--black);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
 .shop-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 36px,rgba(71,197,214,.09) 36px 38px)}
 .shop-visual .pouch{width:56%;transform:rotate(-5deg);position:relative;animation:bob 5s ease-in-out infinite}
-.shop-visual .pbox{position:relative;width:50%;transform:rotate(-4deg);animation:bob 5s ease-in-out infinite;container-type:inline-size;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))}
-.shop-visual .pbox svg{display:block;width:100%;height:auto}
-.plabel{position:absolute;left:17%;width:66%;top:50%;height:30%;background:linear-gradient(135deg,#fdfefe,#e6ecf0);border:.5cqw solid #0d0e0f;border-radius:1.4cqw;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.55);transform:rotate(-1.5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw}
-.plabel img{height:26cqw;width:auto;max-width:90%;object-fit:contain;display:block}
-.plabel strong{font-family:var(--wide);font-size:5.4cqw;text-transform:uppercase;color:var(--black);line-height:1;letter-spacing:.02em;white-space:nowrap}
+.shop-visual .sv-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shop-visual .pbox{position:relative;width:50%;transform:rotate(-4deg);animation:bob 5s ease-in-out infinite;container-type:inline-size}
+.shop-visual .pbox svg{display:block;width:100%;height:auto;overflow:visible}
+.plabel{position:absolute;left:14%;width:72%;top:47.5%;height:40%;background:#f6efdc;border-radius:5cqw 5cqw 4cqw 4cqw;box-shadow:inset 0 1.4cqw 2cqw rgba(0,0,0,.28),inset 0 0 0 .5cqw rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;padding-top:1cqw}
+.plabel img{height:36cqw;width:auto;max-width:92%;object-fit:contain;display:block}
+.plabel strong{font-family:var(--wide);font-size:5.8cqw;text-transform:uppercase;color:#141515;line-height:1;letter-spacing:.02em;white-space:nowrap}
 .plabel.pop{animation:lblpop .3s ease-out}
-@keyframes lblpop{from{transform:rotate(-1.5deg) scale(.88);opacity:.35}to{transform:rotate(-1.5deg) scale(1);opacity:1}}
+@keyframes lblpop{from{transform:scale(.9);opacity:.35}to{transform:scale(1);opacity:1}}
 .shop-visual .tag{z-index:2;position:absolute;top:22px;left:22px;font-family:var(--wide);font-size:12px;letter-spacing:.1em;background:var(--cyan);color:var(--black);padding:8px 14px;border-radius:999px}
 .shop-visual .ph{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#7f8a8e;letter-spacing:.04em}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px 0 26px}
@@ -666,37 +667,36 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="wrap shop-grid">
     <div class="shop-visual rv">
       <span class="tag" data-i18n="tag">DUNASTAR · PRÁŠOK</span>
+    <svg class="sv-deco" viewBox="0 0 100 100" aria-hidden="true">
+      <g transform="rotate(-14 50 56)"><ellipse cx="50" cy="56" rx="56" ry="17" fill="none" stroke="#1f7f8a" stroke-width="5.5"/><ellipse cx="50" cy="56" rx="59.5" ry="19.4" fill="none" stroke="#f3ead4" stroke-opacity=".7" stroke-width=".6"/></g>
+      <ellipse cx="50" cy="89" rx="29" ry="3.4" fill="#0d4a53"/>
+      <path d="M13 17L14.3 22.7L20 24L14.3 25.3L13 31L11.7 25.3L6 24L11.7 22.7Z" fill="#47c5d6"/>
+      <path d="M87 62L87.9 66.1L92 67L87.9 67.9L87 72L86.1 67.9L82 67L86.1 66.1Z" fill="#f3ead4"/>
+      <path d="M84 16L84.7 18.8L87.5 19.5L84.7 20.2L84 23L83.3 20.2L80.5 19.5L83.3 18.8Z" fill="#47c5d6" fill-opacity=".8"/>
+    </svg>
       <div class="pbox">
         <svg viewBox="0 0 260 400" role="img" aria-label="Sáčok Dunastar">
           <defs>
-            <linearGradient id="pbBody" x1="0" x2="1"><stop offset="0" stop-color="#2d3032"/><stop offset=".3" stop-color="#151617"/><stop offset=".72" stop-color="#0a0a0b"/><stop offset="1" stop-color="#1d1f20"/></linearGradient>
-            <linearGradient id="pbSheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <linearGradient id="pbEdge" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
-            <pattern id="pbSeal" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="4" fill="#0d0e0f"/><rect y="2" width="6" height="1" fill="#1c1e20"/></pattern>
-            <clipPath id="pbClip"><path id="pbShape" d="M40 10H220Q246 10 246 36V56L237 64L246 72V364Q246 390 220 390H40Q14 390 14 364V72L23 64L14 56V36Q14 10 40 10Z"/></clipPath>
+            <linearGradient id="pbBody" x1="0" x2="1"><stop offset="0" stop-color="#2a2b2b"/><stop offset=".28" stop-color="#1b1c1c"/><stop offset=".75" stop-color="#141515"/><stop offset="1" stop-color="#222323"/></linearGradient>
+            <clipPath id="pbClip"><path id="pbShape" d="M50 8H210Q232 8 232 30V54L242 62V372Q242 392 222 392H38Q18 392 18 372V62L28 54V30Q28 8 50 8Z"/></clipPath>
           </defs>
+          <use href="#pbShape" fill="none" stroke="#f3ead4" stroke-width="9" stroke-linejoin="round"/>
           <g clip-path="url(#pbClip)">
-            <rect x="0" y="0" width="260" height="400" fill="url(#pbBody)"/>
-            <rect x="0" y="0" width="260" height="55" fill="url(#pbSeal)"/>
-            <path d="M0 55H260" stroke="#000" stroke-opacity=".7" stroke-width="2"/>
-            <path d="M0 57H260" stroke="#fff" stroke-opacity=".08" stroke-width="1.2"/>
-            <rect x="0" y="66" width="260" height="22" fill="#101112"/>
-            <path d="M0 70H260M0 84H260" stroke="#3b3f42" stroke-width="2.2"/>
-            <path d="M0 77H260" stroke="#000" stroke-opacity=".75" stroke-width="2"/>
-            <path d="M0 90H260" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
-            <path d="M18 102H52L40 352H18Z" fill="url(#pbSheen)"/>
-            <rect x="222" y="60" width="30" height="340" fill="url(#pbEdge)"/>
-            <path d="M30 112Q80 126 140 118M52 330Q120 314 214 326M206 104Q192 168 208 238" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2" stroke-linecap="round"/>
-            <path d="M14 352Q130 378 246 352" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>
-            <rect x="0" y="372" width="260" height="30" fill="url(#pbSeal)"/>
-            <path d="M0 372H260" stroke="#000" stroke-opacity=".7" stroke-width="2"/>
-            <path d="M0 374H260" stroke="#fff" stroke-opacity=".07" stroke-width="1.2"/>
-            <text x="38" y="140" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">DUNA</text>
-            <path transform="translate(131 110) scale(.2)" d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z" fill="#47c5d6"/>
-            <text x="156" y="140" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">TAR</text>
-            <text x="130" y="164" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="13.5" fill="#47c5d6" letter-spacing="3">ELECTROLYTES</text>
+            <rect width="260" height="400" fill="url(#pbBody)"/>
+            <rect x="0" y="0" width="260" height="62" fill="#101111"/>
+            <path d="M28 14 H232M28 18.5 H232M28 23 H232M28 27.5 H232M28 32 H232M28 36.5 H232M28 41 H232M28 45.5 H232M28 50 H232M28 54.5 H232" stroke="#2f3131" stroke-width="1.5" fill="none"/>
+            <path d="M0 62H260" stroke="#000" stroke-opacity=".7" stroke-width="2.5"/>
+            <path d="M18 68Q130 64 242 68M18 76Q130 72 242 76M18 84Q130 80 242 84" fill="none" stroke="#f3ead4" stroke-opacity=".85" stroke-width="1.6"/>
+            <path d="M18 70Q130 66 242 70M18 78Q130 74 242 78M18 86Q130 82 242 86" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1.6"/>
+            <path d="M18 96H44L36 380H18Z" fill="#fff" fill-opacity=".05"/>
+            <path d="M32 96L28 380M226 96L230 380" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+            <path d="M18 366Q130 384 242 366" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>
+            <text x="38" y="132" font-family="Archivo Black,Arial Black,sans-serif" font-size="31" fill="#f3ead4">DUNA</text>
+            <path transform="translate(133 103) scale(.2)" d="M66 0 L6 80 H42 L26 140 L94 52 H56 Z" fill="#47c5d6"/>
+            <text x="158" y="132" font-family="Archivo Black,Arial Black,sans-serif" font-size="31" fill="#f3ead4">TAR</text>
+            <text x="130" y="158" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="14" fill="#47c5d6" letter-spacing="3">ELECTROLYTES</text>
           </g>
-          <use href="#pbShape" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6"/>
+          <use href="#pbShape" fill="none" stroke="#0a0b0b" stroke-width="3.4" stroke-linejoin="round"/>
         </svg>
         <div class="plabel" id="plabel"><img id="plimg" src="img/blueberry.png" alt=""><strong id="pltxt" data-i18n="fl1">Čučoriedka</strong></div>
       </div>
