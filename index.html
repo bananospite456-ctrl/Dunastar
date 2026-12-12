@@ -226,23 +226,35 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .how-visual{position:relative;display:grid;place-items:center;min-height:560px;padding:50px 0}
 .how-visual .disc{position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:var(--white)}
 .how-visual .disc::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed var(--black);animation:spin 40s linear infinite}
-/* the pouch with its top torn open (step 1: "tear the sachet"): the torn flap is cut into 6 slices that fold up one after another and curl back at the tip, so it bends like a peeled strip instead of standing up stiffly */
+/* the pouch with its top torn open (step 1: "tear the sachet"): the torn-off strip is cut into 12 thin slices that fold back one after another about the tear front (40% of the width), so it peels back over the part that is not torn yet, like pulled by an invisible fingertip */
 .how-visual .tpouch{position:relative;width:min(54%,280px);aspect-ratio:697/1045;rotate:3deg;animation:bob 5s ease-in-out infinite}
 .tpouch>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tpouch .tp-body{clip-path:polygon(0% 15.582%,3.333% 15.548%,6.667% 14.989%,10% 15.147%,13.333% 14.492%,16.667% 14.602%,20% 13.995%,23.333% 14.201%,26.667% 13.69%,30% 13.752%,33.333% 13.193%,36.667% 13.207%,40% 12.887%,40% 0%,100% 0%,100% 100%,0% 100%)}
-.tpouch .tp-top{transition:transform 1.6s cubic-bezier(.25,.8,.25,1)}
-.tpouch .tp-top.t0{clip-path:polygon(33.333% 0%,40% 0%,40% 12.887%,36.667% 13.207%,33.333% 13.193%);transform-origin:40% 12.887%;transition-delay:0.4s}
-.how-visual.in .tpouch .tp-top.t0{transform:translate(0%,0%) rotate(5deg)}
-.tpouch .tp-top.t1{clip-path:polygon(26.667% 0%,33.764% 0%,33.764% 13.193%,33.333% 13.193%,30% 13.752%,26.667% 13.69%);transform-origin:33.333% 13.193%;transition-delay:0.47s}
-.how-visual.in .tpouch .tp-top.t1{transform:translate(-0.015%,-0.389%) rotate(11deg)}
-.tpouch .tp-top.t2{clip-path:polygon(20% 0%,27.097% 0%,27.097% 13.69%,26.667% 13.69%,23.333% 14.201%,20% 13.995%);transform-origin:26.667% 13.69%;transition-delay:0.54s}
-.how-visual.in .tpouch .tp-top.t2{transform:translate(-0.034%,-1.246%) rotate(17deg)}
-.tpouch .tp-top.t3{clip-path:polygon(13.333% 0%,20.43% 0%,20.43% 13.995%,20% 13.995%,16.667% 14.602%,13.333% 14.492%);transform-origin:20% 13.995%;transition-delay:0.61s}
-.how-visual.in .tpouch .tp-top.t3{transform:translate(0.123%,-2.56%) rotate(20deg)}
-.tpouch .tp-top.t4{clip-path:polygon(6.667% 0%,13.764% 0%,13.764% 14.492%,13.333% 14.492%,10% 15.147%,6.667% 14.989%);transform-origin:13.333% 14.492%;transition-delay:0.68s}
-.how-visual.in .tpouch .tp-top.t4{transform:translate(0.27%,-4.11%) rotate(17deg)}
-.tpouch .tp-top.t5{clip-path:polygon(0% 0%,7.097% 0%,7.097% 14.989%,6.667% 14.989%,3.333% 15.548%,0% 15.582%);transform-origin:6.667% 14.989%;transition-delay:0.75s}
-.how-visual.in .tpouch .tp-top.t5{transform:translate(0.344%,-5.432%) rotate(10deg)}
+.tpouch .tp-top{transition:transform 1.8s cubic-bezier(.3,.7,.25,1)}
+.tpouch .tp-top.t0{clip-path:polygon(36.667% 0%,40% 0%,40% 12.887%,36.667% 13.207%);transform-origin:40% 12.887%;transition-delay:0.25s}
+.how-visual.in .tpouch .tp-top.t0{transform:translate(0%,0%) rotateY(178deg);filter:brightness(2.3)}
+.tpouch .tp-top.t1{clip-path:polygon(33.333% 0%,37.025% 0%,37.025% 13.207%,36.667% 13.207%,33.333% 13.193%);transform-origin:36.667% 13.207%;transition-delay:0.3s}
+.how-visual.in .tpouch .tp-top.t1{transform:translate(6.665%,-0.06%) rotateY(176.6deg);filter:brightness(2.3)}
+.tpouch .tp-top.t2{clip-path:polygon(30% 0%,33.692% 0%,33.692% 13.193%,33.333% 13.193%,30% 13.752%);transform-origin:33.333% 13.193%;transition-delay:0.35s}
+.how-visual.in .tpouch .tp-top.t2{transform:translate(13.325%,-0.25%) rotateY(174deg);filter:brightness(2.3)}
+.tpouch .tp-top.t3{clip-path:polygon(26.667% 0%,30.359% 0%,30.359% 13.752%,30% 13.752%,26.667% 13.69%);transform-origin:30% 13.752%;transition-delay:0.4s}
+.how-visual.in .tpouch .tp-top.t3{transform:translate(19.974%,-0.56%) rotateY(170.6deg);filter:brightness(2.3)}
+.tpouch .tp-top.t4{clip-path:polygon(23.333% 0%,27.025% 0%,27.025% 13.69%,26.667% 13.69%,23.333% 14.201%);transform-origin:26.667% 13.69%;transition-delay:0.45s}
+.how-visual.in .tpouch .tp-top.t4{transform:translate(26.596%,-0.99%) rotateY(166.6deg);filter:brightness(2.3)}
+.tpouch .tp-top.t5{clip-path:polygon(20% 0%,23.692% 0%,23.692% 14.201%,23.333% 14.201%,20% 13.995%);transform-origin:23.333% 14.201%;transition-delay:0.5s}
+.how-visual.in .tpouch .tp-top.t5{transform:translate(33.172%,-1.55%) rotateY(162.1deg);filter:brightness(2.3)}
+.tpouch .tp-top.t6{clip-path:polygon(16.667% 0%,20.359% 0%,20.359% 13.995%,20% 13.995%,16.667% 14.602%);transform-origin:20% 13.995%;transition-delay:0.55s}
+.how-visual.in .tpouch .tp-top.t6{transform:translate(39.677%,-2.23%) rotateY(157.1deg);filter:brightness(2.3)}
+.tpouch .tp-top.t7{clip-path:polygon(13.333% 0%,17.025% 0%,17.025% 14.602%,16.667% 14.602%,13.333% 14.492%);transform-origin:16.667% 14.602%;transition-delay:0.6s}
+.how-visual.in .tpouch .tp-top.t7{transform:translate(46.081%,-3.04%) rotateY(151.6deg);filter:brightness(2.3)}
+.tpouch .tp-top.t8{clip-path:polygon(10% 0%,13.692% 0%,13.692% 14.492%,13.333% 14.492%,10% 15.147%);transform-origin:13.333% 14.492%;transition-delay:0.65s}
+.how-visual.in .tpouch .tp-top.t8{transform:translate(52.346%,-3.97%) rotateY(145.7deg);filter:brightness(2.3)}
+.tpouch .tp-top.t9{clip-path:polygon(6.667% 0%,10.359% 0%,10.359% 15.147%,10% 15.147%,6.667% 14.989%);transform-origin:10% 15.147%;transition-delay:0.7s}
+.how-visual.in .tpouch .tp-top.t9{transform:translate(58.433%,-5.02%) rotateY(139.5deg);filter:brightness(2.3)}
+.tpouch .tp-top.t10{clip-path:polygon(3.333% 0%,7.025% 0%,7.025% 14.989%,6.667% 14.989%,3.333% 15.548%);transform-origin:6.667% 14.989%;transition-delay:0.75s}
+.how-visual.in .tpouch .tp-top.t10{transform:translate(64.301%,-6.2%) rotateY(132.9deg);filter:brightness(2.3)}
+.tpouch .tp-top.t11{clip-path:polygon(0% 0%,3.692% 0%,3.692% 15.548%,3.333% 15.548%,0% 15.582%);transform-origin:3.333% 15.548%;transition-delay:0.8s}
+.how-visual.in .tpouch .tp-top.t11{transform:translate(69.904%,-7.5%) rotateY(126deg);filter:brightness(2.3)}
 @media (prefers-reduced-motion:reduce){.tpouch .tp-top{transition:none}}
 .how-visual .chip{position:absolute;font-family:var(--wide);font-size:13px;letter-spacing:.05em;background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:4px 4px 0 var(--black);color:var(--black)}
 .chip.c1{left:-2%;top:2%;rotate:-5deg}.chip.c2{right:-2%;top:2%;rotate:4deg;display:none}.chip.c3{left:50%;bottom:0;translate:-50% 0;rotate:0deg}
@@ -620,6 +632,12 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
         <img class="tp-top t3" src="img/pouch-art.png" alt="" loading="lazy">
         <img class="tp-top t4" src="img/pouch-art.png" alt="" loading="lazy">
         <img class="tp-top t5" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t6" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t7" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t8" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t9" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t10" src="img/pouch-art.png" alt="" loading="lazy">
+        <img class="tp-top t11" src="img/pouch-art.png" alt="" loading="lazy">
       </div>
     </div>
   </div>
