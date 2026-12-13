@@ -359,6 +359,13 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .mcard h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
 .mprice{font-family:var(--display);font-size:34px;line-height:1}
 .msizes{display:flex;flex-wrap:wrap;gap:8px}
+.mcolors{display:flex;flex-wrap:wrap;gap:8px}
+.mcol{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--black);background:var(--white);color:var(--black);border-radius:999px;height:44px;padding:0 14px 0 10px;font-family:var(--wide);font-size:12px;cursor:pointer;transition:.2s}
+.mcol i{width:20px;height:20px;border-radius:50%;border:2px solid var(--black);background:var(--sw,#ccc);flex:none}
+.mcol:hover{background:var(--cyan-l)}
+.mcol[aria-checked="true"]{background:var(--black);color:var(--cyan)}
+.mcol[aria-checked="true"] i{border-color:var(--cyan)}
+.mlbl{font-family:var(--wide);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 -4px}
 .msz{border:3px solid var(--black);background:var(--white);color:var(--black);border-radius:999px;min-width:50px;height:44px;padding:0 12px;font-family:var(--wide);font-size:13px;cursor:pointer;transition:.2s}
 .msz:hover{background:var(--cyan-l)}
 .msz[aria-checked="true"]{background:var(--black);color:var(--cyan)}
@@ -894,7 +901,7 @@ sk:{
   b_eye:'Objednaj si',b_h2:'Daj si<br><em>svoj</em> boost.',
   cart_aria:'Košík',qty:'Množstvo',
   add:'DO KOŠÍKA',viewcart:'Zobraziť košík →',added:'⚡ Pridané do košíka.',
-  m_eye:'Školský merch',m_h2:'Náš <em>merch.</em>',m_lead:'Vyber si veľkosť a daj to do košíka. Merch objednávaš spolu s práškom, v tom istom košíku.',m_pick:'Najprv vyber veľkosť.',m_size:'Veľkosť',m_piece:'ks',
+  m_eye:'Školský merch',m_h2:'Náš <em>merch.</em>',m_lead:'Vyber si veľkosť a daj to do košíka. Merch objednávaš spolu s práškom, v tom istom košíku.',m_pick:'Najprv vyber veľkosť.',m_pickc:'Vyber aj farbu.',m_size:'Veľkosť',m_color:'Farba',m_piece:'ks',
   note_err:'Niečo sa pokazilo, skús to prosím znova.',
   low:'Len {n} ks',out:'Vypredané',stock_max:'Toľko kusov už nemáme na sklade.',all_out:'Momentálne je všetko vypredané.',
   a_eye:'O nás',a_h2:'Sme <em>študenti.</em>',
@@ -949,7 +956,7 @@ hu:{
   b_eye:'Rendelés',b_h2:'Adj magadnak<br>egy <em>saját</em><br>löketet.',
   cart_aria:'Kosár',qty:'Darab',
   add:'KOSÁRBA',viewcart:'Kosár megnyitása →',added:'⚡ A kosárba tetted.',
-  m_eye:'Iskolai merch',m_h2:'A mi <em>merchünk.</em>',m_lead:'Válaszd ki a méretet, és tedd a kosárba. A merchet a porral együtt, ugyanabban a kosárban rendelheted.',m_pick:'Előbb válassz méretet.',m_size:'Méret',m_piece:'db',
+  m_eye:'Iskolai merch',m_h2:'A mi <em>merchünk.</em>',m_lead:'Válaszd ki a méretet, és tedd a kosárba. A merchet a porral együtt, ugyanabban a kosárban rendelheted.',m_pick:'Előbb válassz méretet.',m_pickc:'Válassz színt is.',m_size:'Méret',m_color:'Szín',m_piece:'db',
   note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
   low:'Csak {n} db',out:'Elfogyott',stock_max:'Ennyi már nincs készleten.',all_out:'Jelenleg minden íz elfogyott.',
   a_eye:'Rólunk',a_h2:'Diákok <em>vagyunk.</em>',
@@ -1176,7 +1183,7 @@ function renderStock(){
   else if(document.getElementById('note').dataset.i18n==='all_out')clearNote();
 }
 // ---- school merch: stays hidden unless the sheet switch is on (the sheet script reports it with the stock) ----
-let merchOpen=false;const mSel={}; // mSel[id] = size picked on the card
+let merchOpen=false;const mSel={},mCol={}; // mSel[id] = size picked on the card
 const mMoney=n=>n.toFixed(2).replace('.',',')+' €';
 const mEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function mNote(key,cls){const n=document.getElementById('mnote');n.className='note'+(cls?' '+cls:'');n.textContent=key?t(key):''}
@@ -1188,11 +1195,18 @@ function renderMerch(){
   g.innerHTML=items.map(it=>{
     const nm=mEsc(it.name[lang]||it.name.sk||it.id);
     const pic=it.img?`<img src="${mEsc(it.img)}" alt="${nm}">`:`<svg viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg>`;
-    const sizes=(it.sizes&&it.sizes.length)?`<div class="msizes" role="radiogroup" aria-label="${t('m_size')}">`+it.sizes.map(z=>`<button type="button" class="msz" role="radio" aria-checked="${mSel[it.id]===z}" data-id="${it.id}" data-size="${mEsc(z)}">${mEsc(z)}</button>`).join('')+`</div>`:'';
-    return `<article class="mcard"><div class="mimg">${pic}</div><h3>${nm}</h3><div class="mprice">${mMoney(it.price)}</div>${sizes}<button type="button" class="btn madd" data-id="${it.id}"><span>${t('add')}</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button></article>`;
+    const sizes=(it.sizes&&it.sizes.length)?`<div class="mlbl">${t('m_size')}</div><div class="msizes" role="radiogroup" aria-label="${t('m_size')}">`+it.sizes.map(z=>`<button type="button" class="msz" role="radio" aria-checked="${mSel[it.id]===z}" data-id="${it.id}" data-size="${mEsc(z)}">${mEsc(z)}</button>`).join('')+`</div>`:'';
+    const cols=(it.colors&&it.colors.length)?`<div class="mlbl">${t('m_color')}</div><div class="mcolors" role="radiogroup" aria-label="${t('m_color')}">`+it.colors.map(k=>`<button type="button" class="mcol" role="radio" aria-checked="${mCol[it.id]===k.id}" data-id="${it.id}" data-col="${mEsc(k.id)}"><i style="--sw:${mEsc(k.hex||'#ccc')}"></i>${mEsc(k.name[lang]||k.name.sk||k.id)}</button>`).join('')+`</div>`:'';
+    return `<article class="mcard"><div class="mimg">${pic}</div><h3>${nm}</h3><div class="mprice">${mMoney(it.price)}</div>${sizes}${cols}<button type="button" class="btn madd" data-id="${it.id}"><span>${t('add')}</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button></article>`;
   }).join('');
 }
 document.getElementById('mgrid').addEventListener('click',e=>{
+  const k=e.target.closest('.mcol');
+  if(k){
+    mCol[k.dataset.id]=k.dataset.col;
+    k.parentNode.querySelectorAll('.mcol').forEach(b=>b.setAttribute('aria-checked',String(b===k)));
+    mNote('');return;
+  }
   const z=e.target.closest('.msz');
   if(z){
     mSel[z.dataset.id]=z.dataset.size;
@@ -1202,9 +1216,11 @@ document.getElementById('mgrid').addEventListener('click',e=>{
   const a=e.target.closest('.madd');if(!a)return;
   const it=merchItem(a.dataset.id);if(!it)return;
   const size=(it.sizes&&it.sizes.length)?(mSel[it.id]||''):'';
+  const color=(it.colors&&it.colors.length)?(mCol[it.id]||''):'';
   if(it.sizes&&it.sizes.length&&!size){mNote('m_pick','err');return}
-  const cart=readMerchCart(),row=cart.find(r=>r.id===it.id&&r.size===size);
-  if(row)row.qty=Math.min(20,row.qty+1);else cart.push({id:it.id,size:size,qty:1});
+  if(it.colors&&it.colors.length&&!color){mNote('m_pickc','err');return}
+  const cart=readMerchCart(),row=cart.find(r=>r.id===it.id&&r.size===size&&r.color===color);
+  if(row)row.qty=Math.min(20,row.qty+1);else cart.push({id:it.id,size:size,color:color,qty:1});
   if(!saveMerchCart(cart)){mNote('note_err','err');return}
   updateBadge();mNote('added','ok');
 });

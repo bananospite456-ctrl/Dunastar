@@ -279,7 +279,7 @@ const count=c=>KEYS.reduce((s,k)=>s+c[k],0);
 // school merch (only ever in the cart while the sheet switch is on; list: config.js)
 const mCount=a=>a.reduce((s,r)=>s+r.qty,0);
 const mTotal=a=>a.reduce((s,r)=>s+r.qty*merchItem(r.id).price,0);
-const mName=(r,l)=>{const it=merchItem(r.id);return (it.name[l||lang]||it.name.sk||it.id)+(r.size?' · '+r.size:'')};
+const mName=(r,l)=>{const it=merchItem(r.id),co=merchColor(it,r.color);return (it.name[l||lang]||it.name.sk||it.id)+(r.size?' · '+r.size:'')+(co?' · '+(co.name[l||lang]||co.name.sk||co.id):'')};
 
 function render(){
   const c=readCart(),mc=readMerchCart(),n=count(c),all=n+mCount(mc);

@@ -10,10 +10,11 @@ window.DUNASTAR = {
   // A merch rész a weboldalon alapból REJTVE. Nem itt kapcsolod be: a Könyvelés táblázat "Merch" fülén a J7 pipa dönt
   // (a rendelés-script adja át az oldalnak). Itt csak azt adod meg, mit lehet rendelni.
   // Egy tétel: id (egyedi, ékezet nélkül), name (SK és HU), price (euró, szám; amíg null, a tétel NEM jelenik meg),
-  // sizes (méretek; üres lista = nincs méretválasztás), img (kép elérési útja, pl. 'img/merch-polo.png'; üres = helykitöltő rajz).
+  // sizes (méretek; üres lista = nincs méretválasztás), colors (színek; üres lista = nincs színválasztás; egy szín: { id, name: { sk, hu }, hex }),
+  // img (kép elérési útja, pl. 'img/merch-pulover1.png'; üres = helykitöltő rajz).
   MERCH_ITEMS: [
-    { id: 'polo',    name: { sk: 'Školské tričko', hu: 'Iskolai póló' },   price: null, sizes: ['S', 'M', 'L', 'XL'], img: '' },
-    { id: 'pulover', name: { sk: 'Školská mikina', hu: 'Iskolai pulóver' }, price: null, sizes: ['S', 'M', 'L', 'XL'], img: '' }
+    { id: 'pulover1', name: { sk: 'Školská mikina 1', hu: 'Iskolai pulóver 1' }, price: 25, sizes: ['S', 'M', 'L', 'XL'], colors: [], img: '' },
+    { id: 'pulover2', name: { sk: 'Školská mikina 2', hu: 'Iskolai pulóver 2' }, price: 25, sizes: ['S', 'M', 'L', 'XL'], colors: [], img: '' }
   ]
 };
 
@@ -56,7 +57,13 @@ window.merchItem = function (id) {
   for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
   return null;
 };
-// A merch kosár külön kulcson van (a tasak-kosár érintetlen): [{ id, size, qty }]
+// Egy tétel színe id alapján (null, ha nincs ilyen)
+window.merchColor = function (it, id) {
+  var l = (it && it.colors) || [];
+  for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+  return null;
+};
+// A merch kosár külön kulcson van (a tasak-kosár érintetlen): [{ id, size, color, qty }]
 var MERCH_CART_KEY = 'dunastar-merch';
 window.readMerchCart = function () {
   try {
@@ -65,10 +72,11 @@ window.readMerchCart = function () {
     return a.map(function (r) {
       var it = r && window.merchItem(r.id);
       if (!it) return null;
-      var size = String(r.size || '');
+      var size = String(r.size || ''), color = String(r.color || '');
       if (it.sizes && it.sizes.length ? it.sizes.indexOf(size) === -1 : size !== '') return null;
+      if (it.colors && it.colors.length ? !window.merchColor(it, color) : color !== '') return null;
       var qty = Math.min(20, Math.max(0, parseInt(r.qty, 10) || 0));
-      return qty ? { id: it.id, size: size, qty: qty } : null;
+      return qty ? { id: it.id, size: size, color: color, qty: qty } : null;
     }).filter(Boolean);
   } catch (e) { return []; }
 };
