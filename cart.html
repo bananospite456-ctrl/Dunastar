@@ -305,7 +305,7 @@ function render(){
   mc.forEach((r,i)=>{
     const it=merchItem(r.id),row=document.createElement('div');row.className='item';
     const nm=mName(r).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-    const pic=it.img?`<img src="${it.img.replace(/"/g,'')}" alt="">`:`<span class="mph"><svg viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg></span>`;
+    const src=((merchColor(it,r.color)||{}).img)||it.img,pic=src?`<img src="${src.replace(/"/g,'')}" alt="">`:`<span class="mph"><svg viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg></span>`;
     row.innerHTML=
       pic+
       `<div class="nm"><h3>${nm}</h3><div class="unit">${money(it.price)} / ${t('pc')}</div></div>`+

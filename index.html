@@ -352,7 +352,8 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .merch h2 em{color:var(--white)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;margin:38px 0 30px}
 .mcard{background:var(--white);border:3px solid var(--black);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:6px 6px 0 var(--black)}
-.mimg{aspect-ratio:1/1;border-radius:18px;background:var(--black);display:grid;place-items:center;overflow:hidden}
+.mimg{aspect-ratio:4/3;border-radius:18px;background:var(--black);display:grid;place-items:center;overflow:hidden}
+.mimg.has{background:#fafafa;border:2px solid #e3e8e9}
 .mimg img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 .mimg svg{width:30%;fill:var(--cyan)}
 .mcard h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
@@ -1185,6 +1186,8 @@ let merchOpen=false;const mSel={},mCol={}; // mSel[id] = size picked on the card
 const mMoney=n=>n.toFixed(2).replace('.',',')+' €';
 const mEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function mNote(key,cls){const n=document.getElementById('mnote');n.className='note'+(cls?' '+cls:'');n.textContent=key?t(key):''}
+const mSrc=it=>{const co=merchColor(it,mCol[it.id]);return (co&&co.img)||it.img||''}; // picture: the chosen colour's own one, else the item's
+const mPic=(it,nm)=>{const s=mSrc(it);return s?`<img src="${mEsc(s)}" alt="${nm}">`:`<svg viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg>`};
 function renderMerch(){
   const sec=document.getElementById('merch'),g=document.getElementById('mgrid');
   const items=merchOpen?merchItems():[];
@@ -1192,16 +1195,18 @@ function renderMerch(){
   if(!items.length){g.innerHTML='';return}
   g.innerHTML=items.map(it=>{
     const nm=mEsc(it.name[lang]||it.name.sk||it.id);
-    const pic=it.img?`<img src="${mEsc(it.img)}" alt="${nm}">`:`<svg viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg>`;
+    const pic=mPic(it,nm),has=!!mSrc(it);
     const sizes=(it.sizes&&it.sizes.length)?`<div class="mlbl">${t('m_size')}</div><div class="msizes" role="radiogroup" aria-label="${t('m_size')}">`+it.sizes.map(z=>`<button type="button" class="msz" role="radio" aria-checked="${mSel[it.id]===z}" data-id="${it.id}" data-size="${mEsc(z)}">${mEsc(z)}</button>`).join('')+`</div>`:'';
     const cols=(it.colors&&it.colors.length)?`<div class="mlbl">${t('m_color')}</div><div class="mcolors" role="radiogroup" aria-label="${t('m_color')}">`+it.colors.map(k=>`<button type="button" class="mcol" role="radio" aria-checked="${mCol[it.id]===k.id}" data-id="${it.id}" data-col="${mEsc(k.id)}"><i style="--sw:${mEsc(k.hex||'#ccc')}"></i>${mEsc(k.name[lang]||k.name.sk||k.id)}</button>`).join('')+`</div>`:'';
-    return `<article class="mcard"><div class="mimg">${pic}</div><h3>${nm}</h3><div class="mprice">${mMoney(it.price)}</div>${sizes}${cols}<button type="button" class="btn madd" data-id="${it.id}"><span>${t('add')}</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button></article>`;
+    return `<article class="mcard"><div class="mimg${has?' has':''}">${pic}</div><h3>${nm}</h3><div class="mprice">${mMoney(it.price)}</div>${sizes}${cols}<button type="button" class="btn madd" data-id="${it.id}"><span>${t('add')}</span> <svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></button></article>`;
   }).join('');
 }
 document.getElementById('mgrid').addEventListener('click',e=>{
   const k=e.target.closest('.mcol');
   if(k){
     mCol[k.dataset.id]=k.dataset.col;
+    const it2=merchItem(k.dataset.id),box=k.closest('.mcard').querySelector('.mimg');
+    if(it2&&box){box.classList.toggle('has',!!mSrc(it2));box.innerHTML=mPic(it2,mEsc(it2.name[lang]||it2.name.sk||it2.id))}
     k.parentNode.querySelectorAll('.mcol').forEach(b=>b.setAttribute('aria-checked',String(b===k)));
     mNote('');return;
   }
