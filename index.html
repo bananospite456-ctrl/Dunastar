@@ -763,6 +763,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
+<!-- merch divider band: shown together with the merch section only -->
+<div class="marquee rev" id="mqm" aria-hidden="true" hidden><div class="track" id="mqmt"></div></div>
 <!-- ================= MERCH (hidden by default; shown only when the switch in the Konyveles sheet is on, items: config.js) ================= -->
 <section class="merch" id="merch" hidden>
   <div class="wrap">
@@ -1192,6 +1194,8 @@ function renderMerch(){
   const sec=document.getElementById('merch'),g=document.getElementById('mgrid');
   const items=merchOpen?merchItems():[];
   sec.hidden=!items.length;
+  const mqm=document.getElementById('mqm');mqm.hidden=!items.length;
+  if(items.length){const w=t('m_eye'),row=[w,'Dunastar',w,'Dunastar'].map(x=>`<span>${x}${bolt()}</span>`).join('');document.getElementById('mqmt').innerHTML=row+row+row+row}
   if(!items.length){g.innerHTML='';return}
   g.innerHTML=items.map(it=>{
     const nm=mEsc(it.name[lang]||it.name.sk||it.id);
