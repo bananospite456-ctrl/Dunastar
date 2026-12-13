@@ -237,6 +237,9 @@ p.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#
 .band i{flex:1;min-width:0;height:2px;background:repeating-linear-gradient(90deg,var(--black) 0 10px,transparent 10px 18px)}
 .band span{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,4.6vw,56px);line-height:1.15;color:var(--black);white-space:nowrap;display:inline-flex;align-items:center;gap:.3em}
 .band svg{width:.42em;height:.72em;color:var(--white);flex:none}
+.bigtext-k{background:var(--black)}
+.bigtext-k .band i{background:repeating-linear-gradient(90deg,var(--cyan) 0 10px,transparent 10px 18px)}
+.bigtext-k .band span{color:var(--cyan)}
 
 /* decorations behind "how it works" */
 .how{position:relative}
@@ -763,8 +766,10 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
-<!-- merch divider band: shown together with the merch section only -->
-<div class="marquee rev" id="mqm" aria-hidden="true" hidden><div class="track" id="mqmt"></div></div>
+<!-- merch divider band (black twin of the NABI SA band): shown together with the merch section only -->
+<section class="bigtext bigtext-k" id="mqm" aria-hidden="true" hidden>
+  <div class="wrap band rv"><i></i><span><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg><b id="mqmt" style="font-weight:400">ŠKOLSKÝ MERCH</b><svg class="b" viewBox="0 0 100 140"><use href="#bolt"/></svg></span><i></i></div>
+</section>
 <!-- ================= MERCH (hidden by default; shown only when the switch in the Konyveles sheet is on, items: config.js) ================= -->
 <section class="merch" id="merch" hidden>
   <div class="wrap">
@@ -1195,7 +1200,7 @@ function renderMerch(){
   const items=merchOpen?merchItems():[];
   sec.hidden=!items.length;
   const mqm=document.getElementById('mqm');mqm.hidden=!items.length;
-  if(items.length){const w=t('m_eye'),row=[w,'Dunastar',w,'Dunastar'].map(x=>`<span>${x}${bolt()}</span>`).join('');document.getElementById('mqmt').innerHTML=row+row+row+row}
+  if(items.length)document.getElementById('mqmt').textContent=t('m_eye');
   if(!items.length){g.innerHTML='';return}
   g.innerHTML=items.map(it=>{
     const nm=mEsc(it.name[lang]||it.name.sk||it.id);
