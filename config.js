@@ -14,7 +14,7 @@ window.DUNASTAR = {
   // img (kép elérési útja; üres = helykitöltő rajz). Egy szín is kaphat saját img-t: ha a vevő azt a színt választja, az a kép látszik.
   MERCH_ITEMS: [
     { id: 'pulover1', name: { sk: 'Školská mikina 1', hu: 'Iskolai pulóver 1' }, price: 25, sizes: ['S', 'M', 'L', 'XL'], colors: [{ id: 'szurke', name: { sk: 'Sivá', hu: 'Szürke' }, hex: '#b9b9b9' }, { id: 'fekete', name: { sk: 'Čierna', hu: 'Fekete' }, hex: '#111111' }, { id: 'sotetkek', name: { sk: 'Tmavomodrá', hu: 'Sötétkék' }, hex: '#1b2547' }, { id: 'bordo', name: { sk: 'Bordová', hu: 'Bordó' }, hex: '#5e0f1f' }, { id: 'rozsaszin', name: { sk: 'Ružová', hu: 'Rózsaszín' }, hex: '#f7b9d2' }], img: '' },
-    { id: 'pulover2', name: { sk: 'Školská mikina 2', hu: 'Iskolai pulóver 2' }, price: 25, sizes: ['S', 'M', 'L', 'XL'], colors: [{ id: 'pink', name: { sk: 'Ružová', hu: 'Pink' }, hex: '#e6177f', img: 'img/merch-pulover2-pink.png' }, { id: 'fekete', name: { sk: 'Čierna', hu: 'Fekete' }, hex: '#111111', img: 'img/merch-pulover2-black.png' }], img: 'img/merch-pulover2-pink.png' }
+    { id: 'pulover2', name: { sk: '„Adélás“ mikina', hu: '„Adélás” pulóver' }, price: 25, sizes: ['S', 'M', 'L', 'XL'], colors: [{ id: 'pink', name: { sk: 'Ružová', hu: 'Pink' }, hex: '#e6177f', img: 'img/merch-pulover2-pink.png' }, { id: 'fekete', name: { sk: 'Čierna', hu: 'Fekete' }, hex: '#111111', img: 'img/merch-pulover2-black.png' }], img: 'img/merch-pulover2-pink.png' }
   ]
 };
 
