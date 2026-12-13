@@ -58,6 +58,8 @@ h1 em{font-style:normal;color:var(--white)}
 .item h3{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;text-transform:uppercase;letter-spacing:.03em}
 .item .unit{font-size:14px;color:#4a5a5e;margin-top:2px}
 .line{font-family:var(--display);font-size:30px;line-height:1;min-width:84px;text-align:right}
+.item .mph{width:84px;height:68px;border-radius:14px;background:var(--black);display:grid;place-items:center}
+.item .mph svg{width:22px;height:30px;fill:var(--cyan)}
 
 /* plus / minus / cross glyphs: 16x16, 2px bars, whole-pixel offsets (46x44 and 40x40 buttons) */
 .stepper{display:inline-flex;align-items:center;border:3px solid var(--black);border-radius:999px;overflow:hidden;background:var(--white)}
@@ -112,7 +114,7 @@ footer{background:var(--black);color:#8b969a;font-size:14px;padding:24px clamp(1
 @media (max-width:720px){
   .pills .back-pill{display:none}
   .item{grid-template-columns:64px 1fr 40px;grid-template-areas:"img name rm" "img qty qty" "img line line";row-gap:8px;padding:14px}
-  .item img{grid-area:img;width:64px;height:56px}
+  .item img,.item .mph{grid-area:img;width:64px;height:56px}
   .item .nm{grid-area:name}
   .item .stepper{grid-area:qty;justify-self:start}
   .item .line{grid-area:line;text-align:left}
@@ -198,6 +200,7 @@ const I18N={
     thanks_h:'Ďakujeme!',thanks_p:'Objednávku sme prijali a čoskoro sa vám ozveme na zadaný e-mail.',home:'SPÄŤ NA ÚVOD',
     note_err:'Niečo sa pokazilo, skús to prosím znova.',
     stock_max:'Toľko kusov už nemáme na sklade.',stock_adj:'Niektoré množstvá sme upravili podľa aktuálnej zásoby.',stock_short:'Medzitým sa niektoré príchute minuli. Košík sme upravili, skontrolujte ho prosím.',
+    m_closed:'Merch sa práve neobjednáva, preto sme ho z košíka odstránili.',pc:'ks',
     f1:'© 2026 Dunastar, š. f. – študentská firma',f3:'Doplnok stravy nenahrádza pestrú stravu.'
   },
   hu:{
@@ -212,6 +215,7 @@ const I18N={
     thanks_h:'Köszönjük!',thanks_p:'Megkaptuk a rendelését, és hamarosan jelentkezünk a megadott e-mail címen.',home:'VISSZA A FŐOLDALRA',
     note_err:'Hopp, valami félresikerült. Próbáld újra kicsit később.',
     stock_max:'Ennyi már nincs készleten.',stock_adj:'Néhány mennyiséget a jelenlegi készlethez igazítottunk.',stock_short:'Közben néhány íz elfogyott. A kosarat módosítottuk, kérjük, ellenőrizze.',
+    m_closed:'A merch rendelése most nem érhető el, ezért kivettük a kosárból.',pc:'db',
     f1:'© 2026 Dunastar, š. f. – diákvállalkozás',f3:'Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, változatos étrendet.'
   }
 };
@@ -272,12 +276,16 @@ function readCart(){
 }
 function saveCart(c){try{localStorage.setItem(CART_KEY,JSON.stringify(c))}catch(e){}}
 const count=c=>KEYS.reduce((s,k)=>s+c[k],0);
+// school merch (only ever in the cart while the sheet switch is on; list: config.js)
+const mCount=a=>a.reduce((s,r)=>s+r.qty,0);
+const mTotal=a=>a.reduce((s,r)=>s+r.qty*merchItem(r.id).price,0);
+const mName=(r,l)=>{const it=merchItem(r.id);return (it.name[l||lang]||it.name.sk||it.id)+(r.size?' · '+r.size:'')};
 
 function render(){
-  const c=readCart(),n=count(c);
-  const badge=document.getElementById('cnt');badge.textContent=n;badge.hidden=n===0;
-  document.getElementById('filled').hidden=n===0||thanksShown;
-  document.getElementById('empty').hidden=n!==0||thanksShown;
+  const c=readCart(),mc=readMerchCart(),n=count(c),all=n+mCount(mc);
+  const badge=document.getElementById('cnt');badge.textContent=all;badge.hidden=all===0;
+  document.getElementById('filled').hidden=all===0||thanksShown;
+  document.getElementById('empty').hidden=all!==0||thanksShown;
   document.getElementById('thanks').hidden=!thanksShown;
   const box=document.getElementById('items');box.innerHTML='';
   KEYS.filter(k=>c[k]>0).forEach(k=>{
@@ -294,12 +302,34 @@ function render(){
       `<button type="button" class="rm" data-k="${k}" aria-label="${t('rm')}" title="${t('rm')}"></button>`;
     box.appendChild(row);
   });
-  document.getElementById('total').textContent=money(n*UNIT);
+  mc.forEach((r,i)=>{
+    const it=merchItem(r.id),row=document.createElement('div');row.className='item';
+    const nm=mName(r).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+    const pic=it.img?`<img src="${it.img.replace(/"/g,'')}" alt="">`:`<span class="mph"><svg viewBox="0 0 100 140" aria-hidden="true"><use href="#bolt"/></svg></span>`;
+    row.innerHTML=
+      pic+
+      `<div class="nm"><h3>${nm}</h3><div class="unit">${money(it.price)} / ${t('pc')}</div></div>`+
+      `<div class="stepper" role="group" aria-label="${t('qty')}">`+
+        `<button type="button" class="minus" data-m="${i}" data-d="-1" aria-label="−"></button>`+
+        `<output>${r.qty}</output>`+
+        `<button type="button" class="plus" data-m="${i}" data-d="1" aria-label="+"></button>`+
+      `</div>`+
+      `<div class="line">${money(r.qty*it.price)}</div>`+
+      `<button type="button" class="rm" data-m="${i}" aria-label="${t('rm')}" title="${t('rm')}"></button>`;
+    box.appendChild(row);
+  });
+  document.getElementById('total').textContent=money(n*UNIT+mTotal(mc));
 }
 let thanksShown=false;
 
 document.getElementById('items').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m!==undefined){ // a school-merch row
+    const mc=readMerchCart(),i=+b.dataset.m,r=mc[i];if(!r)return;
+    if(b.classList.contains('rm'))mc.splice(i,1);
+    else r.qty=Math.min(20,Math.max(1,r.qty+parseInt(b.dataset.d,10)));
+    saveMerchCart(mc);setNote('');render();return;
+  }
   const c=readCart(),k=b.dataset.k;
   if(b.classList.contains('rm'))c[k]=0;
   else{
@@ -332,17 +362,17 @@ document.getElementById('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const form=e.target,btn=form.querySelector('button');
   const fd=new FormData(form),v=k=>String(fd.get(k)||'').trim();
-  const c=readCart(),n=count(c);if(!n)return;
+  const c=readCart(),mc=readMerchCart(),n=count(c),mn=mCount(mc);if(!n&&!mn)return;
   const body={
     nev:v('name'),email:v('email'),telefon:v('phone'),
     atvetel:'Személyes átvétel, fizetés átvételkor',
     megjegyzes:v('note'),
-    rendeles:KEYS.filter(k=>c[k]>0).map(k=>`${MAIL_NAMES[k]} × ${c[k]}`).join(', '),
+    rendeles:KEYS.filter(k=>c[k]>0).map(k=>`${MAIL_NAMES[k]} × ${c[k]}`).concat(mc.map(r=>`${mName(r,'hu')} × ${r.qty}`)).join(', '),
     afonya:c.blueberry,maracuja:c.passion,oszibarack:c.peach,
-    darab:n,osszeg:money(n*UNIT),jazyk:lang
+    darab:n,osszeg:money(n*UNIT+mTotal(mc)),jazyk:lang
   };
   if(!orderId)orderId=newId();
-  const sheetBody={...body,osszeg_eur:+(n*UNIT).toFixed(2),azonosito:orderId}; // copy for the Google Sheet (made before the access key is added to body)
+  const sheetBody={...body,osszeg_eur:+(n*UNIT).toFixed(2),merch_eur:+mTotal(mc).toFixed(2),merch_sor:mc.map(r=>`${mName(r)} × ${r.qty}`),azonosito:orderId}; // copy for the Google Sheet (made before the access key is added to body)
   btn.disabled=true;setNote('');
   try{
     // 1) the sheet goes first: it checks the stock and answers (a bot's trap-field order is never sent there)
@@ -352,6 +382,9 @@ document.getElementById('form').addEventListener('submit',async e=>{
       const s={};KEYS.forEach(k=>{const v=res.left&&res.left[k];s[k]=(v===null||v===undefined||!isFinite(Number(v)))?null:Math.max(0,Math.floor(Number(v)))});
       orderId=null;setStock(s);render();setNote('stock_short','err');
       return;
+    }
+    if(res&&res.ok===false&&res.error==='merch_closed'){ // the merch switch was turned off in the meantime: drop merch, nothing is sent
+      orderId=null;saveMerchCart([]);render();setNote('m_closed','err');return
     }
     const saved=!!(res&&res.ok); // the order is already safe in the sheet
     // 2) e-mail to the shop
@@ -368,7 +401,7 @@ document.getElementById('form').addEventListener('submit',async e=>{
     if(!mailOk&&!saved)throw new Error('send');
     if(!bot&&!saved)sendToSheet(sheetBody); // answer was unreadable: try once more quietly (the sheet ignores a repeated id)
     orderId=null;
-    saveCart({blueberry:0,passion:0,peach:0});form.reset();
+    saveCart({blueberry:0,passion:0,peach:0});saveMerchCart([]);form.reset();
     thanksShown=true;render();window.scrollTo(0,0);
   }catch(err){
     setNote('note_err','err');
@@ -379,7 +412,10 @@ document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.
 applyLang(lang);
 addEventListener('pageshow',render);
 // the stock may have changed since the cart was filled: adjust it quietly
-loadStock().then(s=>{if(setStock(s))setNote('stock_adj','err')});
+loadStock().then(s=>{
+  if(s&&s.merch!==true&&readMerchCart().length){saveMerchCart([]);render();setNote('m_closed','err')}
+  if(setStock(s))setNote('stock_adj','err');
+});
 </script>
 </body>
 </html>

@@ -4,13 +4,24 @@ window.DUNASTAR = {
   // A Google Apps Script webalkalmazás címe (rendelések + készlet). Ha új telepítést csinálsz, csak itt kell átírni.
   SHEET_URL: 'https://script.google.com/macros/s/AKfycbzw6z6IDhGa3jGrEVCKyG0scsnTvBRaQaXAavgmLpA9wx5HG22EPB44_wZ4U_Ftt8waEg/exec',
   // Ennyi vagy ennél kevesebb tasaknál írja ki az oldal, hogy mennyi maradt
-  LOW_STOCK: 5
+  LOW_STOCK: 5,
+
+  // ---- ISKOLAI MERCH ----
+  // A merch rész a weboldalon alapból REJTVE. Nem itt kapcsolod be: a Könyvelés táblázat "Merch" fülén a J7 pipa dönt
+  // (a rendelés-script adja át az oldalnak). Itt csak azt adod meg, mit lehet rendelni.
+  // Egy tétel: id (egyedi, ékezet nélkül), name (SK és HU), price (euró, szám; amíg null, a tétel NEM jelenik meg),
+  // sizes (méretek; üres lista = nincs méretválasztás), img (kép elérési útja, pl. 'img/merch-polo.png'; üres = helykitöltő rajz).
+  MERCH_ITEMS: [
+    { id: 'polo',    name: { sk: 'Školské tričko', hu: 'Iskolai póló' },   price: null, sizes: ['S', 'M', 'L', 'XL'], img: '' },
+    { id: 'pulover', name: { sk: 'Školská mikina', hu: 'Iskolai pulóver' }, price: null, sizes: ['S', 'M', 'L', 'XL'], img: '' }
+  ]
 };
 
 /* ---- innentől a kód ---- */
 
-// Lekéri a készletet a táblázatból. Eredmény: { blueberry: 12, passion: 0, peach: null }
-// (szám = maradék tasak, 0 = elfogyott, null = nincs korlát). Ha nem sikerül, null-t ad vissza: az oldal ilyenkor korlátozás nélkül működik.
+// Lekéri a készletet a táblázatból. Eredmény: { blueberry: 12, passion: 0, peach: null, merch: false }
+// (szám = maradék tasak, 0 = elfogyott, null = nincs korlát; merch = be van-e kapcsolva az iskolai merch). Ha nem sikerül, null-t ad vissza:
+// az oldal ilyenkor korlátozás nélkül működik, a merch pedig rejtve marad.
 window.loadStock = function () {
   var url = window.DUNASTAR.SHEET_URL;
   if (!url || typeof fetch !== 'function') return Promise.resolve(null);
@@ -25,8 +36,45 @@ window.loadStock = function () {
         var v = j[k];
         out[k] = (v === null || v === undefined || v === '' || !isFinite(Number(v))) ? null : Math.max(0, Math.floor(Number(v)));
       });
+      out.merch = j.merch === true;
       return out;
     })
     .catch(function () { return null; })
     .then(function (v) { if (timer) clearTimeout(timer); return v; });
+};
+
+/* ---- merch segédek (az index.html és a cart.html közös használja) ---- */
+
+// A rendelhető tételek: csak amelyiknek van pozitív ára
+window.merchItems = function () {
+  return (window.DUNASTAR.MERCH_ITEMS || []).filter(function (it) {
+    return it && it.id && typeof it.price === 'number' && isFinite(it.price) && it.price > 0;
+  });
+};
+window.merchItem = function (id) {
+  var l = window.merchItems();
+  for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+  return null;
+};
+// A merch kosár külön kulcson van (a tasak-kosár érintetlen): [{ id, size, qty }]
+var MERCH_CART_KEY = 'dunastar-merch';
+window.readMerchCart = function () {
+  try {
+    var a = JSON.parse(localStorage.getItem(MERCH_CART_KEY) || '[]');
+    if (!Array.isArray(a)) return [];
+    return a.map(function (r) {
+      var it = r && window.merchItem(r.id);
+      if (!it) return null;
+      var size = String(r.size || '');
+      if (it.sizes && it.sizes.length ? it.sizes.indexOf(size) === -1 : size !== '') return null;
+      var qty = Math.min(20, Math.max(0, parseInt(r.qty, 10) || 0));
+      return qty ? { id: it.id, size: size, qty: qty } : null;
+    }).filter(Boolean);
+  } catch (e) { return []; }
+};
+window.saveMerchCart = function (a) {
+  try { localStorage.setItem(MERCH_CART_KEY, JSON.stringify(a)); return true; } catch (e) { return false; }
+};
+window.merchCount = function () {
+  return window.readMerchCart().reduce(function (s, r) { return s + r.qty; }, 0);
 };
